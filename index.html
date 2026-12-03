@@ -3425,7 +3425,9 @@ body.cinema .phase-finished #toast {
 #ground-tools {
   display: none;
 }
-body:not([data-tutorial]) #match[data-view="land"] #ground-tools {
+body:not([data-tutorial]):not(.touch-battle)
+  #match[data-view="land"]
+  #ground-tools {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -3492,7 +3494,7 @@ body:not([data-tutorial]) #match[data-view="land"] #ground-tools {
   border-color: #f9c462;
   background: linear-gradient(transparent, #ffc86a17);
 }
-body:not([data-tutorial])
+body:not([data-tutorial]):not(.touch-battle)
   #match[data-view="land"]:not(.full-orders)
   #execution {
   display: block;
@@ -3503,11 +3505,11 @@ body:not([data-tutorial])
   border: 1px solid #a58254;
   border-radius: 9px;
 }
-body:not([data-tutorial])
+body:not([data-tutorial]):not(.touch-battle)
   #match[data-view="land"]:not(.full-orders)
   #execution
   > :not(#ground-tools, .field-commands),
-body:not([data-tutorial])
+body:not([data-tutorial]):not(.touch-battle)
   #match[data-view="land"]:not(.full-orders)
   :is(
     #tactical-map,
@@ -3523,7 +3525,7 @@ body:not([data-tutorial])
   ) {
   display: none !important;
 }
-body:not([data-tutorial])
+body:not([data-tutorial]):not(.touch-battle)
   #match[data-view="land"]:not(.full-orders)
   .field-commands {
   display: flex;
@@ -3534,7 +3536,7 @@ body:not([data-tutorial])
   overflow: visible;
   border: 0;
 }
-body:not([data-tutorial])
+body:not([data-tutorial]):not(.touch-battle)
   #match[data-view="land"]:not(.full-orders)
   .field-commands
   button {
@@ -3546,7 +3548,7 @@ body:not([data-tutorial])
   height: 40px;
   padding: 0 3px;
 }
-body:not([data-tutorial])
+body:not([data-tutorial]):not(.touch-battle)
   #match[data-view="land"]:not(.full-orders)
   [data-command="advance"] {
   order: -1;
@@ -3554,7 +3556,7 @@ body:not([data-tutorial])
   background: #f4cb84;
   font-weight: 800;
 }
-body:not([data-tutorial])
+body:not([data-tutorial]):not(.touch-battle)
   #match.no-company[data-view="land"]:not(.full-orders)
   .field-commands {
   opacity: 0.45;
@@ -3576,7 +3578,9 @@ body.targeting:has([data-command="move"].armed)
     font-size: 13px;
     padding: 8px 5px;
   }
-  body:not([data-tutorial]) #match[data-view="land"] #ground-tools {
+  body:not([data-tutorial]):not(.touch-battle)
+    #match[data-view="land"]
+    #ground-tools {
     flex-wrap: wrap;
     gap: 4px;
     margin-bottom: 6px;
@@ -3599,13 +3603,13 @@ body.targeting:has([data-command="move"].armed)
     font-size: 12px;
     padding: 0 8px;
   }
-  body:not([data-tutorial])
+  body:not([data-tutorial]):not(.touch-battle)
     #match[data-view="land"]:not(.full-orders)
     #execution {
     padding: 8px;
     width: 96vw;
   }
-  body:not([data-tutorial])
+  body:not([data-tutorial]):not(.touch-battle)
     #match[data-view="land"]:not(.full-orders)
     .field-commands
     button {
@@ -3623,13 +3627,15 @@ body.targeting:has([data-command="move"].armed)
     min-height: 34px;
     padding: 4px;
   }
-  body:not([data-tutorial])
+  body:not([data-tutorial]):not(.touch-battle)
     #match[data-view="land"]:not(.full-orders)
     #execution {
     padding: 5px 9px;
     width: min(680px, 94vw);
   }
-  body:not([data-tutorial]) #match[data-view="land"] #ground-tools {
+  body:not([data-tutorial]):not(.touch-battle)
+    #match[data-view="land"]
+    #ground-tools {
     min-height: 33px;
     gap: 7px;
     margin-bottom: 4px;
@@ -3649,7 +3655,7 @@ body.targeting:has([data-command="move"].armed)
     font-size: 12px;
     padding: 0 9px;
   }
-  body:not([data-tutorial])
+  body:not([data-tutorial]):not(.touch-battle)
     #match[data-view="land"]:not(.full-orders)
     .field-commands
     button {
@@ -3657,7 +3663,7 @@ body.targeting:has([data-command="move"].armed)
     font-size: 12px;
   }
 }
-body:not([data-tutorial])
+body:not([data-tutorial]):not(.touch-battle)
   #match[data-view="land"]:not(.full-orders)
   #execution {
   left: 50%;
@@ -3665,7 +3671,7 @@ body:not([data-tutorial])
   transform: translateX(-50%);
   margin-inline: 0;
 }
-body:not([data-tutorial])
+body:not([data-tutorial]):not(.touch-battle)
   #match[data-view="land"]:not(.full-orders)
   :is(#command-supply, #camera-help) {
   display: none;
@@ -5948,6 +5954,1018 @@ body.targeting #reset-view {
   }
 }
 
+/* Scoped to the compact match layout. Menu, setup and desktop use the regular HUD. */
+body:not(.touch-battle) .deck {
+  display: none !important;
+}
+.touch-battle #match {
+  --left: max(6px, env(safe-area-inset-left));
+  --right: max(6px, env(safe-area-inset-right));
+  --top: calc(6px + env(safe-area-inset-top));
+  --foot: max(6px, env(safe-area-inset-bottom));
+  --key: 44px;
+  --g: 4px;
+  --report-y: calc(var(--top) + var(--key) + 8px);
+  --rail: linear-gradient(145deg, #163441f5, #091824fb 68%);
+  --outline: 1px solid #9cd6e243;
+}
+.touch-battle #match .hud {
+  display: grid;
+  grid-template-columns: var(--key) minmax(50px, 85px) minmax(0, 170px) clamp(
+      54px,
+      12vw,
+      80px
+    ) minmax(0, 170px) min(21vw, 111px);
+  padding: var(--top) var(--right) 0 var(--left);
+  gap: var(--g);
+  align-items: stretch;
+  pointer-events: none;
+  z-index: 7;
+}
+.touch-battle #match .hud button {
+  pointer-events: auto;
+  height: var(--key);
+  width: 100%;
+  min-width: 0;
+  line-height: 1.14;
+  border-radius: 7px;
+}
+.touch-battle #match .hud button:not(.player-keep) {
+  padding: 1px 3px;
+  background: var(--rail);
+  border: var(--outline);
+  font-size: 12px;
+  font-weight: 730;
+}
+.touch-battle #match .hud :is(#deck-view, [data-camera="overview"]) {
+  grid-column: 2;
+  grid-row: 1;
+}
+.touch-battle #match .hud [data-camera="hero"]:not(.player-keep) {
+  color: #0f2229;
+  background: linear-gradient(135deg, #fff0ba, #eeb966 83%);
+  border-color: #ffe3a6;
+}
+.touch-battle #match[data-view="lead"] .hud [data-camera="hero"] {
+  background: linear-gradient(135deg, #bef4e9, #70c9ce);
+  border-color: #9beaea;
+}
+.touch-battle #match .hud [data-action="audio"],
+.touch-battle #phase-label,
+.touch-battle .fort-id small {
+  display: none;
+}
+.touch-battle #match .player-keep {
+  padding: 4px 6px 7px;
+  grid-template-columns: 23px auto;
+  grid-template-rows: 1fr 1fr;
+  gap: 0 5px;
+  justify-content: center;
+}
+.touch-battle #match .player-keep svg {
+  grid-row: 1/3;
+  width: 21px;
+}
+.touch-battle #match .fort-id,
+.touch-battle #match .player-keep strong {
+  font-size: 11px;
+  white-space: nowrap;
+}
+.touch-battle #match .round-clock {
+  align-self: center;
+  text-shadow: 0 1px 6px black;
+}
+.touch-battle #match #timer {
+  font-size: 20px;
+  line-height: 1;
+  letter-spacing: 0;
+}
+.touch-battle #match #round-label {
+  font-size: 8px;
+  letter-spacing: 0;
+}
+@media (max-width: 530px) {
+  .touch-battle #match .hud {
+    grid-template-columns: 40px 51px 1fr 51px 1fr 70px;
+    gap: 3px;
+  }
+  .touch-battle #match .hud button:not(.player-keep) {
+    font-size: 11px;
+  }
+  .touch-battle #match .player-keep {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 2px 0 5px;
+    gap: 3px;
+  }
+  .touch-battle #match .player-keep svg {
+    display: none;
+  }
+  .touch-battle #match .fort-id,
+  .touch-battle #match .player-keep strong {
+    font-size: 10px;
+  }
+}
+@media (max-width: 370px) {
+  .touch-battle #match .hud {
+    grid-template-columns: 36px 42px 1fr 47px 1fr 63px;
+    gap: 2px;
+  }
+  .touch-battle #match .hud button:not(.player-keep) {
+    font-size: 10.5px;
+    padding: 0;
+  }
+  .touch-battle #match #round-label {
+    font-size: 7px;
+  }
+  .touch-battle #match .fort-id,
+  .touch-battle #match .player-keep strong {
+    font-size: 9px;
+  }
+}
+.touch-battle.placing #match .hud :is([data-camera], #deck-view) {
+  visibility: hidden;
+}
+.touch-battle #match .scene-top {
+  display: none;
+}
+.touch-battle #match[data-views="open"] .scene-top {
+  position: absolute;
+  top: var(--report-y);
+  left: var(--left);
+  right: auto;
+  width: min(265px, 90vw);
+  padding: 5px;
+  display: block;
+  pointer-events: auto;
+  visibility: visible;
+  background: var(--rail);
+  border: var(--outline);
+  border-radius: 10px;
+  z-index: 8;
+  max-height: calc(100% - var(--report-y) - var(--foot));
+  overflow: auto;
+}
+.touch-battle #match #cameras {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  width: 100%;
+  background: none;
+  border: 0;
+  padding: 0;
+}
+.touch-battle #match #cameras button,
+.touch-battle #match #rival-hand {
+  display: block;
+  position: static;
+  min-width: 0;
+  max-width: none;
+  width: 100%;
+  min-height: 40px;
+  padding: 4px !important;
+  background: #224253d9;
+  color: white;
+  border: var(--outline);
+  font-size: 12px !important;
+  visibility: visible;
+}
+.touch-battle #match #rival-hand {
+  margin-top: 4px;
+}
+.touch-battle #match #cameras .active {
+  background: #2b575b;
+  border-color: #8bdde0;
+}
+.touch-battle:not(.cinema) #match #cinema,
+.touch-battle.targeting #match #cameras #deck-cinema,
+.touch-battle #match:not(.phase-battle) #cameras #deck-cinema,
+.touch-battle #match :is(#phase-banner, #camera-help),
+.touch-battle #match.phase-battle #island-pins,
+.touch-battle.placing #match #island-pins,
+.touch-battle.targeting #match #city-panel {
+  display: none;
+}
+.touch-battle #match:not([data-chart="open"]) #tactical-map {
+  display: none;
+}
+.touch-battle.targeting #match[data-chart="open"] #tactical-map {
+  display: block;
+  right: 50%;
+  left: auto;
+  top: auto;
+  bottom: var(--hud-bottom);
+  width: min(90vw, 390px, calc(var(--report-space) * 1.8));
+  transform: translateX(50%);
+}
+.touch-battle #match #toast {
+  top: auto;
+  bottom: var(--hud-bottom);
+  max-width: min(95vw, 425px);
+  width: max-content;
+  white-space: normal;
+  text-align: center;
+  font-size: 11px;
+  padding: 5px 10px;
+  pointer-events: none;
+}
+.touch-battle #match[data-view="lead"] #toast {
+  top: calc(var(--report-y) + 60px);
+  bottom: auto;
+  left: 50%;
+}
+.touch-battle #match #pilot-info {
+  top: var(--report-y);
+  left: var(--left);
+  right: auto;
+}
+.touch-battle #match #pilot-objective {
+  top: var(--report-y);
+  right: var(--right);
+}
+.touch-battle #match #unit-detail {
+  top: var(--report-y);
+}
+.touch-battle #match #city-panel {
+  top: var(--report-y);
+}
+.touch-battle #match :is(#planning, #execution) {
+  align-self: center;
+  margin: 0 var(--right) var(--foot) var(--left);
+  width: min(840px, calc(100% - var(--left) - var(--right)));
+  max-width: none;
+  padding: 5px;
+  max-height: none;
+  background: var(--rail);
+  border: var(--outline);
+  border-radius: 10px;
+  z-index: 5;
+}
+.touch-battle #match :is(#planning, #execution) button {
+  min-height: var(--key);
+  min-width: 0;
+  touch-action: manipulation;
+  flex-shrink: 0;
+}
+.touch-battle #match .deck button {
+  background: #1c3949;
+  color: #eff8fa;
+  border: 1px solid #729eb24d;
+  min-width: 0;
+  padding: 3px 5px;
+  font-size: 12px;
+  font-weight: 650;
+  white-space: normal;
+  line-height: 1.16;
+}
+.touch-battle
+  #match
+  .deck
+  button:is(.active, [aria-pressed="true"], [aria-expanded="true"]) {
+  border-color: #e8bd76;
+  color: #ffe1a9;
+  background: linear-gradient(#48453c, #20333a);
+}
+.touch-battle #match :is(#planning, #execution) button:hover {
+  transform: none;
+}
+@media (hover: none) {
+  .touch-battle #match button:hover {
+    filter: none;
+  }
+}
+.touch-battle #match button:active {
+  filter: brightness(1.24);
+}
+.touch-battle #match .plan-header {
+  gap: 4px;
+  margin: 0 0 5px;
+}
+.touch-battle
+  #match
+  :is(#card-hint, #plan-instruction, .card-kind, .order-strip > span) {
+  display: none;
+}
+.touch-battle #planning .stores {
+  display: block;
+  text-align: center;
+  width: 39px;
+  min-width: 0;
+}
+.touch-battle #planning .stores strong {
+  font-size: 17px;
+  line-height: 1.1;
+  display: block;
+}
+.touch-battle #planning .stores span {
+  font-size: 9px;
+  display: block;
+}
+.touch-battle #commit {
+  justify-content: center;
+  margin: 0;
+  padding: 5px 10px;
+  font-size: 12px;
+}
+.touch-battle #deck-pages {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.25fr;
+  gap: 3px;
+  flex: 1;
+}
+.touch-battle #deck-pages button {
+  padding: 2px 1px;
+}
+.touch-battle #wave-count {
+  color: var(--gold);
+}
+.touch-battle #planning .arsenal {
+  display: block;
+  min-width: 0;
+}
+.touch-battle #match:not([data-page="duty"]) .assignment,
+.touch-battle #match[data-page="duty"] #hand,
+.touch-battle #match[data-page="waves"] .arsenal,
+.touch-battle #match:not([data-page="waves"]) .order-strip,
+.touch-battle #match[data-page="ships"] .order-card:not([data-kind="ship"]),
+.touch-battle #match[data-page="shore"] [data-kind="ship"],
+body.touch-battle.placing
+  #match
+  #planning
+  :is(.arsenal, .order-strip, .plan-header) {
+  display: none;
+}
+.touch-battle #planning #hand {
+  display: flex;
+  gap: 4px;
+  overflow: visible;
+  padding: 0;
+}
+.touch-battle #match #hand button {
+  flex: 1 1 0;
+  min-width: 0;
+  height: clamp(64px, 9dvh, 80px);
+  border: 1px solid #60879a96;
+}
+.touch-battle #hand .card-title {
+  bottom: 5px;
+  left: 5px;
+  right: 3px;
+  font-size: 12px;
+  line-height: 1.05;
+  color: white;
+  white-space: normal;
+  text-shadow: 0 1px 5px black;
+}
+.touch-battle #hand .card-cost {
+  min-width: 19px;
+  height: 19px;
+  right: 3px;
+  top: 3px;
+  font-size: 11px;
+}
+.touch-battle #planning #hero-duty-name {
+  display: block;
+  margin: 6px auto;
+  color: #ffe1a8;
+  text-align: center;
+}
+.touch-battle #planning .assignment {
+  display: block;
+}
+.touch-battle #planning .assignment button {
+  font-size: 12px;
+}
+.touch-battle #planning .order-strip {
+  margin: 0;
+  display: grid;
+  gap: 4px;
+}
+.touch-battle #planning #slots {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 3px;
+}
+.touch-battle #planning .plan-actions {
+  display: flex;
+  gap: 4px;
+}
+.touch-battle #planning .plan-actions button {
+  flex: 1;
+  font-size: 11px;
+}
+.touch-battle #planning .plan-slot {
+  padding: 3px;
+}
+.touch-battle #match #planning #placement-bar {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.touch-battle #match #placement-bar > div {
+  min-width: 0;
+  flex: 1 1 100%;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2px;
+  padding: 1px 4px;
+  min-height: 0;
+  line-height: 1.25;
+}
+.touch-battle #placement-title,
+.touch-battle #placement-spec,
+.touch-battle #placement-tip {
+  grid-column: auto;
+  grid-row: auto;
+  white-space: normal;
+  max-width: none;
+}
+.touch-battle #match #placement-title {
+  font-size: 12px;
+}
+.touch-battle #match #placement-spec {
+  font-size: 10px;
+}
+.touch-battle #match #placement-tip {
+  font-size: 12px;
+}
+.touch-battle #match #placement-bar button {
+  flex: 1;
+  font-size: 12px;
+  padding: 4px;
+  justify-content: center;
+}
+.touch-battle #placement-layer [data-placement-anchor] {
+  width: 44px;
+  height: 44px;
+}
+.touch-battle #execution .battle-top,
+.touch-battle #match :is(kbd, #ground-more, .command-divider, .selected-unit),
+.touch-battle
+  #match:not([data-drawer="orders"])
+  :is(#battle-timeline, .command-row, #field-selection),
+.touch-battle #match:not([data-drawer="units"]) #deck-units,
+.touch-battle #match[data-drawer="units"] #deck-orders,
+.touch-battle #match[data-drawer="orders"] #deck-info,
+.touch-battle #match[data-drawer=""]:not([data-picked="yes"]) #deck-sheet,
+.touch-battle
+  #match[data-drawer=""]
+  .field-commands
+  > :not(
+    [data-command="move"],
+    [data-command="attack"],
+    [data-command="advance"],
+    [data-command="patrol"],
+    [data-command="hold"]
+  ),
+.touch-battle
+  #match[data-drawer=""]
+  .field-commands:has([data-command="patrol"]:not([hidden]))
+  [data-command="hold"],
+.touch-battle:not(.targeting) #deck-target,
+.touch-battle.targeting #match :is(#deck-sheet, #deck-rail) {
+  display: none;
+}
+.touch-battle #match #execution {
+  display: grid;
+  gap: 4px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.touch-battle #match #deck-sheet {
+  max-height: min(36dvh, 270px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+.touch-battle #match #unit-roster {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(138px, 45%), 1fr));
+  overflow: visible;
+  gap: 4px;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+}
+.touch-battle #match #unit-roster button {
+  width: auto;
+  max-width: none;
+  min-width: 0;
+  padding: 5px;
+  text-align: left;
+}
+.touch-battle #match #unit-roster strong {
+  font-size: 12px;
+}
+.touch-battle #match #unit-roster small {
+  font-size: 10px;
+}
+.touch-battle #match[data-view="land"] #ground-tools {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 2px 4px 6px;
+}
+.touch-battle #match #ground-path {
+  display: none;
+}
+.touch-battle #match #deck-rail {
+  display: grid;
+  gap: 4px;
+  grid-template-columns: 1fr 1.15fr 1fr 1fr;
+}
+.touch-battle #deck-rail button {
+  text-align: center;
+  justify-content: center;
+}
+.touch-battle #deck-rail [data-drawer] {
+  background: #102938;
+}
+.touch-battle .emblem {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  color: #98e4e5;
+  line-height: 1.1;
+  margin-bottom: 2px;
+}
+.touch-battle .emblem svg {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+}
+.touch-battle [aria-pressed="true"] .emblem {
+  color: #ffe6b0;
+}
+.touch-battle #match[data-drawer=""] #deck-orders {
+  display: grid;
+  grid-template-columns: 1.38fr repeat(4, 1fr);
+  gap: 4px;
+}
+.touch-battle #match[data-drawer=""] .field-commands {
+  display: contents;
+}
+.touch-battle #match #deck-info {
+  font-size: 11px;
+  color: #a1e4dc;
+  background: #173840;
+}
+.touch-battle #match[data-drawer=""] .field-commands button {
+  font-size: 11.5px;
+  padding: 2px;
+  overflow-wrap: anywhere;
+}
+.touch-battle #match[data-drawer=""] [data-command="advance"] {
+  color: #ffe9b3;
+}
+.touch-battle #match[data-drawer="orders"] .field-commands {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(92px, 31%), 1fr));
+  gap: 4px;
+  overflow: visible;
+  border: none;
+}
+.touch-battle #match[data-drawer="orders"] #field-selection {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-bottom: 6px;
+}
+.touch-battle #match #field-selection > div:first-child {
+  flex: 1 0 100%;
+  text-align: center;
+}
+.touch-battle #match #field-selection .eyebrow {
+  display: none;
+}
+.touch-battle #match :is(.formation-control, .force-filters) {
+  display: flex;
+  margin: 0;
+  gap: 4px;
+  align-items: center;
+  justify-content: center;
+}
+.touch-battle #match .force-filters {
+  flex: 1;
+}
+.touch-battle #match .force-filters button {
+  flex: auto;
+}
+.touch-battle #match .formation-control button {
+  width: 40px;
+  font-size: 17px;
+}
+.touch-battle #match[data-drawer="orders"] .command-row {
+  display: block;
+}
+.touch-battle #match #command-supply {
+  display: block;
+  align-self: center;
+  text-align: center;
+  color: var(--gold);
+  font-size: 12px;
+}
+.touch-battle #match #execution .hero-power {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 5px;
+}
+.touch-battle #match #special {
+  grid-column: span 2;
+  width: 100%;
+  max-width: none;
+  color: #f5d389;
+}
+.touch-battle #match #power-zones {
+  display: flex;
+}
+.touch-battle #match #power-zones button {
+  flex: 1;
+  font-size: 10px;
+}
+.touch-battle #match #battle-timeline {
+  margin-top: 6px;
+}
+.touch-battle.targeting #deck-target {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.touch-battle #deck-target strong {
+  flex: 1;
+  margin-left: 6px;
+  font-size: 13px;
+  color: var(--gold);
+}
+.touch-battle #deck-target button {
+  padding-inline: 10px;
+}
+@media (max-width: 350px) {
+  .touch-battle #match #deck-pages button,
+  .touch-battle #match #commit {
+    padding-inline: 3px;
+    font-size: 11px;
+  }
+  .touch-battle #match[data-drawer=""] .field-commands button,
+  .touch-battle #match #deck-info {
+    font-size: 10px;
+  }
+}
+@media (orientation: landscape) {
+  .touch-battle #match .round-clock {
+    padding: 0;
+  }
+  .touch-battle #match #planning #placement-bar > div {
+    flex: 1 0 36%;
+    padding: 0;
+  }
+  .touch-battle #match #planning #placement-bar button {
+    flex: 0 0 15%;
+  }
+  .touch-battle #match #planning #placement-tip {
+    font-size: 11px;
+  }
+  .touch-battle #match #planning #placement-spec {
+    font-size: 9.5px;
+  }
+  .touch-battle:not(.placing)
+    #match:is([data-page="ships"], [data-page="shore"])
+    #planning {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.21fr);
+    gap: 6px;
+    align-items: center;
+  }
+  .touch-battle #match #planning .plan-header {
+    margin: 0;
+  }
+  .touch-battle #match #commit {
+    padding: 3px;
+  }
+  .touch-battle #planning .stores {
+    width: 30px;
+  }
+  .touch-battle #match #deck-pages button {
+    font-size: 11px;
+    padding: 1px;
+  }
+  .touch-battle #match #hand button {
+    height: 57px;
+  }
+  .touch-battle #hand .card-title {
+    font-size: 11px;
+    left: 3px;
+    right: 1px;
+    bottom: 3px;
+  }
+  .touch-battle #match[data-page="duty"] #planning .assignment {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 4px;
+  }
+  .touch-battle #match #planning .assignment :is(#destinations, .hero-duty) {
+    flex: 1;
+  }
+  .touch-battle #match[data-page="waves"] #planning .order-strip {
+    display: flex;
+    margin-top: 4px;
+  }
+  .touch-battle #match #planning .plan-slot strong:not(.slot-empty) {
+    display: none;
+  }
+  .touch-battle #match #planning .plan-actions {
+    width: auto;
+  }
+  .touch-battle:not(.targeting)
+    #match[data-drawer=""][data-picked="yes"]
+    #execution {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.29fr);
+  }
+  .touch-battle #match[data-drawer=""] #deck-rail {
+    grid-row: 1;
+    grid-column: 1;
+  }
+  .touch-battle #match #deck-rail button {
+    padding-inline: 3px;
+  }
+  .touch-battle #match #deck-sheet {
+    max-height: min(32dvh, 165px);
+  }
+}
+@media (orientation: landscape) and (max-width: 715px) {
+  .touch-battle #match #deck-orders button,
+  .touch-battle #match[data-drawer=""] #deck-rail button {
+    font-size: 10.5px;
+    padding: 2px 1px;
+  }
+  .touch-battle #match #deck-pages b {
+    display: block;
+  }
+  .touch-battle #match #planning :is(.plan-actions button, .card-title) {
+    font-size: 10px;
+  }
+}
+.touch-battle #match #planning .segmented [data-role]::after {
+  display: none;
+}
+.touch-battle #match:not([data-drawer="orders"]) #command-supply {
+  display: none;
+}
+.touch-battle #match #placement-bar.voyage #placement-tip {
+  grid-area: auto;
+}
+.touch-battle #match .hud #deck-view[aria-expanded="true"] {
+  border-color: #f4cd86;
+}
+.touch-battle
+  #match[data-page="duty"].phase-planning
+  .hud
+  [data-camera="hero"] {
+  background: #9adbd2;
+}
+.touch-battle #match #deck-info {
+  line-height: 1.1;
+}
+.touch-battle #deck-info[data-hp]::after {
+  content: attr(data-hp);
+  display: block;
+  color: #e8f5ef;
+  font-size: 10px;
+  font-weight: 450;
+}
+.touch-battle #match .hud .circle[data-action="pause"] {
+  font-size: 18px;
+}
+.touch-battle #match #pilot-actions {
+  right: max(3vw, var(--right));
+}
+.touch-battle #match #placement-bar .primary:disabled {
+  opacity: 0.52;
+}
+.touch-battle #match #placement-tip:not(.invalid) {
+  color: #baeee5;
+}
+.touch-battle #match #placement-bar.voyage > div {
+  display: flex;
+  align-items: flex-start;
+  flex-direction: column;
+}
+.touch-battle #match #placement-bar.voyage #placement-title {
+  flex: auto;
+}
+/* The old drawing buffer and projected markers may still be landscape-sized
+   for a frame after rotation. Never let them expand the mobile viewport. */
+#placement-layer {
+  overflow: hidden;
+}
+#placement-area {
+  width: 100%;
+  height: 100%;
+}
+.touch-battle #game {
+  overflow: clip;
+}
+.touch-battle #company-markers .company-badge {
+  height: 28px;
+  width: 52px;
+  min-width: 0;
+  font-size: 10px;
+  padding: 2px;
+  white-space: nowrap;
+}
+.touch-battle #company-markers .vessel-badge {
+  width: 66px;
+  justify-content: center;
+}
+.touch-battle #company-markers .vessel-badge.small {
+  width: 34px;
+}
+.touch-battle #order-pages {
+  display: none;
+}
+.touch-battle #match[data-drawer="orders"] #order-pages {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+  margin-bottom: 5px;
+}
+.touch-battle #match[data-drawer="orders"] #deck-sheet {
+  max-height: 200px;
+}
+.touch-battle
+  #match[data-drawer="orders"]:not([data-orders="tactics"])
+  #field-selection,
+.touch-battle
+  #match[data-drawer="orders"]:not([data-orders="power"])
+  .command-row,
+.touch-battle
+  #match[data-drawer="orders"]:not([data-orders="waves"])
+  #battle-timeline,
+.touch-battle
+  #match[data-drawer="orders"]:is([data-orders="waves"], [data-orders="power"])
+  .field-commands,
+.touch-battle
+  #match[data-drawer="orders"][data-orders="support"]
+  .field-commands
+  > :not(#field-artillery, #field-recon, #field-faction, #command-supply),
+.touch-battle
+  #match[data-drawer="orders"][data-orders="tactics"]
+  .field-commands
+  > :not(
+    [data-command="attackmove"],
+    [data-command="recall"],
+    [data-command="hold"],
+    [data-command="land"]
+  ),
+.touch-battle
+  #match[data-drawer="orders"][data-orders="tactics"]
+  #command-supply,
+.touch-battle #match #field-selection > div:first-child,
+.touch-battle #match .formation-control span {
+  display: none;
+}
+.touch-battle #match[data-drawer="orders"] .field-commands {
+  padding: 0;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.touch-battle
+  #match[data-drawer="orders"][data-orders="support"]
+  .field-commands {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.touch-battle #match[data-orders="support"] #command-supply {
+  grid-column: 1/-1;
+  grid-row: 1;
+}
+.touch-battle #match .command-row {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.touch-battle #match #power-label {
+  display: none;
+}
+.touch-battle #match #power-help {
+  font-size: 11px;
+  color: var(--gold);
+}
+.touch-battle #match #power-zones button {
+  padding: 2px !important;
+  width: auto;
+}
+.touch-battle #match #execution .hero-power > div:first-child {
+  display: block;
+  min-width: 0;
+}
+.touch-battle #match #execution .hero-power {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr);
+}
+.touch-battle #match #execution #special {
+  color: #101f27;
+  background: #f2cf86;
+}
+.touch-battle
+  #match[data-orders="waves"][data-drawer="orders"]
+  #battle-timeline {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+  margin: 0;
+}
+.touch-battle #match #execution .timeline-order {
+  min-height: 40px;
+  display: block;
+  white-space: normal;
+  font-size: 10px;
+  line-height: 1.14;
+  text-align: center;
+  padding: 4px;
+}
+.touch-battle #match #execution .timeline-order small {
+  font-size: 11px;
+  display: block;
+}
+.touch-battle #match[data-drawer="orders"] #field-selection {
+  flex-wrap: nowrap;
+  justify-content: center;
+}
+.touch-battle #match[data-drawer="orders"] #field-selection .force-filters {
+  min-width: 0;
+}
+.touch-battle #match #execution .force-filters button {
+  flex: 1 1 0;
+}
+.touch-battle #match #deck-sheet #field-selection .formation-control {
+  flex: none;
+}
+.touch-battle #match[data-drawer="orders"] #deck-orders {
+  min-width: 0;
+}
+.touch-battle #match[data-drawer="orders"] .field-commands button {
+  padding: 3px;
+  overflow-wrap: anywhere;
+}
+.touch-battle #match #deck-rail [data-drawer][aria-expanded="true"] {
+  color: #ffe1a9;
+  background: #35403e;
+}
+@media (orientation: landscape) {
+  .touch-battle #match[data-drawer="orders"] #deck-sheet {
+    display: grid;
+    gap: 6px;
+    grid-template-columns: 24% minmax(0, 1fr);
+    align-items: center;
+    max-height: 112px;
+  }
+  .touch-battle #match[data-drawer="orders"] #order-pages {
+    grid-template-columns: 1fr 1fr;
+    margin-bottom: 0;
+  }
+  .touch-battle #match[data-drawer="orders"] #order-pages button {
+    font-size: 11px;
+    padding-inline: 1px;
+  }
+}
+.touch-battle #match[data-drawer="units"] #deck-rail [data-drawer="orders"],
+.touch-battle #match:not([data-drawer="units"]) #deck-group {
+  display: none;
+}
+@media (max-width: 385px) {
+  .touch-battle #match #pilot-objective {
+    top: calc(var(--report-y) + 57px);
+    right: auto;
+    left: var(--left);
+  }
+}
+.touch-battle #match #pilot-info {
+  max-width: min(255px, 62vw);
+}
+.touch-battle #match #pilot-info > div {
+  min-width: 0;
+}
+.touch-battle #match #pilot-center {
+  flex-shrink: 0;
+}
+.touch-battle #match #pilot-objective {
+  font-size: 11px;
+  max-width: 33vw;
+}
+@media (max-width: 385px) {
+  .touch-battle #match #pilot-info {
+    max-width: 240px;
+  }
+  .touch-battle #match #pilot-objective {
+    max-width: none;
+  }
+}
+
 /* Keep the heading, close button and final actions outside the scroll area. */
 #dialog {
   --inset: clamp(16px, 3vw, 26px);
@@ -6956,6 +7974,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       </button>
       <div id="modal"></div>
     </dialog>
-    <script defer src="./isles-VBNZ3J56.js" onerror="document.getElementById('loading').textContent='Isles of War could not load. Check your connection and reload.'"></script>
+    <script defer src="./isles-3Y6BXT3Y.js" onerror="document.getElementById('loading').textContent='Isles of War could not load. Check your connection and reload.'"></script>
   </body>
 </html>
