@@ -1,18 +1,18 @@
 # Isles of War credits
 
-The command card illustrations are original OpenAI-generated artwork.
+The shore and support card illustrations are original OpenAI-generated artwork. The new ship cards are renders of the fleet models.
 
 # Harbor models and materials
 
-Isles of War features these models and textures. The ship and environmental scans come from Poly Haven, which publishes these assets under CC0. [Poly Haven asset license](https://polyhaven.com/license) · [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)
+Isles of War features these models and textures. The earlier sailing ships and current environmental scans come from Poly Haven, which publishes these assets under CC0. [Poly Haven asset license](https://polyhaven.com/license) · [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)
 
 | Game asset | Original and creator | Preparation for this build |
 | ------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Commander, versions 0.3–0.5 | [Pirate Captain by Shurt](https://sketchfab.com/3d-models/pirate-captain-bae2223031094f629ad86242e26a37e6), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | Retrieved from the public Allen Institute Objaverse archive. The file retains the original author and license metadata. Reduced mesh and texture resolution, changed coat alpha handling, and renamed the original animation `Idle`, and added in-place `Walk` and `Run` loops. The original portraits used this mesh; v0.6 replaces them with the nine independent commanders below. |
 | Crew | [Pirate Deckhand by vinish.dev](https://vinish.dev/free-3d-models/pirates#pirate-deckhand), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | Reduced geometry, combined materials and baked a color atlas. Preserved the original skin and `Idle`, `Walk` and `Run` clips. |
 | Palm, versions 0.3–0.5 | [Palm Tree by Polyfork](https://polyfork.dev/asset/palm-tree-a307da), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | Original free GLB. [Polyfork mesh licensing](https://polyfork.dev/licensing) |
-| Sailing ship | [Ship Pinnace](https://polyhaven.com/a/ship_pinnace) by James Ray Cock, Rico Cilliers, Nicolò Zubbini and Yann Kervran | Reduced geometry and textures while keeping the seven separately addressable ship parts. |
-| Second sailing ship | [Dutch Ship Medium](https://polyhaven.com/a/dutch_ship_medium) by James Ray Cock, Nicolò Zubbini and Rico Cilliers | Reduced hull, canvas, rigging and material resolution for the fleet. |
+| Sailing ship (through 0.10) | [Ship Pinnace](https://polyhaven.com/a/ship_pinnace) by James Ray Cock, Rico Cilliers, Nicolò Zubbini and Yann Kervran | Reduced geometry and textures while keeping the seven separately addressable ship parts. |
+| Second sailing ship (through 0.10) | [Dutch Ship Medium](https://polyhaven.com/a/dutch_ship_medium) by James Ray Cock, Nicolò Zubbini and Rico Cilliers | Reduced hull, canvas, rigging and material resolution for the fleet. |
 | Harbor cottage (archived, replaced in v0.7) | [Huis5 by marlenegrol313](https://sketchfab.com/3d-models/huis5-4049df4c2de848d29ff761f0d00a8fa5), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | Retrieved from Objaverse, centered at ground level, scaled to 7.4 metres tall, and resized textures. |
 | Harbor storehouse | [Medieval house by DoniTodorov](https://sketchfab.com/3d-models/medieval-house-a8ad9d2723444b1b8ac054c232e61f12), credited as DonislavTodorov in the original GLB, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | Downloaded the author-licensed Objaverse archival copy, joined and simplified the mesh, and centered, scaled and resized its PBR textures. |
 | Dock barrel | [Wooden Barrels 01](https://polyhaven.com/a/wooden_barrels_01) by James Ray Cock | Selected one upright barrel, centered its origin and reduced mesh and texture size. |
@@ -80,6 +80,10 @@ For Isles of War v0.9, we shortened and refinished Andy Woodhead’s digital pro
 The opening paintings of the strait and the breached gate and the portrait of Captain Inez Maris were created with OpenAI image generation for Isles of War. The game uses them as story illustrations. The world and the gallery render in real time.
 
 This update adds original procedural naval motion, wildlife, landmarks, commander regalia and infantry animation to the previously credited models. The Veiled reuse those character rigs with new outfits and effects. The original source licenses still apply.
+
+## The Lightkeepers
+
+The eighteen sailing ships, naval card renders, faction-specific city architecture, new clothing, accessories and weapon meshes are original procedural work. New accessories attach to the credited character rigs above. Older hulls are listed for earlier releases. The tide fairy portrait of Captain Maris and the vision of Orra are original story illustrations created with OpenAI image generation.
 
 
 # Coastal daylight environment

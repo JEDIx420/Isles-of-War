@@ -1,8 +1,15 @@
 [![Isles of War](preview.jpg)](https://jedix420.github.io/Isles-of-War/)
 
-[**Play Isles of War · The Third Light**](https://jedix420.github.io/Isles-of-War/)
+[**Play Isles of War · The Lightkeepers**](https://jedix420.github.io/Isles-of-War/)
 
 Two forts keep the strait open by lighting their beacons together. A bell has sounded from the drowned island of Orra. Each fort holds one of the lenses that could bring it back.
+
+### The Lightkeepers
+
+- **The story of the two lights** on the main menu introduces the drowned harbor. Your first briefing explains why this rival has declared war. Choose **Take command** when you’re ready to start the clock.
+- **Ask Maris** opens your tide fairy’s field guide. In battle, tap her portrait to pause and ask a question, or press **?**. She uses the current mission and a searchable set of game topics. Your question stays in the browser.
+- On foot, tap **the objective** or press **F** to turn the camera toward the next mark. Gold chevrons take you through the gate to the keep. Aqua marks your defensive post or an invading force. Strike with troops nearby to damage a structure. Parry a blow and you have 1.6 seconds to counter against a hero or company.
+- Compare the 18 ships and three entirely rebuilt Veiled cities by choosing the same exhibit under different flags in **3D Gallery**.
 
 ### Your first landing
 
@@ -20,6 +27,6 @@ This single-player edition uses local site storage. One full battle saves about 
 
 Three coastal factions are free to command. The Drowned Court, Sunforged and Thornkin appear in the gallery and as AI opponents. They share the same combat rules and costs as their coastal counterparts. They remain locked for player command. No purchases are enabled.
 
-Play with a mouse and keyboard or a touchscreen in a WebGL 2 browser. The first visit prepares roughly 40 MB of media. **Start early** or your browser’s data-saving preference lets the game fetch more of it during play. Keep your connection available. Dynamic graphics quality is on by default. Reduced motion disables impact shake.
+Play with a mouse and keyboard or a touchscreen in a WebGL 2 browser. The first visit prepares roughly 38 MB of media. **Start early** or your browser’s data-saving preference lets the game fetch more of it during play. Keep your connection available. Dynamic graphics quality is on by default. Reduced motion disables impact shake.
 
 See [art, audio and software credits](CREDITS.md) for creators, licenses and adaptations.
