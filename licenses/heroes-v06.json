@@ -1,0 +1,110 @@
+[
+  {
+    "creator": "Grab3D",
+    "source": "https://grab3d.com/models/characters/pirate/",
+    "download": "https://grab3d.com/dl/pirate-rigged/pirate-rigged.glb",
+    "license": "CC0-1.0",
+    "licenseURL": "https://grab3d.com/dl/pirate/LICENSE.txt",
+    "licenseFile": "grab3d-pirate-LICENSE.txt",
+    "sourceSHA256": "1646442b39cb3168c14001a47f7ea20b32543538adb770b692582148fe308927",
+    "origin": "AI-assisted Meshy base mesh/textures, subsequently cleaned, scaled, textured and checked in Blender by Grab3D.",
+    "modifications": "Geometry reduced, embedded PBR textures resized, locomotion root travel removed, authored breathing/idle/cast/brace/attack clips added.",
+    "retrieved": "2026-12-03"
+  },
+  {
+    "creator": "Grab3D",
+    "source": "https://grab3d.com/models/characters/steampunk-inventor/",
+    "download": "https://grab3d.com/dl/steampunk-inventor-rigged/steampunk-inventor-rigged.glb",
+    "license": "CC0-1.0",
+    "licenseURL": "https://grab3d.com/dl/steampunk-inventor/LICENSE.txt",
+    "licenseFile": "grab3d-steampunk-inventor-LICENSE.txt",
+    "sourceSHA256": "3ac065ed705b418131a6ea485f9e8dab279ba33a1be8cc10e61bf7fc88098a93",
+    "origin": "AI-assisted Meshy base mesh/textures, subsequently cleaned, scaled, textured and checked in Blender by Grab3D.",
+    "modifications": "Geometry reduced, embedded PBR textures resized, locomotion root travel removed, authored breathing/idle/cast/brace/attack clips added.",
+    "retrieved": "2026-12-03"
+  },
+  {
+    "creator": "Grab3D",
+    "source": "https://grab3d.com/models/characters/female-knight/",
+    "download": "https://grab3d.com/dl/female-knight-rigged/female-knight-rigged.glb",
+    "license": "CC0-1.0",
+    "licenseURL": "https://grab3d.com/dl/female-knight/LICENSE.txt",
+    "licenseFile": "grab3d-female-knight-LICENSE.txt",
+    "sourceSHA256": "7f2d2eb73459e06925ada798b3e0ff779ba93255552d2177c4c5a0fbdd83eb4d",
+    "origin": "AI-assisted Meshy base mesh/textures, subsequently cleaned, scaled, textured and checked in Blender by Grab3D.",
+    "modifications": "Geometry reduced, embedded PBR textures resized, locomotion root travel removed, authored breathing/idle/cast/brace/attack clips added.",
+    "retrieved": "2026-12-03"
+  },
+  {
+    "creator": "Grab3D",
+    "source": "https://grab3d.com/models/characters/elf/",
+    "download": "https://grab3d.com/dl/elf-rigged/elf-rigged.glb",
+    "license": "CC0-1.0",
+    "licenseURL": "https://grab3d.com/dl/elf/LICENSE.txt",
+    "licenseFile": "grab3d-elf-LICENSE.txt",
+    "sourceSHA256": "4e4a39579a2d7d799fd428d16afea5d1018d9f35d65f7d8da264cf2d9414f327",
+    "origin": "AI-assisted Meshy base mesh/textures, subsequently cleaned, scaled, textured and checked in Blender by Grab3D.",
+    "modifications": "Geometry reduced, embedded PBR textures resized, locomotion root travel removed, authored breathing/idle/cast/brace/attack clips added.",
+    "retrieved": "2026-12-03"
+  },
+  {
+    "creator": "Grab3D",
+    "source": "https://grab3d.com/models/characters/hooded-rogue/",
+    "download": "https://grab3d.com/dl/hooded-rogue-rigged/hooded-rogue-rigged.glb",
+    "license": "CC0-1.0",
+    "licenseURL": "https://grab3d.com/dl/hooded-rogue/LICENSE.txt",
+    "licenseFile": "grab3d-hooded-rogue-LICENSE.txt",
+    "sourceSHA256": "52d1ca7aa97339873727696818d0aa257027f747a024d4c208feef5c68c8bdb7",
+    "origin": "AI-assisted Meshy base mesh/textures, subsequently cleaned, scaled, textured and checked in Blender by Grab3D.",
+    "modifications": "Geometry reduced, embedded PBR textures resized, locomotion root travel removed, authored breathing/idle/cast/brace/attack clips added.",
+    "retrieved": "2026-12-03"
+  },
+  {
+    "creator": "Grab3D",
+    "source": "https://grab3d.com/models/characters/barbarian/",
+    "download": "https://grab3d.com/dl/barbarian-rigged/barbarian-rigged.glb",
+    "license": "CC0-1.0",
+    "licenseURL": "https://grab3d.com/dl/barbarian/LICENSE.txt",
+    "licenseFile": "grab3d-barbarian-LICENSE.txt",
+    "sourceSHA256": "ffd23ef2912ffab6a24e8430a84d4dd4ff8ed0102c676d6fa18bcf57ecc00c20",
+    "origin": "AI-assisted Meshy base mesh/textures, subsequently cleaned, scaled, textured and checked in Blender by Grab3D.",
+    "modifications": "Geometry reduced, embedded PBR textures resized, locomotion root travel removed, authored breathing/idle/cast/brace/attack clips added.",
+    "retrieved": "2026-12-03"
+  },
+  {
+    "creator": "Grab3D",
+    "source": "https://grab3d.com/models/characters/leather-armor-warrior/",
+    "download": "https://grab3d.com/dl/leather-armor-warrior-rigged/leather-armor-warrior-rigged.glb",
+    "license": "CC0-1.0",
+    "licenseURL": "https://grab3d.com/dl/leather-armor-warrior/LICENSE.txt",
+    "licenseFile": "grab3d-leather-armor-warrior-LICENSE.txt",
+    "sourceSHA256": "f35915e9252a21f8d9109afd778d4cbdb7bed2ad8424a426d36cef7832afe79a",
+    "origin": "AI-assisted Meshy base mesh/textures, subsequently cleaned, scaled, textured and checked in Blender by Grab3D.",
+    "modifications": "Geometry reduced, embedded PBR textures resized, locomotion root travel removed, authored breathing/idle/cast/brace/attack clips added.",
+    "retrieved": "2026-12-03"
+  },
+  {
+    "creator": "Grab3D",
+    "source": "https://grab3d.com/models/characters/samurai/",
+    "download": "https://grab3d.com/dl/samurai-rigged/samurai-rigged.glb",
+    "license": "CC0-1.0",
+    "licenseURL": "https://grab3d.com/dl/samurai/LICENSE.txt",
+    "licenseFile": "grab3d-samurai-LICENSE.txt",
+    "sourceSHA256": "9d7873cbde9425cb9ad664fb479eab679692fa6baca11bce3d686a40d722becf",
+    "origin": "AI-assisted Meshy base mesh/textures, subsequently cleaned, scaled, textured and checked in Blender by Grab3D.",
+    "modifications": "Geometry reduced, embedded PBR textures resized, locomotion root travel removed, authored breathing/idle/cast/brace/attack clips added.",
+    "retrieved": "2026-12-03"
+  },
+  {
+    "creator": "Grab3D",
+    "source": "https://grab3d.com/models/characters/king/",
+    "download": "https://grab3d.com/dl/king-rigged/king-rigged.glb",
+    "license": "CC0-1.0",
+    "licenseURL": "https://grab3d.com/dl/king/LICENSE.txt",
+    "licenseFile": "grab3d-king-LICENSE.txt",
+    "sourceSHA256": "d727d646a6f1304bc3d1b73633b950947db6452c9d370161f100fc362aac3490",
+    "origin": "AI-assisted Meshy base mesh/textures, subsequently cleaned, scaled, textured and checked in Blender by Grab3D.",
+    "modifications": "Geometry reduced, embedded PBR textures resized, locomotion root travel removed, authored breathing/idle/cast/brace/attack clips added.",
+    "retrieved": "2026-12-03"
+  }
+]

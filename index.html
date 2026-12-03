@@ -1,0 +1,6360 @@
+<!doctype html>
+<html data-edition="solo" lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#0b131b" />
+    <title>Isles of War</title>
+    <meta name="application-name" content="Isles of War" />
+    <meta
+      name="description"
+      content="Command a fleet, defend your island and lead the charge through the rival fort in this 3D strategy game."
+    />
+    <meta property="og:title" content="Isles of War" />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:description"
+      content="Command a fleet, defend your island and lead the charge through the rival fort in this 3D strategy game."
+    />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2080%2080%22%3E%3Crect%20width%3D%2280%22%20height%3D%2280%22%20rx%3D%2216%22%20fill%3D%22%23081a25%22/%3E%3Cpath%20fill%3D%22%23ffd589%22%20d%3D%22M40%203l3%208%208%203-8%203-3%208-3-8-8-3%208-3Z%20M36%2022Q20%2038%2013%2054q12-5%2023%200-5-10%200-32Zm8%200q16%2016%2023%2032-12-5-23%200%205-10%200-32Z%20M7%2055q33%2010%2066%200L40%2074Z%22/%3E%3C/svg%3E"
+    />
+    <style>
+      :root {
+  font-family:
+    "DM Sans",
+    system-ui,
+    -apple-system,
+    sans-serif;
+  color: #e9eff5;
+  background: #08121a;
+  --gold: #f4cc7b;
+  --muted: #8fa6b5;
+  --panel: rgba(10, 19, 28, 0.94);
+  --blue: #73c8e5;
+  --coral: #ec987f;
+  --line: rgba(179, 207, 225, 0.16);
+  font-synthesis: none;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  overflow: hidden;
+}
+button,
+select,
+input {
+  font: inherit;
+}
+button {
+  color: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+button:disabled {
+  opacity: 0.38;
+  cursor: default;
+}
+button:focus-visible,
+select:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+button {
+  border: 0;
+}
+button,
+select {
+  border-radius: 6px;
+}
+button:hover:not(:disabled) {
+  filter: brightness(1.16);
+}
+[hidden] {
+  display: none !important;
+}
+h1,
+h2,
+p {
+  margin: 0;
+}
+#game,
+#world,
+#welcome,
+#setup,
+#match {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+}
+#world {
+  display: block;
+  touch-action: none;
+}
+#loading {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  background: #08121a;
+  z-index: 20;
+  letter-spacing: 0.14em;
+  font-size: 13px;
+}
+.eyebrow {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: var(--gold);
+  text-transform: uppercase;
+}
+.primary {
+  background: var(--gold);
+  color: #15212b;
+  min-height: 44px;
+  padding: 12px 22px;
+  display: inline-flex;
+  gap: 24px;
+  align-items: center;
+  justify-content: space-between;
+  font-weight: 750;
+  font-size: 13px;
+  box-shadow: 0 2px 18px #0002;
+}
+.primary:hover {
+  background: #ffe0a5;
+}
+.quiet,
+.text-button,
+.circle {
+  background: #122432bd;
+  color: #c7d5df;
+  border: 1px solid var(--line);
+  font-size: 12px;
+  padding: 8px 12px;
+}
+.quiet {
+  background: transparent;
+}
+.text-button {
+  background: transparent;
+  border: 0;
+}
+.circle {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  font-size: 15px;
+  border-radius: 50%;
+}
+.welcome-shade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, #07111be8, rgba(7, 17, 27, 0.55) 47%, transparent),
+    linear-gradient(0deg, #07111bdb, transparent 35%);
+  pointer-events: none;
+}
+.brand {
+  position: absolute;
+  top: 30px;
+  left: 4vw;
+  right: 4vw;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+}
+.brand-mark {
+  font-size: 25px;
+  color: var(--gold);
+}
+.brand .quiet:first-of-type {
+  margin-left: auto;
+}
+.brand .quiet {
+  letter-spacing: normal;
+}
+.welcome-copy {
+  position: absolute;
+  left: 7vw;
+  top: 50%;
+  transform: translateY(-45%);
+  max-width: 700px;
+}
+.welcome-copy h1 {
+  font-family: Georgia, serif;
+  font-size: clamp(42px, 6.2vw, 90px);
+  font-weight: 400;
+  line-height: 1.02;
+  letter-spacing: -0.055em;
+  margin: 20px 0;
+}
+.welcome-copy h1 em {
+  color: var(--gold);
+  font-size: 0.78em;
+  font-weight: 400;
+}
+.intro {
+  color: #b9c9d5;
+  font-size: 16px;
+  line-height: 1.6;
+  margin: 20px 0 24px;
+}
+.enter {
+  min-width: 210px;
+  min-height: 50px;
+}
+.welcome-foot {
+  position: absolute;
+  bottom: 25px;
+  left: 4vw;
+  right: 4vw;
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: #b5c5d1;
+}
+.setup-panel {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 560px;
+  max-width: 100%;
+  background: linear-gradient(90deg, #08121bf7, #0b1721f0);
+  padding: 25px 36px;
+  overflow: auto;
+  border-right: 1px solid var(--line);
+}
+.back {
+  margin-bottom: 30px;
+}
+.setup-panel h1 {
+  font:
+    40px/1.08 Georgia,
+    serif;
+  letter-spacing: -0.04em;
+  margin: 12px 0 24px;
+}
+.faction-choices {
+  display: grid;
+  gap: 8px;
+}
+.faction-choice {
+  background: #122330;
+  display: grid;
+  grid-template-columns: 36px 1fr;
+  gap: 12px;
+  text-align: left;
+  padding: 12px;
+  border: 1px solid var(--line);
+}
+.faction-choice strong {
+  font-size: 14px;
+  display: block;
+}
+.faction-choice small {
+  font-size: 11px;
+  color: #96aebd;
+  display: block;
+  line-height: 1.5;
+  margin-top: 4px;
+}
+.faction-emblem {
+  font-size: 26px;
+  color: #a2d4d8;
+  align-self: center;
+  text-align: center;
+}
+.faction-choice.active {
+  border-color: var(--gold);
+  background: #203039;
+}
+.select-hero {
+  margin: 24px 0 12px;
+}
+.hero-choices {
+  display: flex;
+  gap: 8px;
+}
+.hero-choice {
+  background: #112330;
+  border: 1px solid var(--line);
+  flex: 1;
+  min-width: 0;
+  text-align: left;
+  padding: 0 0 9px;
+  overflow: hidden;
+}
+.hero-choice .hero-face {
+  height: 80px;
+  background-image: var(--portraits);
+  background-size: 300% 100%;
+  display: block;
+}
+.hero-choice strong,
+.hero-choice small {
+  display: block;
+  padding: 0 9px;
+}
+.hero-choice strong {
+  font-size: 12px;
+  margin-top: 8px;
+}
+.hero-choice small {
+  color: #a9bdcb;
+  font-size: 10px;
+  margin-top: 4px;
+}
+.hero-choice.active {
+  border-color: var(--gold);
+  background: #29383d;
+}
+.hero-starfall {
+  background-position: 0 center;
+}
+.hero-tempest {
+  background-position: 50% center;
+}
+.hero-bastion {
+  background-position: 100% center;
+}
+.setup-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 25px;
+  gap: 15px;
+}
+.setup-bottom label {
+  color: #97adbe;
+  font-size: 11px;
+}
+.setup-bottom select {
+  display: block;
+  background: #152734;
+  border: 1px solid var(--line);
+  color: white;
+  padding: 7px;
+  margin-top: 5px;
+}
+#match {
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+.hud {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: grid;
+  grid-template-columns:
+    36px minmax(100px, 230px) 110px minmax(100px, 230px)
+    36px;
+  justify-content: center;
+  gap: 25px;
+  padding: 16px;
+  background: linear-gradient(0deg, transparent, #07131ce8);
+  align-items: center;
+  pointer-events: auto;
+}
+.player-keep {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px 12px;
+  font-size: 12px;
+}
+.player-keep > span {
+  color: #a4cce1;
+  font-weight: 700;
+}
+.player-keep strong {
+  font-size: 11px;
+  font-weight: 500;
+}
+.keep-meter {
+  height: 3px;
+  width: 100%;
+  background: #66869c36;
+}
+.keep-meter i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--blue);
+  transition: width 0.5s;
+}
+.rival .keep-meter i {
+  background: var(--coral);
+}
+.rival > span {
+  color: var(--coral);
+}
+.round-clock {
+  text-align: center;
+}
+.round-clock > span,
+.round-clock small {
+  display: block;
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  color: #b5c5d1;
+  text-transform: uppercase;
+}
+.round-clock strong {
+  font-size: 25px;
+  letter-spacing: -0.06em;
+  line-height: 1.3;
+  font-variant-numeric: tabular-nums;
+}
+.round-clock small {
+  color: var(--gold);
+  font-size: 8px;
+}
+.scene-top {
+  position: absolute;
+  top: 88px;
+  left: 24px;
+  right: 24px;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  align-items: start;
+  pointer-events: auto;
+}
+#cameras {
+  display: flex;
+  padding: 3px;
+  gap: 2px;
+  background: #081722cc;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  backdrop-filter: blur(12px);
+}
+#cameras button {
+  background: transparent;
+  color: #9eb6c7;
+  font-size: 11px;
+  padding: 7px 11px;
+}
+#cameras button.active {
+  background: #294454;
+  color: #f4e4c6;
+}
+#rival-hand {
+  background: #081722cc;
+  border-radius: 7px;
+}
+#city-panel {
+  position: absolute;
+  top: 145px;
+  left: 24px;
+  width: 187px;
+  background: #0a1923bf;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  padding: 10px;
+  pointer-events: auto;
+  backdrop-filter: blur(10px);
+}
+.city-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  color: #adc1ce;
+  font-size: 10px;
+}
+.city-title button {
+  padding: 0;
+  border: 0;
+  font-size: 10px;
+}
+.zone-stat {
+  display: block;
+  width: 100%;
+  background: transparent;
+  text-align: left;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  padding: 9px 2px;
+}
+.zone-stat div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11px;
+}
+.zone-stat strong {
+  font-size: 10px;
+  font-weight: 500;
+  color: #d4dce2;
+}
+.zone-stat small {
+  display: block;
+  color: #839eaf;
+  font-size: 9px;
+  margin-top: 5px;
+}
+.zone-stat i {
+  display: block;
+  height: 2px;
+  background: #789cad;
+  margin-top: 6px;
+}
+.zone-stat.breached strong {
+  color: #ffb08c;
+}
+.zone-stat.active {
+  color: var(--gold);
+}
+#zone-markers {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.zone-marker {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  font-size: 9px;
+  background: #102a3bdd;
+  border: 1px solid #91bbd185;
+  border-radius: 4px;
+  color: #e7f4fd;
+  padding: 5px 8px;
+  pointer-events: auto;
+  white-space: nowrap;
+}
+.zone-marker.enemy {
+  border-color: #cd93748c;
+  background: #38241ed9;
+}
+.zone-marker.selected {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+#connection {
+  position: absolute;
+  top: 126px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #803f24;
+  color: white;
+  font-size: 12px;
+  padding: 8px 14px;
+  border-radius: 5px;
+}
+#toast {
+  position: absolute;
+  left: 50%;
+  bottom: 340px;
+  transform: translate(-50%, 8px);
+  background: #102737ee;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  font-size: 12px;
+  padding: 9px 18px;
+  max-width: 80%;
+  text-align: center;
+  opacity: 0;
+  transition: 0.2s;
+  pointer-events: none;
+}
+#toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+#phase-banner {
+  position: absolute;
+  top: 30%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  opacity: 0;
+  transition: opacity 0.4s;
+  pointer-events: none;
+  text-shadow: 0 2px 20px #0009;
+  font:
+    italic 45px Georgia,
+    serif;
+  white-space: nowrap;
+}
+#phase-banner.show {
+  opacity: 1;
+}
+#phase-banner small {
+  display: block;
+  font: 10px system-ui;
+  letter-spacing: 0.2em;
+  margin-bottom: 8px;
+  color: var(--gold);
+}
+.council,
+#execution {
+  position: relative;
+  flex: none;
+  pointer-events: auto;
+  margin: 0 18px 16px;
+  background: linear-gradient(125deg, #0b1824f5, #0c1b26ee);
+  border: 1px solid #63819150;
+  border-radius: 12px;
+  box-shadow: 0 -12px 60px #04101b44;
+  backdrop-filter: blur(20px);
+  padding: 14px 19px 16px;
+}
+.council-top,
+.battle-top {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+.council h2,
+#execution h2 {
+  font-size: 18px;
+  font-weight: 550;
+  margin-top: 4px;
+  letter-spacing: -0.035em;
+}
+.stores {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--gold);
+}
+.stores strong {
+  font-size: 28px;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.stores span {
+  font-size: 9px;
+  line-height: 1.25;
+  color: #97aebe;
+}
+.plan-editor {
+  display: flex;
+  gap: 20px;
+  align-items: stretch;
+}
+.sequence {
+  flex: 1;
+  min-width: 0;
+}
+.row-label {
+  font-size: 9px;
+  font-weight: 650;
+  letter-spacing: 0.11em;
+  color: #99afbd;
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 7px;
+}
+.row-label span {
+  font-size: 9px;
+  font-weight: 400;
+  letter-spacing: normal;
+  color: #7893a5;
+}
+#slots {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 7px;
+}
+.plan-slot {
+  position: relative;
+  min-height: 64px;
+  background: #12293980;
+  border: 1px dashed #4c6c7d;
+  border-radius: 5px;
+  text-align: left;
+  padding: 8px 8px 7px;
+  overflow: hidden;
+  transition: background 0.15s;
+}
+.plan-slot .slot-time {
+  font-size: 9px;
+  color: #8fabbf;
+  position: relative;
+  z-index: 1;
+}
+.plan-slot strong {
+  display: block;
+  font-size: 11px;
+  line-height: 1.2;
+  margin-top: 5px;
+  position: relative;
+  z-index: 1;
+}
+.plan-slot small {
+  display: block;
+  font-size: 9px;
+  color: #a4bdcb;
+  margin-top: 3px;
+  position: relative;
+  z-index: 1;
+}
+.plan-slot .slot-empty {
+  font-size: 19px;
+  color: #6a8a9f;
+  font-weight: 300;
+}
+.plan-slot.filled {
+  border-style: solid;
+  background: #1c3444;
+}
+.plan-slot.active {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 1px #d8b56c55;
+}
+.plan-slot.filled:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #0b1b29ed, #0b1b2988);
+  z-index: 0;
+}
+.slot-art {
+  position: absolute;
+  inset: -6px 0 -6px 30%;
+  background-image: var(--cards);
+  background-size: 300% 300%;
+}
+.assignment {
+  flex: 0 0 270px;
+}
+.assignment .row-label {
+  margin-bottom: 7px;
+}
+#destinations,
+.segmented,
+.power-zones {
+  display: flex;
+  gap: 3px;
+}
+#destinations button,
+.segmented button,
+.power-zones button,
+.helm button {
+  background: #183041;
+  color: #99b5c7;
+  border: 1px solid transparent;
+  padding: 6px 9px;
+  font-size: 10px;
+  flex: 1;
+}
+#destinations button.active,
+.segmented button.active,
+.power-zones button.active {
+  color: #f2d79e;
+  border-color: #b49a6155;
+  background: #334039;
+}
+.hero-duty {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 7px;
+}
+.hero-duty > span {
+  font-size: 9px;
+  color: #a7bac8;
+  max-width: 70px;
+  line-height: 1.2;
+}
+.segmented {
+  flex: 1;
+}
+.segmented button {
+  font-size: 9px;
+  padding: 5px;
+}
+.hand-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 11px 0 7px;
+  font-size: 10px;
+  color: #8da7b9;
+}
+.hand-heading button {
+  font-size: 10px;
+  padding: 0;
+  border: 0;
+}
+#hand {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 9px;
+}
+.order-card {
+  position: relative;
+  height: 95px;
+  background: #162833;
+  border: 1px solid #7093a347;
+  border-radius: 6px;
+  overflow: hidden;
+  text-align: left;
+  padding: 0;
+  transition:
+    transform 0.18s,
+    border-color 0.18s;
+}
+.order-card:hover:not(:disabled) {
+  transform: translateY(-4px);
+  border-color: #bbd9e7;
+}
+.order-card.active {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 1px var(--gold);
+}
+.card-art {
+  position: absolute;
+  inset: 0;
+  background-image: var(--cards);
+  background-size: 300% 300%;
+}
+.order-card:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, #081724f5, transparent 80%);
+}
+.card-title {
+  position: absolute;
+  bottom: 9px;
+  left: 10px;
+  right: 5px;
+  z-index: 1;
+  font-size: 12px;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+.card-cost {
+  position: absolute;
+  right: 7px;
+  top: 7px;
+  min-width: 22px;
+  height: 22px;
+  display: grid;
+  place-content: center;
+  font-size: 12px;
+  font-weight: 700;
+  color: #12222e;
+  background: #f1d49c;
+  border-radius: 50%;
+  z-index: 1;
+}
+.order-card .card-kind {
+  position: absolute;
+  left: 9px;
+  top: 8px;
+  z-index: 1;
+  font-size: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #fff;
+  text-shadow: 0 1px 3px black;
+}
+.card-cutter {
+  background-position: 0 0;
+}
+.card-brig {
+  background-position: 50% 0;
+}
+.card-barge {
+  background-position: 100% 0;
+}
+.card-guard {
+  background-position: 0 50%;
+}
+.card-tower {
+  background-position: 50% 50%;
+}
+.card-barrier {
+  background-position: 100% 50%;
+}
+.card-mortar {
+  background-position: 0 100%;
+}
+.card-starfall {
+  background-position: 50% 100%;
+}
+.card-tempest {
+  background-position: 100% 100%;
+}
+.battle-tools {
+  display: flex;
+  gap: 7px;
+}
+#execution {
+  padding: 14px 19px;
+}
+#battle-timeline {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 11px;
+}
+.timeline-order {
+  flex: 1;
+  background: #1c3341;
+  border: 1px solid var(--line);
+  padding: 8px 10px;
+  border-radius: 5px;
+  font-size: 11px;
+  position: relative;
+  overflow: hidden;
+}
+.timeline-order small {
+  color: #8faab9;
+  font-size: 9px;
+  margin-right: 8px;
+}
+.timeline-order.spent {
+  opacity: 0.4;
+}
+.timeline-order.next {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+.command-row {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+}
+.selected-unit {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex: 1;
+}
+.selected-unit > .eyebrow {
+  max-width: 60px;
+  font-size: 8px;
+  line-height: 1.5;
+}
+#vessel {
+  background: #112636;
+  color: #d0e1ee;
+  border: 1px solid var(--line);
+  padding: 8px;
+  font-size: 11px;
+  min-width: 150px;
+}
+.helm {
+  display: flex;
+  gap: 3px;
+}
+.hero-power {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1.3;
+}
+.hero-power > div:first-child {
+  min-width: 90px;
+}
+.hero-power strong {
+  font-size: 10px;
+  font-weight: 400;
+  color: #9bb2c3;
+  display: block;
+  margin-top: 4px;
+}
+.special {
+  background: linear-gradient(130deg, #477685, #325562);
+  color: white;
+  padding: 11px 14px;
+  border: 1px solid #a3d4df90;
+  font-size: 12px;
+  font-weight: 700;
+  min-width: 140px;
+}
+.power-zones button {
+  padding: 6px 7px;
+}
+dialog {
+  color: #dfebf3;
+  background: #0d1e2b;
+  border: 1px solid #607f9359;
+  border-radius: 13px;
+  padding: 28px;
+  box-shadow: 0 30px 100px #0008;
+  width: min(520px, 92vw);
+  max-height: 86dvh;
+}
+dialog::backdrop {
+  background: #041019b3;
+  backdrop-filter: blur(9px);
+}
+dialog h2 {
+  font:
+    32px Georgia,
+    serif;
+  letter-spacing: -0.03em;
+  margin: 7px 0 16px;
+}
+dialog p {
+  font-size: 13px;
+  line-height: 1.7;
+  color: #a7bdcc;
+  margin: 12px 0;
+}
+dialog a {
+  color: #c1e2f5;
+}
+.close {
+  position: absolute;
+  right: 13px;
+  top: 9px;
+  background: transparent;
+  color: #a5bdcd;
+  font-size: 25px;
+}
+.modal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 24px;
+}
+dialog input[type="text"] {
+  background: #0a1720;
+  border: 1px solid #496b7f;
+  padding: 11px;
+  color: #f5d89e;
+  font-size: 20px;
+  letter-spacing: 0.16em;
+  width: 100%;
+  margin-top: 10px;
+  text-transform: uppercase;
+}
+.room-code {
+  font-size: 42px;
+  letter-spacing: 0.14em;
+  color: var(--gold);
+  font-weight: 700;
+}
+.error {
+  color: #ffaf98;
+  font-size: 12px;
+  margin-top: 10px;
+}
+.music-setting {
+  display: flex;
+  gap: 15px;
+  font-size: 12px;
+  align-items: center;
+  margin: 25px 0;
+}
+.music-setting input {
+  flex: 1;
+  accent-color: var(--gold);
+}
+.intel-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.intel-card {
+  background: #1b3547;
+  border: 1px solid var(--line);
+  padding: 11px;
+  border-radius: 5px;
+  font-size: 12px;
+}
+.result-number {
+  font-size: 34px;
+  font-weight: 650;
+  color: var(--gold);
+  margin: 20px 0;
+}
+.guide-step {
+  border-top: 1px solid var(--line);
+  padding: 13px 0;
+  font-size: 12px;
+  color: #adc3d0;
+  line-height: 1.6;
+}
+.guide-step strong {
+  color: #f2e0bb;
+}
+.phase-battle #toast {
+  bottom: 230px;
+}
+.phase-finished #toast {
+  display: none;
+}
+@media (min-width: 1500px) {
+  .council,
+  #execution {
+    max-width: 1400px;
+    width: calc(100% - 60px);
+    align-self: center;
+  }
+  .order-card {
+    height: 115px;
+  }
+}
+@media (max-width: 1050px) {
+  .assignment {
+    flex-basis: 230px;
+  }
+  .command-row {
+    gap: 10px;
+  }
+  .hero-power {
+    gap: 7px;
+  }
+  .selected-unit {
+    flex-wrap: wrap;
+  }
+  .hero-power {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+  .power-zones {
+    flex: 1;
+  }
+  .special {
+    min-width: 120px;
+  }
+  .council,
+  #execution {
+    margin: 0 10px 10px;
+    padding: 12px;
+  }
+  .hud {
+    gap: 14px;
+  }
+  .plan-editor {
+    gap: 10px;
+  }
+  .order-card {
+    height: 85px;
+  }
+  .card-title {
+    font-size: 11px;
+  }
+  .scene-top {
+    left: 15px;
+    right: 15px;
+  }
+  .city-panel {
+    left: 15px;
+  }
+  #city-panel {
+    width: 155px;
+    left: 15px;
+  }
+  .council h2,
+  #execution h2 {
+    font-size: 16px;
+  }
+  .plan-slot {
+    padding: 6px;
+    min-height: 60px;
+  }
+}
+@media (max-width: 680px) {
+  .hud {
+    grid-template-columns: 28px 1fr 65px 1fr 28px;
+    gap: 8px;
+    padding: 10px 8px;
+  }
+  .circle {
+    width: 28px;
+    height: 28px;
+    font-size: 12px;
+  }
+  .player-keep {
+    font-size: 10px;
+    gap: 4px;
+  }
+  .player-keep strong {
+    font-size: 9px;
+  }
+  .round-clock strong {
+    font-size: 21px;
+  }
+  .round-clock > span {
+    font-size: 8px;
+  }
+  .round-clock small {
+    font-size: 7px;
+  }
+  .scene-top {
+    top: 77px;
+    left: 8px;
+    right: 8px;
+  }
+  #cameras button {
+    padding: 7px 6px;
+    font-size: 9px;
+  }
+  #rival-hand {
+    font-size: 9px;
+    padding: 9px 6px;
+  }
+  #city-panel {
+    top: 121px;
+    left: 8px;
+    width: 125px;
+    padding: 7px;
+  }
+  .zone-stat {
+    padding: 6px 1px;
+  }
+  .zone-stat div {
+    font-size: 9px;
+  }
+  .zone-stat strong {
+    font-size: 8px;
+  }
+  .zone-stat small {
+    font-size: 8px;
+  }
+  .city-title {
+    font-size: 9px;
+  }
+  .city-title button {
+    font-size: 9px;
+  }
+  .council {
+    padding: 10px;
+    margin: 0 6px 6px;
+    border-radius: 9px;
+  }
+  .council-top {
+    gap: 10px;
+    margin-bottom: 9px;
+  }
+  .council-top .eyebrow {
+    font-size: 7px;
+  }
+  .council h2 {
+    font-size: 14px;
+  }
+  .stores {
+    gap: 4px;
+  }
+  .stores strong {
+    font-size: 23px;
+  }
+  .stores span {
+    font-size: 8px;
+  }
+  .primary {
+    font-size: 10px;
+    padding: 10px 12px;
+    gap: 8px;
+    min-height: 37px;
+  }
+  .plan-editor {
+    flex-direction: column;
+    gap: 7px;
+  }
+  .assignment {
+    flex: auto;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .assignment > .row-label {
+    display: none;
+  }
+  .hero-duty {
+    margin: 0;
+    flex: 1;
+    gap: 4px;
+    justify-content: flex-end;
+  }
+  .hero-duty > span {
+    display: none;
+  }
+  #destinations {
+    flex: 1;
+  }
+  .segmented {
+    flex: 1;
+  }
+  #destinations button,
+  .segmented button {
+    padding: 6px 4px;
+    font-size: 9px;
+  }
+  .row-label {
+    font-size: 8px;
+    margin-bottom: 5px;
+  }
+  .row-label span {
+    font-size: 8px;
+  }
+  #slots {
+    gap: 4px;
+  }
+  .plan-slot {
+    min-height: 60px;
+    padding: 5px 4px;
+  }
+  .plan-slot strong {
+    font-size: 9px;
+  }
+  .plan-slot small,
+  .plan-slot .slot-time {
+    font-size: 8px;
+  }
+  #hand {
+    display: flex;
+    gap: 7px;
+    overflow-x: auto;
+    padding: 3px 1px 4px;
+    scrollbar-width: thin;
+  }
+  .order-card {
+    height: 92px;
+    min-width: 85px;
+    flex: 1;
+  }
+  .card-title {
+    font-size: 10px;
+    left: 7px;
+    bottom: 7px;
+  }
+  .card-cost {
+    width: 19px;
+    height: 19px;
+    font-size: 10px;
+    right: 5px;
+    top: 5px;
+  }
+  .card-kind {
+    font-size: 7px !important;
+  }
+  .hand-heading {
+    font-size: 9px;
+    margin: 7px 0 3px;
+  }
+  .hand-heading button {
+    font-size: 9px;
+  }
+  .welcome-copy {
+    left: 7vw;
+    right: 5vw;
+  }
+  .welcome-copy h1 {
+    font-size: 48px;
+  }
+  .brand {
+    top: 16px;
+  }
+  .intro {
+    font-size: 14px;
+  }
+  .welcome-foot {
+    font-size: 9px;
+    gap: 20px;
+  }
+  .setup-panel {
+    padding: 20px;
+  }
+  .back {
+    margin-bottom: 20px;
+  }
+  .setup-panel h1 {
+    font-size: 32px;
+    margin-bottom: 18px;
+  }
+  .faction-choice {
+    padding: 10px;
+  }
+  .hero-choice .hero-face {
+    height: 65px;
+  }
+  .hero-choice strong {
+    font-size: 11px;
+  }
+  .select-hero {
+    margin: 19px 0 10px;
+  }
+  .setup-bottom {
+    margin-top: 18px;
+  }
+  .setup-bottom .primary {
+    min-height: 43px;
+  }
+  #execution {
+    margin: 0 6px 6px;
+    padding: 10px;
+  }
+  .battle-top {
+    margin-bottom: 8px;
+  }
+  .battle-top .eyebrow {
+    font-size: 7px;
+  }
+  #execution h2 {
+    font-size: 14px;
+  }
+  .battle-tools button {
+    padding: 6px;
+    font-size: 9px;
+  }
+  #battle-timeline {
+    gap: 4px;
+  }
+  .timeline-order {
+    padding: 6px 4px;
+    font-size: 9px;
+    min-width: 0;
+  }
+  .timeline-order small {
+    display: block;
+    font-size: 8px;
+  }
+  .command-row {
+    flex-direction: column;
+    align-items: stretch;
+    padding-top: 8px;
+    gap: 9px;
+  }
+  .selected-unit {
+    flex-wrap: nowrap;
+    gap: 5px;
+  }
+  .selected-unit .eyebrow {
+    font-size: 7px;
+    max-width: 40px;
+  }
+  #vessel {
+    font-size: 10px;
+    min-width: 0;
+    width: 135px;
+    flex: 1;
+    padding: 7px;
+  }
+  .helm button {
+    font-size: 9px;
+    padding: 7px;
+  }
+  .hero-power {
+    flex-wrap: nowrap;
+    gap: 6px;
+  }
+  .hero-power .eyebrow {
+    font-size: 8px;
+  }
+  .hero-power strong {
+    font-size: 8px;
+  }
+  .hero-power > div:first-child {
+    min-width: 65px;
+  }
+  .power-zones {
+    flex: 1;
+  }
+  .power-zones button {
+    font-size: 8px;
+    padding: 8px 4px;
+  }
+  .special {
+    font-size: 10px;
+    padding: 10px 8px;
+    min-width: 95px;
+  }
+  #toast {
+    bottom: 330px;
+    font-size: 11px;
+    width: max-content;
+  }
+  .phase-battle #toast {
+    bottom: 230px;
+  }
+  #phase-banner {
+    font-size: 30px;
+  }
+  .zone-marker {
+    font-size: 8px;
+    padding: 4px 5px;
+  }
+}
+@media (max-height: 540px) and (orientation: landscape) {
+  .hud {
+    padding: 7px;
+    gap: 12px;
+  }
+  .round-clock strong {
+    font-size: 19px;
+  }
+  .scene-top {
+    top: 63px;
+  }
+  #city-panel {
+    top: 105px;
+    width: 135px;
+  }
+  .zone-stat {
+    padding: 5px 0;
+  }
+  .zone-stat small {
+    display: none;
+  }
+  .council,
+  #execution {
+    margin: 0 7px 5px;
+    padding: 7px 11px;
+  }
+  .council-top {
+    margin-bottom: 5px;
+  }
+  .council-top h2,
+  #execution h2 {
+    font-size: 13px;
+  }
+  .council-top .primary {
+    min-height: 29px;
+    padding: 6px 12px;
+    font-size: 10px;
+  }
+  .stores strong {
+    font-size: 20px;
+  }
+  .eyebrow {
+    font-size: 8px;
+  }
+  .plan-slot {
+    min-height: 43px;
+    padding: 4px 6px;
+  }
+  .plan-slot strong {
+    font-size: 9px;
+    margin-top: 2px;
+  }
+  .plan-slot small {
+    font-size: 8px;
+  }
+  .row-label {
+    font-size: 8px;
+    margin-bottom: 3px;
+  }
+  .assignment {
+    flex-basis: 230px;
+  }
+  .hero-duty {
+    margin-top: 4px;
+  }
+  .hand-heading {
+    margin: 5px 0 2px;
+    font-size: 9px;
+  }
+  .order-card {
+    height: 52px;
+  }
+  .card-title {
+    font-size: 10px;
+    bottom: 6px;
+  }
+  .card-cost {
+    width: 17px;
+    height: 17px;
+    font-size: 10px;
+    top: 5px;
+  }
+  .card-kind {
+    font-size: 7px !important;
+  }
+  .plan-editor {
+    gap: 10px;
+  }
+  .hero-choice .hero-face {
+    height: 55px;
+  }
+  .setup-panel {
+    width: 510px;
+  }
+  .welcome-copy {
+    left: 6vw;
+  }
+  .welcome-copy h1 {
+    font-size: 40px;
+    margin: 10px 0;
+  }
+  .intro {
+    font-size: 12px;
+    margin: 12px 0;
+  }
+  .welcome-copy .eyebrow {
+    display: none;
+  }
+  .brand {
+    top: 12px;
+  }
+  .welcome-foot {
+    bottom: 12px;
+    font-size: 9px;
+  }
+  .enter {
+    min-height: 35px;
+    min-width: 180px;
+    font-size: 12px;
+  }
+  .battle-top {
+    margin-bottom: 6px;
+  }
+  #battle-timeline {
+    margin-bottom: 6px;
+  }
+  .timeline-order {
+    padding: 5px 8px;
+  }
+  .command-row {
+    padding-top: 6px;
+  }
+  .special {
+    padding: 8px;
+  }
+  .scene-top button {
+    font-size: 10px !important;
+    padding: 6px 8px !important;
+  }
+  #phase-banner {
+    top: 28%;
+    font-size: 30px;
+  }
+  .council h2 {
+    font-size: 13px;
+  }
+  .phase-battle #toast {
+    bottom: 155px;
+  }
+  #toast {
+    bottom: 225px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *:before,
+  *:after {
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+.hero-choice .hero-face {
+  background-size: 300% auto;
+  background-position-y: 20%;
+}
+
+/* The briefing keeps the playable models in the scene, alongside their roles. */
+#opponent,
+#reveal {
+  position: absolute;
+  inset: 0;
+  height: 100dvh;
+  pointer-events: none;
+}
+#setup {
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    #06111bf5 0%,
+    #07131bc9 26%,
+    transparent 67%
+  );
+}
+#setup button,
+#opponent button,
+#opponent select,
+#reveal button {
+  pointer-events: auto;
+}
+.briefing-header {
+  position: absolute;
+  top: 22px;
+  left: 28px;
+  right: 28px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+.briefing-header > span:last-child {
+  margin-left: auto;
+  font-size: 9px;
+  color: #a9b9bf;
+  letter-spacing: 0.12em;
+}
+#setup .faction-choices {
+  position: absolute;
+  top: 80px;
+  left: 28px;
+  right: 28px;
+  display: flex;
+  gap: 10px;
+  max-width: 1000px;
+}
+#setup .faction-choice {
+  min-width: 200px;
+  flex: 1;
+  padding: 14px 18px;
+  background: #091a26cf;
+  border-radius: 2px;
+  border: 1px solid #829da23b;
+}
+#setup .faction-choice small {
+  display: none;
+}
+#setup .faction-choice.active {
+  border-bottom: 3px solid var(--gold);
+  background: #223536dc;
+}
+.faction-portrait {
+  width: 48px;
+  height: 52px;
+  display: block;
+  flex-shrink: 0;
+  background-image: var(--faction-portraits);
+  background-size: 300% 300%;
+  position: relative;
+  border-radius: 2px;
+}
+.faction-portrait i {
+  position: absolute;
+  right: 2px;
+  bottom: 1px;
+  color: var(--gold);
+  font-size: 13px;
+  font-style: normal;
+  text-shadow: 0 1px 3px #000;
+}
+.portrait-freewake {
+  background-position: 0 center;
+}
+.portrait-crown {
+  background-position: 50% center;
+}
+.portrait-tideborn {
+  background-position: 100% center;
+}
+#setup .faction-choice {
+  grid-template-columns: 48px 1fr;
+  padding: 8px 15px;
+  align-items: center;
+}
+.rival-choice .faction-portrait {
+  width: 42px;
+  height: 44px;
+}
+@media (max-width: 1000px) {
+  #setup .faction-choice {
+    grid-template-columns: 35px 1fr;
+    padding: 8px 10px;
+  }
+  #setup .faction-portrait {
+    width: 35px;
+    height: 41px;
+  }
+}
+@media (max-width: 680px) and (orientation: portrait) {
+  #setup .faction-choice {
+    padding: 6px;
+    gap: 5px;
+  }
+  #setup .faction-portrait {
+    width: 25px;
+    height: 32px;
+  }
+  #setup .faction-portrait i {
+    display: none;
+  }
+}
+#setup .setup-panel {
+  top: 170px;
+  bottom: 160px;
+  left: 36px;
+  width: 350px;
+  max-width: 38vw;
+  padding: 0 8px 8px 0;
+  background: transparent;
+  border: 0;
+  pointer-events: auto;
+  scrollbar-width: thin;
+}
+#setup .setup-panel h1 {
+  font-size: 44px;
+  line-height: 1.04;
+  max-width: 320px;
+  margin: 13px 0 15px;
+}
+#faction-description {
+  font-size: 12px;
+  color: #b3c5cd;
+  line-height: 1.7;
+}
+.faction-doctrine {
+  margin-top: 22px;
+  padding: 16px 0;
+  border-top: 1px solid #ffffff24;
+  border-bottom: 1px solid #ffffff24;
+}
+.faction-doctrine strong {
+  display: block;
+  margin: 9px 0 6px;
+  font-size: 17px;
+  font-weight: 550;
+}
+.faction-doctrine p,
+#hero-description {
+  color: #a9bcc7;
+  font-size: 11px;
+  line-height: 1.6;
+}
+#setup .select-hero {
+  margin: 20px 0 10px;
+}
+#setup .hero-choice .hero-face {
+  height: 66px;
+}
+#setup .hero-choice strong {
+  font-size: 10px;
+  padding: 0 6px;
+}
+#setup .hero-choice small {
+  font-size: 9px;
+  padding: 0 6px;
+}
+#hero-description {
+  margin: 12px 0 18px;
+  min-height: 36px;
+}
+#setup #begin {
+  width: 100%;
+}
+.showcase-caption {
+  position: absolute;
+  left: 46%;
+  bottom: 172px;
+  max-width: 460px;
+  pointer-events: none;
+  text-shadow: 0 2px 14px #000c;
+}
+.showcase-caption h2 {
+  font:
+    36px/1.1 Georgia,
+    serif;
+  margin: 12px 0 10px;
+}
+.showcase-caption p:last-child {
+  font-size: 12px;
+  color: #d0dce1;
+  line-height: 1.65;
+  max-width: 370px;
+}
+#showcase-roster {
+  position: absolute;
+  left: 28px;
+  right: 28px;
+  bottom: 28px;
+  display: flex;
+  gap: 8px;
+  padding-top: 18px;
+  border-top: 1px solid #d6c8a647;
+}
+#showcase-roster button {
+  position: relative;
+  flex: 1;
+  min-width: 100px;
+  text-align: left;
+  padding: 13px 14px 14px;
+  background: linear-gradient(135deg, #142733ee, #081720ee);
+  border: 1px solid #8aa5b53b;
+  border-radius: 3px;
+}
+#showcase-roster button span {
+  font-size: 10px;
+  color: #88a0aa;
+}
+#showcase-roster button strong {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  margin: 9px 0 6px;
+}
+#showcase-roster button small {
+  font-size: 8px;
+  letter-spacing: 0.14em;
+  color: #99b0be;
+}
+#showcase-roster button.active {
+  border-color: var(--gold);
+  background: linear-gradient(135deg, #37413bdc, #132a34ed);
+}
+#opponent {
+  background: linear-gradient(90deg, #06131bf5, #07131bb9 34%, transparent 75%);
+}
+.rival-brief {
+  position: absolute;
+  left: 5vw;
+  top: 130px;
+  bottom: 35px;
+  width: 390px;
+  max-width: 43vw;
+  overflow: auto;
+  pointer-events: auto;
+}
+.rival-brief h1 {
+  font:
+    54px/1.02 Georgia,
+    serif;
+  letter-spacing: -0.04em;
+  margin: 15px 0 20px;
+}
+.rival-brief h1 em {
+  font-weight: normal;
+  color: var(--gold);
+}
+.rival-brief > p:last-of-type {
+  font-size: 12px;
+  line-height: 1.7;
+  max-width: 350px;
+  color: #a5bac7;
+}
+#rival-factions {
+  display: grid;
+  gap: 8px;
+  margin: 25px 0 20px;
+}
+.rival-choice {
+  display: flex;
+  text-align: left;
+  gap: 16px;
+  align-items: center;
+  min-height: 65px;
+  padding: 12px 15px;
+  background: #0c2430c9;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+}
+.rival-choice > span {
+  font-size: 24px;
+  color: var(--gold);
+}
+.rival-choice strong,
+.rival-choice small {
+  display: block;
+}
+.rival-choice strong {
+  font-size: 13px;
+}
+.rival-choice small {
+  font-size: 10px;
+  margin-top: 5px;
+  color: #a9bec9;
+}
+.rival-choice.active {
+  background: #293b3dd4;
+  border-color: var(--gold);
+}
+.rival-choice b {
+  margin-left: auto;
+  color: var(--gold);
+}
+.difficulty-label {
+  font-size: 9px;
+  color: #a8b9c3;
+  letter-spacing: 0.12em;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+.difficulty-label select {
+  padding: 12px;
+  color: white;
+  background: #142b36;
+  border: 1px solid var(--line);
+  font-size: 12px;
+  letter-spacing: 0;
+}
+.rival-brief .enter {
+  width: 100%;
+}
+.rival-summary {
+  position: absolute;
+  left: 53%;
+  bottom: 12%;
+  width: 340px;
+  text-shadow: 0 2px 15px #000c;
+}
+.rival-summary h2 {
+  font:
+    38px Georgia,
+    serif;
+  margin: 15px 0;
+}
+.rival-summary p {
+  font-size: 15px;
+}
+.rival-summary > span:last-child {
+  display: block;
+  font-size: 12px;
+  line-height: 1.7;
+  margin-top: 12px;
+  color: #d9e3e6;
+}
+#reveal {
+  background: linear-gradient(
+    #020c1677,
+    transparent 25%,
+    transparent 50%,
+    #020c16bb
+  );
+}
+.reveal-top {
+  position: absolute;
+  top: 36px;
+  left: 4vw;
+  right: 4vw;
+  display: flex;
+  justify-content: space-between;
+}
+#expedition-seed {
+  font-size: 10px;
+  letter-spacing: 0.17em;
+  color: #becacb;
+}
+.reveal-copy {
+  position: absolute;
+  left: 6vw;
+  bottom: 12vh;
+  text-shadow: 0 3px 30px #000;
+}
+.reveal-copy h1 {
+  font:
+    clamp(42px, 5.2vw, 80px)/1.02 Georgia,
+    serif;
+  margin: 16px 0;
+  letter-spacing: -0.03em;
+}
+.reveal-copy p:not(.eyebrow) {
+  font-size: 14px;
+  line-height: 1.7;
+  color: #d3dfe3;
+  margin-bottom: 24px;
+}
+.reveal-progress {
+  height: 2px;
+  background: #ffffff28;
+  position: absolute;
+  bottom: 35px;
+  left: 4vw;
+  right: 4vw;
+}
+.reveal-progress i {
+  display: block;
+  height: 100%;
+  background: var(--gold);
+  transform-origin: left;
+  animation: coast-reveal 5.2s linear;
+}
+@keyframes coast-reveal {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+#selection-box {
+  position: fixed;
+  z-index: 25;
+  pointer-events: none;
+  border: 1px solid #9edbdd;
+  background: #88d2dc1b;
+  box-shadow: 0 0 0 1px #09232a55;
+}
+#order-cursor {
+  position: fixed;
+  z-index: 27;
+  pointer-events: none;
+  transform: translate(16px, 18px);
+  font-size: 9px;
+  font-weight: 750;
+  letter-spacing: 0.1em;
+  padding: 7px 10px;
+  background: #102a31e0;
+  border: 1px solid #ebcc79;
+  color: var(--gold);
+  border-radius: 3px;
+}
+.targeting #world {
+  cursor: crosshair;
+}
+#camera-help {
+  position: absolute;
+  bottom: calc(var(--hud-bottom, 320px) + 7px);
+  left: 22px;
+  font-size: 10px;
+  color: #d8e9edaa;
+  text-shadow: 0 1px 4px #000;
+}
+#reset-view {
+  position: absolute;
+  right: 22px;
+  bottom: calc(var(--hud-bottom, 320px) + 2px);
+  pointer-events: auto;
+  font-size: 10px;
+  background: #0a1b25c9;
+}
+.plan-actions {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+}
+#place-order {
+  color: var(--gold);
+}
+#field-selection {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 9px;
+}
+#field-selection > div:first-child {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  flex-wrap: wrap;
+}
+#selection-label {
+  font-size: 13px;
+  font-weight: 600;
+}
+#selection-help {
+  font-size: 10px;
+  color: #8da4b2;
+}
+.force-filters {
+  display: flex;
+  gap: 4px;
+  margin-left: auto;
+}
+.force-filters button,
+.formation-control button,
+.field-commands button {
+  background: #17303e;
+  border: 1px solid #7b9da330;
+  color: #cfe0e7;
+  font-size: 11px;
+  padding: 7px 10px;
+  white-space: nowrap;
+}
+kbd {
+  font: 9px inherit;
+  opacity: 0.5;
+  margin-left: 4px;
+}
+.formation-control {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+.formation-control span {
+  font-size: 8px;
+  letter-spacing: 0.08em;
+  color: #8fa8b4;
+  margin-right: 3px;
+}
+.formation-control button {
+  padding: 5px 9px;
+  font-size: 15px;
+}
+.formation-control .active,
+.force-filters button:active,
+.field-commands button.armed {
+  border-color: var(--gold);
+  background: #36483e;
+  color: #ffe1a1;
+}
+#unit-roster {
+  display: flex;
+  gap: 5px;
+  overflow-x: auto;
+  min-height: 39px;
+  margin: 0 0 8px;
+  scrollbar-width: thin;
+}
+.unit-token {
+  position: relative;
+  background: #193140;
+  padding: 5px 9px 7px;
+  border: 1px solid #6f8fa532;
+  min-width: 133px;
+  text-align: left;
+  display: grid;
+  grid-template-columns: 17px 1fr;
+  gap: 2px 5px;
+  overflow: hidden;
+}
+.unit-token > span {
+  grid-row: span 2;
+  font-size: 18px;
+  color: #95cadb;
+  align-self: center;
+}
+.unit-token strong {
+  font-size: 10px;
+  font-weight: 550;
+}
+.unit-token small {
+  font-size: 9px;
+  color: #8daebc;
+}
+.unit-token i {
+  height: 2px;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  background: #74c4ad;
+}
+.unit-token.active {
+  background: #34453e;
+  border-color: #dabd77;
+}
+.empty-force {
+  font-size: 11px;
+  color: #8da7b6;
+  align-self: center;
+}
+.field-commands {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  padding-bottom: 9px;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+.field-commands button {
+  padding: 8px 10px;
+  border-radius: 3px;
+}
+.command-divider {
+  height: 24px;
+  border-left: 1px solid #7d9da647;
+  margin: 0 5px;
+}
+#command-supply {
+  font-size: 11px;
+  color: var(--gold);
+  white-space: nowrap;
+  margin-left: auto;
+}
+#execution {
+  padding: 11px 16px 12px;
+  border-radius: 5px;
+  background: linear-gradient(125deg, #091a25f7, #102732f2);
+}
+#execution .battle-top {
+  margin-bottom: 7px;
+}
+#execution .battle-top h2 {
+  font-size: 16px;
+}
+#execution .battle-tools .quiet {
+  padding: 6px 10px;
+  font-size: 10px;
+}
+#execution #battle-timeline {
+  margin-bottom: 8px;
+  gap: 3px;
+}
+#execution .timeline-order {
+  padding: 4px 8px;
+  font-size: 10px;
+  border-radius: 2px;
+}
+#execution .command-row {
+  padding-top: 8px;
+  gap: 12px;
+}
+#execution .helm {
+  display: none;
+}
+#execution .selected-unit {
+  flex: 0.75;
+}
+#execution .hero-power {
+  flex: 1.4;
+}
+#execution .special {
+  padding: 8px 14px;
+  min-width: 140px;
+}
+#execution #vessel {
+  padding: 6px;
+  font-size: 10px;
+}
+#tactical-map {
+  position: absolute;
+  top: 142px;
+  right: 18px;
+  width: 210px;
+  background: #091b27e8;
+  border: 1px solid #77939866;
+  padding: 8px;
+  pointer-events: auto;
+  border-radius: 4px;
+}
+#tactical-map > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  align-items: center;
+  padding-bottom: 6px;
+}
+#tactical-map .eyebrow {
+  font-size: 8px;
+  letter-spacing: 0.12em;
+}
+#map-intel {
+  font-size: 8px;
+  color: #8eacb8;
+  max-width: 105px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+#city-force-status {
+  font-size: 8px;
+  letter-spacing: 0.035em;
+  color: #8aa5b4;
+  border-top: 1px solid #7f9ba22b;
+  padding-top: 9px;
+  margin-top: 4px;
+}
+.credit-list h3 {
+  font-size: 17px;
+  margin: 22px 0 12px;
+  color: var(--gold);
+}
+.credit-list p {
+  font-size: 11px;
+}
+.credit-entry {
+  border-bottom: 1px solid var(--line);
+  padding: 8px 0;
+}
+.credit-entry strong {
+  font-size: 12px;
+}
+.credit-entry p {
+  margin: 5px 0;
+}
+#minimap {
+  display: block;
+  width: 100%;
+  height: auto;
+  cursor: crosshair;
+  touch-action: none;
+  border-radius: 2px;
+}
+.phase-battle #toast {
+  bottom: calc(var(--hud-bottom, 290px) + 35px);
+}
+#toast {
+  bottom: calc(var(--hud-bottom, 320px) + 32px);
+}
+@media (max-width: 1000px) {
+  #setup .setup-panel {
+    width: 300px;
+    max-width: 42vw;
+    left: 25px;
+    top: 153px;
+    bottom: 137px;
+  }
+  #setup .setup-panel h1 {
+    font-size: 34px;
+  }
+  #setup .faction-choice {
+    min-width: 0;
+    padding: 12px 10px;
+    grid-template-columns: 24px 1fr;
+    gap: 8px;
+  }
+  #setup .faction-choice strong {
+    font-size: 12px;
+  }
+  #showcase-roster {
+    bottom: 18px;
+    gap: 5px;
+    left: 18px;
+    right: 18px;
+  }
+  #showcase-roster button {
+    min-width: 0;
+    padding: 10px;
+  }
+  #showcase-roster button strong {
+    font-size: 10px;
+  }
+  .showcase-caption {
+    left: 49%;
+    max-width: 43%;
+    bottom: 140px;
+  }
+  .showcase-caption h2 {
+    font-size: 28px;
+  }
+  .briefing-header > span:last-child:not(.eyebrow) {
+    display: none;
+  }
+  #tactical-map {
+    width: 165px;
+  }
+  #selection-help {
+    display: none;
+  }
+  .formation-control > span {
+    display: none;
+  }
+  #field-selection {
+    gap: 8px;
+  }
+  .force-filters button {
+    font-size: 10px;
+    padding: 6px;
+  }
+  .field-commands button {
+    padding: 7px;
+    font-size: 10px;
+  }
+  #command-supply {
+    font-size: 9px;
+  }
+  .rival-brief {
+    top: 100px;
+    max-width: 44vw;
+  }
+  .rival-brief h1 {
+    font-size: 42px;
+  }
+}
+@media (max-width: 680px) and (orientation: portrait) {
+  .briefing-header {
+    left: 14px;
+    right: 14px;
+    top: 16px;
+    gap: 12px;
+  }
+  .briefing-header .eyebrow {
+    font-size: 8px;
+  }
+  #setup .faction-choices {
+    left: 12px;
+    right: 12px;
+    top: 65px;
+    gap: 4px;
+  }
+  #setup .faction-choice {
+    padding: 8px 6px;
+    display: flex;
+    gap: 5px;
+    min-height: 45px;
+  }
+  #setup .faction-emblem {
+    font-size: 18px;
+  }
+  #setup .faction-choice strong {
+    font-size: 9px;
+  }
+  #setup .setup-panel {
+    left: 12px;
+    right: 12px;
+    top: auto;
+    bottom: 105px;
+    width: auto;
+    max-width: none;
+    height: 285px;
+    padding: 13px 16px;
+    background: #071923eb;
+    border: 1px solid #93aab532;
+    border-radius: 5px;
+  }
+  #setup .setup-panel h1 {
+    font-size: 26px;
+    max-width: none;
+    margin: 7px 0;
+  }
+  #faction-description,
+  #faction-motto,
+  .faction-doctrine .eyebrow,
+  #hero-description {
+    display: none;
+  }
+  .faction-doctrine {
+    border: 0;
+    margin: 0;
+    padding: 0;
+  }
+  .faction-doctrine strong {
+    font-size: 12px;
+    margin: 5px 0;
+  }
+  .faction-doctrine p {
+    font-size: 10px;
+    line-height: 1.4;
+  }
+  #setup .select-hero {
+    font-size: 8px;
+    margin: 11px 0 7px;
+  }
+  #setup .hero-choice .hero-face {
+    height: 40px;
+    background-position-y: 27%;
+  }
+  #setup .hero-choice {
+    padding-bottom: 5px;
+  }
+  #setup .hero-choice strong {
+    margin-top: 4px;
+  }
+  #setup .hero-choice small {
+    display: none;
+  }
+  #setup #begin {
+    margin-top: 11px;
+    min-height: 36px;
+    padding: 8px 14px;
+    font-size: 11px;
+  }
+  #showcase-roster {
+    bottom: 14px;
+    left: 12px;
+    right: 12px;
+    overflow-x: auto;
+    gap: 5px;
+    padding-top: 8px;
+    scrollbar-width: thin;
+  }
+  #showcase-roster button {
+    min-width: 95px;
+    padding: 8px;
+  }
+  #showcase-roster button strong {
+    margin: 5px 0;
+    font-size: 9px;
+  }
+  #showcase-roster button small {
+    font-size: 7px;
+  }
+  .showcase-caption {
+    left: 18px;
+    bottom: 405px;
+    max-width: 75%;
+  }
+  .showcase-caption h2 {
+    font-size: 24px;
+    margin: 6px 0;
+  }
+  .showcase-caption p:last-child {
+    display: none;
+  }
+  .showcase-caption .eyebrow {
+    font-size: 8px;
+  }
+  #opponent {
+    background: linear-gradient(#06121b99, #06121bdc 40%, #06121bf5);
+  }
+  .rival-brief {
+    left: 22px;
+    right: 22px;
+    top: 90px;
+    bottom: 25px;
+    width: auto;
+    max-width: none;
+  }
+  .rival-brief h1 {
+    font-size: 38px;
+    margin: 10px 0 15px;
+  }
+  .rival-brief > p:last-of-type {
+    font-size: 11px;
+  }
+  #rival-factions {
+    margin: 18px 0;
+    gap: 6px;
+  }
+  .rival-choice {
+    min-height: 60px;
+  }
+  .rival-summary {
+    display: none;
+  }
+  .reveal-copy {
+    left: 24px;
+    bottom: 15vh;
+  }
+  .reveal-copy h1 {
+    font-size: 43px;
+  }
+  .reveal-top {
+    left: 20px;
+    right: 20px;
+    top: 25px;
+  }
+  #expedition-seed {
+    font-size: 8px;
+  }
+  #tactical-map {
+    display: none;
+  }
+  #camera-help {
+    display: none;
+  }
+  #reset-view {
+    right: 10px;
+    font-size: 9px;
+  }
+  #field-selection > div:first-child {
+    gap: 3px;
+  }
+  #field-selection .eyebrow {
+    display: none;
+  }
+  #selection-label {
+    font-size: 10px;
+  }
+  #field-selection {
+    margin-bottom: 7px;
+    gap: 5px;
+  }
+  .force-filters {
+    gap: 3px;
+  }
+  .force-filters button {
+    padding: 6px;
+    font-size: 8px;
+  }
+  .force-filters kbd,
+  .force-filters button[data-command="all"],
+  .formation-control {
+    display: none;
+  }
+  #unit-roster {
+    min-height: 33px;
+    margin-bottom: 6px;
+  }
+  .unit-token {
+    min-width: 122px;
+    padding: 4px 7px 5px;
+  }
+  .unit-token strong {
+    font-size: 9px;
+  }
+  .unit-token small {
+    font-size: 8px;
+  }
+  #execution {
+    margin: 0 7px 7px;
+    padding: 9px 10px;
+  }
+  #execution .battle-top {
+    margin-bottom: 5px;
+  }
+  #execution #battle-heading {
+    font-size: 13px;
+  }
+  #execution .battle-top .eyebrow {
+    font-size: 7px;
+  }
+  #execution .battle-tools .quiet {
+    font-size: 8px;
+    padding: 5px;
+  }
+  #execution #battle-timeline {
+    margin-bottom: 7px;
+  }
+  #execution .timeline-order {
+    font-size: 7px;
+    padding: 4px;
+  }
+  #execution .timeline-order small {
+    font-size: 7px;
+    margin-right: 3px;
+  }
+  .field-commands {
+    padding-bottom: 6px;
+    gap: 4px;
+  }
+  .field-commands button {
+    font-size: 9px;
+    min-height: 33px;
+    padding: 6px;
+  }
+  .field-commands kbd {
+    display: none;
+  }
+  #command-supply {
+    font-size: 9px;
+  }
+  #execution .command-row {
+    display: block;
+    padding-top: 6px;
+  }
+  #execution .selected-unit {
+    display: none;
+  }
+  #execution .special {
+    min-width: 102px;
+    padding: 8px;
+    font-size: 10px;
+  }
+  .plan-actions {
+    gap: 0;
+  }
+  #place-order {
+    font-size: 8px;
+  }
+  .hand-heading > span {
+    max-width: 50%;
+    font-size: 8px;
+  }
+}
+@media (max-height: 600px) and (orientation: landscape) {
+  #setup .setup-panel {
+    top: 125px;
+    bottom: 105px;
+    width: 290px;
+  }
+  #setup .setup-panel h1 {
+    font-size: 29px;
+    margin: 8px 0;
+  }
+  #setup .faction-choices {
+    top: 62px;
+  }
+  #setup .faction-choice {
+    padding: 10px;
+  }
+  #faction-description {
+    font-size: 10px;
+  }
+  .faction-doctrine {
+    padding: 10px 0;
+    margin-top: 10px;
+  }
+  #setup .select-hero {
+    margin-top: 10px;
+  }
+  #showcase-roster {
+    bottom: 12px;
+    padding-top: 9px;
+  }
+  #showcase-roster button {
+    padding: 7px;
+  }
+  .showcase-caption {
+    bottom: 118px;
+  }
+  .rival-brief {
+    top: 85px;
+    bottom: 15px;
+  }
+  .rival-brief h1 {
+    font-size: 30px;
+  }
+  .rival-summary {
+    bottom: 18%;
+  }
+  #execution .battle-top,
+  #execution #battle-timeline,
+  #selection-help {
+    display: none;
+  }
+  #execution {
+    padding: 6px 9px;
+    margin-bottom: 5px;
+  }
+  #field-selection {
+    margin-bottom: 5px;
+  }
+  #unit-roster {
+    margin-bottom: 5px;
+    min-height: 32px;
+  }
+  .field-commands {
+    padding-bottom: 5px;
+  }
+  #execution .command-row {
+    padding-top: 5px;
+  }
+  #execution .special {
+    padding: 6px 10px;
+  }
+  #tactical-map {
+    width: 125px;
+    top: 105px;
+    padding: 5px;
+  }
+  #tactical-map > div {
+    display: none;
+  }
+  #camera-help {
+    display: none;
+  }
+}
+@media (max-width: 680px) and (orientation: portrait) {
+  #city-panel {
+    top: 122px;
+    left: 8px;
+    right: 8px;
+    width: auto;
+    padding: 5px 8px 6px;
+  }
+  .city-title {
+    margin-bottom: 2px;
+  }
+  .city-title button {
+    padding: 1px 0;
+  }
+  #zone-status {
+    display: flex;
+    gap: 12px;
+  }
+  .zone-stat {
+    flex: 1;
+    border-top: 0;
+    padding: 3px 0;
+  }
+  .zone-stat small {
+    display: none;
+  }
+  .zone-stat i {
+    margin-top: 4px;
+  }
+  .zone-stat div {
+    gap: 5px;
+  }
+}
+
+.graphics-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 20px 0;
+}
+.graphics-option {
+  padding: 17px;
+  text-align: left;
+  border: 1px solid #66818e55;
+  background: #102733;
+  border-radius: 7px;
+}
+.graphics-option strong {
+  display: block;
+  color: #e5eff1;
+  font-size: 15px;
+  margin-bottom: 7px;
+}
+.graphics-option span {
+  display: block;
+  color: #a8bcc7;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.graphics-option.active {
+  border-color: #eac373;
+  background: #263b3c;
+}
+.graphics-option.active strong {
+  color: #f4d48e;
+}
+.performance-setting {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #c2d2d9;
+  font-size: 13px;
+}
+.performance-setting input {
+  accent-color: #eac373;
+  width: 17px;
+  height: 17px;
+}
+#performance-readout {
+  position: fixed;
+  z-index: 9;
+  left: 50%;
+  top: 76px;
+  transform: translateX(-50%);
+  background: #071b27dd;
+  color: #dcebef;
+  border: 1px solid #667f8b44;
+  border-radius: 4px;
+  font-size: 10px;
+  padding: 5px 9px;
+  pointer-events: none;
+  white-space: nowrap;
+}
+@media (max-width: 680px) {
+  .graphics-options {
+    gap: 7px;
+  }
+  .graphics-option {
+    padding: 10px;
+  }
+  .graphics-option span {
+    font-size: 10px;
+  }
+  #performance-readout {
+    top: 64px;
+    font-size: 8px;
+    padding: 2px 6px;
+  }
+  .brand button {
+    font-size: 10px;
+    padding: 7px;
+  }
+}
+#company-markers {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+}
+.company-badge {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: auto;
+  min-width: 50px;
+  padding: 3px 7px 5px;
+  border: 1px solid #76c7bd66;
+  border-radius: 3px;
+  background: #082731dd;
+  color: #e8faf7;
+  font-size: 10px;
+  line-height: 1.2;
+  box-shadow: 0 2px 5px #0004;
+}
+.company-badge i {
+  display: block;
+  height: 2px;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  background: #81d2c3;
+}
+.company-badge.enemy {
+  border-color: #e3977866;
+  background: #462a22dd;
+}
+.company-badge.enemy i {
+  background: #ed9a7a;
+}
+.company-badge.selected {
+  border-color: #f3d497;
+}
+@media (max-width: 680px) {
+  .company-badge {
+    font-size: 8px;
+    min-width: 38px;
+    padding: 2px 4px 4px;
+  }
+}
+
+/* Deployment tray: choose a card first, then adjust wave timing if needed. */
+#planning {
+  align-self: center;
+  width: min(1180px, calc(100% - 24px));
+  margin: 0 0 12px;
+  padding: 9px 12px 10px;
+}
+#planning .plan-header,
+#placement-bar,
+#planning .arsenal,
+#planning .order-strip {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+#planning .plan-header,
+#placement-bar {
+  min-height: 40px;
+  margin-bottom: 7px;
+}
+#planning .stores {
+  margin: 0;
+}
+#planning .stores strong {
+  font-size: 23px;
+}
+#planning .stores span {
+  font-size: 11px;
+  color: #edd397;
+}
+#planning #card-hint {
+  font-size: 13px;
+  color: #d9e6ed;
+}
+#planning #plan-instruction {
+  margin-left: auto;
+  font-size: 9px;
+  white-space: nowrap;
+}
+#planning .primary {
+  padding: 9px 16px;
+  min-height: 36px;
+  font-size: 13px;
+}
+#planning button {
+  touch-action: manipulation;
+}
+#planning #hand {
+  flex: 1;
+  min-width: 0;
+  gap: 6px;
+}
+#planning .order-card {
+  min-width: 0;
+  height: 91px;
+  cursor: grab;
+}
+#planning .order-card:disabled {
+  cursor: default;
+}
+#planning .order-card:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+body:not(.placing) #planning .order-card.active {
+  border-color: #7093a347;
+  box-shadow: none;
+}
+#planning .assignment {
+  flex: 0 0 218px;
+}
+#hero-duty-name {
+  color: #becdd5;
+  letter-spacing: 0;
+  font-size: 11px;
+}
+#planning .assignment button {
+  font-size: 10px;
+  min-height: 30px;
+}
+#planning .order-strip {
+  margin-top: 8px;
+}
+.order-strip > span {
+  font-size: 11px;
+  color: #a7bcca;
+}
+#planning #slots {
+  flex: 1;
+  min-width: 0;
+  gap: 5px;
+}
+#planning .plan-slot {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 32px;
+  padding: 3px 7px;
+}
+#planning .plan-slot small {
+  display: none;
+}
+#planning .plan-slot strong {
+  font-size: 10px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  margin: 0;
+}
+#planning .plan-slot .slot-time {
+  font-size: 10px;
+  color: #c8dfea;
+}
+#planning .plan-slot .slot-empty {
+  font-size: 15px;
+}
+#planning .plan-slot.active .slot-empty {
+  color: var(--gold);
+}
+#planning .plan-actions {
+  display: flex;
+  gap: 5px;
+}
+#planning .plan-actions button,
+#placement-bar .quiet {
+  color: #d1e2eb;
+  background: #182f3d;
+  border: 1px solid #6897af42;
+  padding: 5px 11px;
+  min-height: 32px;
+  font-size: 11px;
+}
+#planning .plan-actions:has(#clear-slot:disabled),
+#stage-order:disabled {
+  display: none;
+}
+#planning #clear-slot {
+  color: #f7b197;
+}
+body.placing #planning .plan-header,
+body.placing #city-panel,
+body.placing #zone-markers,
+body.placing #camera-help,
+body.placing [data-contact-unit] {
+  display: none;
+}
+body.placing #world {
+  cursor: crosshair;
+}
+body.placing #planning {
+  border-color: #89e5c173;
+}
+body.placing #toast {
+  opacity: 0;
+}
+#placement-bar > div {
+  flex: 1;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+#placement-title {
+  font-size: 14px;
+  color: var(--gold);
+}
+#placement-tip {
+  font-size: 13px;
+  color: #aaf3d8;
+}
+#placement-tip.invalid {
+  color: #ffb398;
+}
+#placement-bar .quiet {
+  font-size: 12px;
+  min-height: 36px;
+}
+#placement-confirm {
+  color: #102b29;
+  background: #9be2c4;
+}
+#placement-layer,
+#placement-area {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+body[data-tutorial] #placement-landing {
+  display: none;
+}
+#placement-route {
+  position: absolute;
+  top: -1px;
+  left: 0;
+  transform-origin: left center;
+  border-top: 2px dashed #ffedae;
+  filter: drop-shadow(0 1px 2px #16222c);
+}
+#placement-route::before,
+#placement-route::after {
+  content: "";
+  position: absolute;
+  top: -7px;
+  width: 10px;
+  height: 10px;
+  background: #234b49;
+  border: 2px solid #fff2c1;
+  border-radius: 50%;
+}
+#placement-route::before {
+  left: -6px;
+}
+#placement-route::after {
+  right: -6px;
+}
+#placement-layer [data-placement-anchor] {
+  position: absolute;
+  pointer-events: auto;
+  display: grid;
+  place-items: center;
+  transform: translate(-50%, -50%);
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  background: #0c3935ef;
+  border: 2px solid #adffe0;
+  border-radius: 50%;
+  color: #d1ffe9;
+  font-size: 23px;
+  box-shadow:
+    0 0 0 4px #0a353375,
+    0 0 20px #72ffcc77;
+}
+#placement-layer [data-placement-anchor]::after {
+  content: attr(data-label);
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  padding: 4px 6px;
+  background: #0b1d24df;
+  color: #e3fff5;
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: 0.02em;
+  border-radius: 4px;
+  transform: translate(22px, -50%);
+}
+#placement-layer [data-edge="left"]::after {
+  transform: translate(calc(-100% - 22px), -50%);
+}
+#placement-layer [data-edge="below"]::after {
+  transform: translate(-50%, 22px);
+}
+#placement-layer [data-edge="above"]::after {
+  transform: translate(-50%, calc(-100% - 22px));
+}
+#placement-layer [data-edge="none"]::after {
+  display: none;
+}
+#placement-layer [data-placement-anchor].chosen {
+  border-color: #fff0ba;
+  background: #efd597;
+  color: #16222d;
+}
+#placement-ghost {
+  position: absolute;
+  transform: translate(-110%, -110%);
+  width: 46px;
+  height: 46px;
+  border-radius: 50% 50% 0 50%;
+  background-image: var(--cards);
+  background-size: 300% 300%;
+  border: 2px solid #ffedb9;
+  box-shadow:
+    0 0 0 2px #212628c0,
+    0 5px 15px #05141e8a;
+}
+#placement-ghost.invalid {
+  border-color: #ff8364;
+  opacity: 0.75;
+}
+#placement-ghost.invalid::after {
+  display: grid;
+  place-items: center;
+  content: "×";
+  color: #ffccbe;
+  font-size: 24px;
+  height: 100%;
+  background: #200c05a3;
+  border-radius: inherit;
+}
+@media (max-width: 1000px) {
+  #planning #plan-instruction {
+    display: none;
+  }
+  #planning #commit {
+    margin-left: auto;
+    white-space: nowrap;
+  }
+  #planning .assignment {
+    flex-basis: 186px;
+  }
+  #planning .assignment button {
+    padding: 4px;
+  }
+  #planning .card-title {
+    font-size: 11px;
+    left: 6px;
+  }
+  #planning .card-kind {
+    display: none;
+  }
+  #planning .order-strip > span {
+    display: none;
+  }
+  #planning .plan-actions button {
+    padding: 4px 7px;
+  }
+  #placement-bar {
+    gap: 6px;
+  }
+  #placement-bar > div {
+    display: grid;
+    gap: 3px;
+  }
+  #placement-title,
+  #placement-tip {
+    font-size: 12px;
+  }
+}
+
+/* A plotted voyage has a hull in the water and a pennant where the troops land. */
+#placement-bar.voyage > div {
+ display:grid;
+ grid-template: "unit course" 1fr "stats course" auto / auto 1fr;
+ align-items:center;
+ gap:2px 18px;
+}
+#placement-bar.voyage #placement-title {grid-area:unit}
+#placement-bar.voyage #placement-tip {grid-area:course}
+#placement-spec {grid-area:stats; color:#dde5e5;font-size:12px;font-weight:550}
+#placement-layer:is([data-mode="landing"],[data-mode="stage"]) {
+ --port:#a4f4ff;
+ --ring:#087e95;
+}
+#placement-layer[data-mode="landing"] {--port:#ffdf9c;--ring:#9c6422}
+#placement-layer:is([data-mode="landing"],[data-mode="stage"]) [data-placement-anchor]{
+ --halo:0 0 0 3px #08212be8,0 0 16px var(--ring);
+ border-width:1px;
+ color:var(--port);
+ border-color:var(--port);
+ background:radial-gradient(#193e53,#071923);
+ box-shadow:var(--halo),inset 0 0 0 3px #0a1820,inset 0 0 0 4px var(--ring);
+}
+#placement-layer:is([data-mode="landing"],[data-mode="stage"]) [data-placement-anchor]::after {
+ border:1px solid var(--ring); color:var(--port);
+}
+#placement-layer:is([data-mode="landing"],[data-mode="stage"]) [data-placement-anchor].chosen {
+ background:var(--port); color:#041927;
+}
+#placement-layer #placement-route {
+ inset:0;
+ filter:none;
+ border:none;
+}
+#placement-route::before,#placement-route::after {display:none}
+#placement-route > svg > path {
+ stroke-linecap:round;
+ fill:none;
+}
+#wake-shadow{stroke:#17292f96;stroke-width:6}
+#wake-line{stroke:#ffd073;stroke-width:1.7}
+#wake-flow{stroke:#fffbee;stroke-width:2.3;stroke-dasharray:7 21;animation:wake 1.25s linear infinite}
+#wake-arrow path{fill:#ffda85;stroke:#082427;stroke-width:1}
+#wake-beach circle{fill:#172629;stroke:#ffdb87;stroke-width:2}
+#wake-beach path{fill:#ffdb87;stroke:#ffdb87;stroke-width:1.5}
+@keyframes wake {to {stroke-dashoffset:-28}}
+@media (prefers-reduced-motion:reduce){#wake-flow{animation:none}}
+@media (max-width:920px), (max-height:550px){
+ #placement-bar.voyage > div{
+  grid-template:"unit course" auto "stats stats" auto / auto 1fr;
+  gap:3px 9px;
+ }
+ #placement-spec{font-size:10.5px}
+ #placement-bar.voyage #placement-tip{line-height:1.16}
+}
+@media(max-width:480px){
+ #placement-bar.voyage > div{
+  grid-template:"unit" "stats" "course";
+  gap:1px;
+ }
+}
+body.plotting #match :is(#island-pins,#tactical-map) {display:none}
+@media(max-width:700px), (max-height:550px){
+ body.plotting #planning .arsenal{display:none}
+ body.plotting #placement-bar{margin:0}
+}
+#wake-origin {color:#b9fbff;fill:none;stroke:currentColor;stroke-width:1.45}
+#wake-origin circle:first-child {stroke-width:.8}
+#wake-origin path{fill:currentColor;stroke:#102329;stroke-width:.65}
+
+/* Give touch players a precise chart while an order is awaiting a location. */
+@media (max-width: 680px) and (orientation: portrait) {
+  body.targeting #tactical-map {
+    display: block;
+    top: clamp(180px, 27vh, 285px);
+    right: 50%;
+    width: min(75vw, 300px);
+    transform: translateX(50%);
+    z-index: 4;
+  }
+
+  #field-selection {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 4px;
+  }
+
+  #field-selection > div:first-child {
+    grid-column: 1 / -1;
+  }
+
+  #field-selection .force-filters {
+    margin-left: 0;
+  }
+
+  .force-filters button[data-command="all"],
+  #field-selection .formation-control {
+    display: flex;
+  }
+
+  #field-selection button {
+    min-height: 29px;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+@media (max-height: 540px) and (orientation: landscape) {
+  #city-panel {
+    top: 100px;
+    left: 8px;
+    width: 248px;
+    padding: 5px 8px;
+  }
+
+  #city-panel .city-title {
+    margin-bottom: 2px;
+  }
+
+  #zone-status {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  #city-panel .zone-stat {
+    min-height: 27px;
+    border-top: 0;
+    padding: 2px 0;
+  }
+
+  #city-panel .zone-stat div,
+  #city-panel .zone-stat strong {
+    font-size: 8px;
+  }
+
+  #city-panel .zone-stat i {
+    margin-top: 3px;
+  }
+
+  #city-force-status {
+    padding-top: 3px;
+    margin-top: 0;
+    font-size: 7px;
+  }
+
+  body.targeting #tactical-map {
+    display: block;
+    top: 90px;
+    width: min(26vw, 236px);
+    z-index: 4;
+  }
+}
+
+@media (pointer: coarse) {
+  button {
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: manipulation;
+  }
+}
+
+@media (max-width: 700px) and (orientation: portrait) {
+  #selection-label[data-terrain]:not([data-terrain=""])::after {
+    content: attr(data-terrain);
+    margin-left: 8px;
+    font-size: 10px;
+    font-weight: 500;
+    color: #aaf3d8;
+  }
+}
+
+@media (max-width: 700px) {
+  #planning {
+    width: calc(100% - 12px);
+    padding: 7px;
+    margin-bottom: max(7px, env(safe-area-inset-bottom));
+  }
+  #planning .plan-header {
+    gap: 7px;
+    min-height: 36px;
+    margin-bottom: 4px;
+  }
+  #planning .primary {
+    font-size: 11px;
+    padding: 6px 9px;
+  }
+  #planning .stores {
+    gap: 3px;
+  }
+  #planning .stores strong {
+    font-size: 20px;
+  }
+  #planning .stores span {
+    font-size: 10px;
+  }
+  #planning #card-hint {
+    font-size: 10px;
+    line-height: 1.2;
+  }
+  #planning .arsenal {
+    display: grid;
+    gap: 3px;
+  }
+  #planning #hand {
+    display: flex;
+    overflow-x: auto;
+  }
+  #planning .order-card {
+    height: 79px;
+    flex: 1 0 81px;
+  }
+  #planning .assignment {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+  }
+  #planning #hero-duty-name {
+    display: none;
+  }
+  #planning .hero-duty {
+    margin: 0;
+    flex: 0.84;
+  }
+  #planning .assignment button {
+    font-size: 9px;
+    min-height: 31px;
+    padding: 3px;
+  }
+  #planning .order-strip {
+    display: grid;
+    gap: 4px;
+    margin-top: 5px;
+  }
+  #planning .plan-slot {
+    padding: 4px;
+    gap: 2px;
+    min-height: 35px;
+    justify-content: space-between;
+  }
+  #planning .plan-slot.filled strong {
+    display: none;
+  }
+  #planning .plan-slot.filled:after {
+    background: linear-gradient(90deg, #071727e5, #081a2a22);
+  }
+  #planning .plan-slot.filled .slot-art {
+    inset: 0;
+  }
+  #planning .plan-actions button {
+    flex: 1;
+  }
+  body.placing #planning .order-strip,
+  body.placing #planning .assignment {
+    display: none;
+  }
+  #placement-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin: 0 0 3px;
+  }
+  #placement-bar > div {
+    flex: 1 0 100%;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-height: 34px;
+  }
+  #placement-title {
+    flex: 0 0 102px;
+  }
+  #placement-bar button {
+    flex: 1;
+    min-height: 37px;
+  }
+  body.placing #tactical-map {
+    display: none;
+  }
+  #placement-layer [data-placement-anchor]::after {
+    font-size: 10px;
+    padding: 3px;
+  }
+  #placement-ghost {
+    width: 34px;
+    height: 34px;
+  }
+}
+
+@media (max-height: 540px) and (orientation: landscape) {
+  #planning {
+    width: calc(100% - 16px);
+    margin-bottom: 4px;
+    padding: 4px 7px;
+  }
+  #planning .plan-header,
+  #placement-bar {
+    min-height: 28px;
+    margin-bottom: 3px;
+    gap: 7px;
+  }
+  #placement-bar > div {
+    display: flex;
+    min-height: 0;
+    flex: 1;
+    gap: 8px;
+  }
+  #placement-bar button {
+    flex: none;
+  }
+  #planning .primary,
+  #placement-bar .quiet {
+    min-height: 29px;
+    padding: 4px 8px;
+    font-size: 11px;
+  }
+  #planning #card-hint,
+  #placement-tip {
+    font-size: 10px;
+  }
+  #placement-title {
+    font-size: 11px;
+  }
+  #planning .arsenal {
+    display: flex;
+    gap: 8px;
+  }
+  #planning .assignment {
+    display: block;
+    flex-basis: 166px;
+  }
+  #planning .assignment button {
+    padding: 2px;
+    min-height: 24px;
+  }
+  #planning .hero-duty {
+    margin-top: 3px;
+  }
+  #hero-duty-name {
+    display: none;
+  }
+  #planning .order-card {
+    height: 52px;
+    flex-basis: 70px;
+  }
+  #planning .card-title {
+    font-size: 9px;
+    left: 4px;
+    bottom: 3px;
+  }
+  #planning .card-cost {
+    width: 15px;
+    height: 15px;
+    min-width: 15px;
+    font-size: 9px;
+    top: 3px;
+    right: 3px;
+  }
+  #planning .order-strip {
+    display: flex;
+    gap: 5px;
+    margin-top: 4px;
+  }
+  #planning .plan-slot {
+    min-height: 26px;
+    padding: 2px 4px;
+    gap: 4px;
+  }
+  #planning .plan-slot strong {
+    font-size: 9px;
+  }
+  #planning .plan-actions button {
+    padding: 3px 5px;
+    font-size: 9px;
+    min-height: 26px;
+  }
+  body.placing #planning .order-strip {
+    display: none;
+  }
+  body.placing #tactical-map {
+    display: none;
+  }
+  #placement-layer [data-placement-anchor] {
+    height: 32px;
+    width: 32px;
+  }
+}
+
+#match {
+  --blue: #80e0ee;
+  --coral: #ff9b7e;
+  --side-ink: var(--blue);
+}
+#match[data-side="away"],
+[data-survey="away"] {
+  --side-ink: var(--coral);
+}
+[data-survey="home"] {
+  --side-ink: var(--blue);
+}
+[data-survey] svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.65;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  flex-shrink: 0;
+  color: var(--side-ink);
+}
+#match .player-keep {
+  position: relative;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: 24px 1fr auto;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 12px 10px;
+  color: #edf5f5;
+  text-align: left;
+  border: 1px solid #86c2cf55;
+  background: linear-gradient(115deg, #0f343fef, #071921ef);
+  border-radius: 5px;
+  box-shadow: 0 4px 14px #06141b33;
+}
+#match .player-keep.rival {
+  border-color: #ed996953;
+  background: linear-gradient(115deg, #402629ef, #1d1b26f2);
+}
+#match .player-keep[aria-pressed="true"] {
+  border-color: var(--side-ink);
+}
+#match .fort-id {
+  color: var(--side-ink);
+  font-size: 13px;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.fort-id small {
+  display: block;
+  color: #e0ddd2;
+  font-size: 10px;
+  font-weight: 500;
+  margin-top: 2px;
+}
+#match .player-keep strong {
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+#match .keep-meter {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 0 0 4px 4px;
+}
+#island-pins {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+#island-pins button {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  padding: 8px 14px 8px 10px;
+  gap: 9px;
+  text-align: left;
+  font:
+    700 15px/1.12 "DM Sans",
+    sans-serif;
+  color: #f9f4e5;
+  border-radius: 4px;
+  background: linear-gradient(110deg, #133b47, #061c29f2);
+  border: 1px solid var(--side-ink);
+  box-shadow: 0 4px 18px #02101cc0;
+}
+#island-pins button[data-survey="away"] {
+  background: linear-gradient(110deg, #512e30, #251a26f4);
+}
+#island-pins small {
+  display: block;
+  font-size: 11px;
+  color: var(--side-ink);
+  font-weight: 600;
+  margin-top: 3px;
+}
+#island-pins button::after {
+  content: "";
+  position: absolute;
+  border: 6px solid transparent;
+  border-top-color: var(--side-ink);
+  top: 100%;
+  left: calc(50% - 6px);
+}
+#island-pins button.below::after {
+  top: auto;
+  bottom: 100%;
+  transform: rotate(180deg);
+}
+body:is(.placing, .targeting) #island-pins button {
+  pointer-events: none;
+  font-size: 11px;
+  padding: 4px 8px;
+  gap: 5px;
+}
+body:is(.placing, .targeting) #island-pins svg {
+  width: 15px;
+  height: 15px;
+}
+body:is(.placing, .targeting) #island-pins small {
+  display: none;
+}
+#match[data-view="overview"] #city-panel,
+#match[data-view="battle"] #city-panel,
+#match[data-view="hero"] #city-panel,
+#match[data-view="land"] #city-panel {
+  display: none;
+}
+#city-panel {
+  border-top: 2px solid var(--side-ink);
+  background: #081923ed;
+}
+#city-label {
+  color: var(--side-ink);
+  font-weight: 700;
+}
+#city-toggle {
+  color: var(--gold);
+}
+#survey-goal {
+  font-size: 11px;
+  line-height: 1.4;
+  color: #ece6d4;
+  margin-bottom: 7px;
+}
+#match[data-view="island"][data-side="home"] .order-card[data-kind="defense"],
+#match[data-view="island"][data-side="away"]
+  .order-card:not([data-kind="defense"]) {
+  border-color: var(--side-ink);
+}
+#match .zone-marker {
+  font-size: 11px;
+  padding: 8px;
+  color: #fff;
+  background: #123a47ec;
+  border-color: var(--blue);
+}
+#match .zone-marker.enemy {
+  background: #472a2cee;
+  border-color: var(--coral);
+}
+#cinema {
+  position: absolute;
+  right: 125px;
+  bottom: calc(var(--hud-bottom, 0px) + 3px);
+  pointer-events: auto;
+  background: #091923e6;
+  color: #f3e4c8;
+  font-size: 11px;
+  padding: 8px;
+  z-index: 2;
+}
+#match:not(.phase-battle) #cinema,
+body[data-tutorial] #cinema,
+body.targeting #cinema {
+  display: none;
+}
+body.cinema #match > :not(#cinema):not(#connection):not(#toast),
+body.cinema #company-markers,
+body.cinema #performance-readout {
+  display: none !important;
+}
+body.cinema #cinema {
+  bottom: 20px;
+  right: 20px;
+}
+@media (min-width: 1024px) and (min-height: 650px) {
+  #match .hud {
+    grid-template-columns: 36px 256px 108px 256px 36px;
+    gap: 17px;
+    padding: 11px;
+  }
+  #match .scene-top {
+    top: 78px;
+  }
+  #cameras button {
+    font-size: 12px;
+    padding: 8px 12px;
+  }
+  #city-panel {
+    width: 211px;
+    top: 136px;
+  }
+  .city-title,
+  .city-title button,
+  .zone-stat div {
+    font-size: 12px;
+  }
+  #survey-goal {
+    font-size: 12px;
+  }
+}
+@media (max-width: 900px), (max-height: 600px) {
+  #match .player-keep {
+    grid-template-columns: 19px 1fr auto;
+    gap: 5px;
+    padding: 6px 7px 8px;
+  }
+  #match .player-keep svg {
+    width: 18px;
+    height: 18px;
+  }
+  #match .fort-id,
+  #match .player-keep strong {
+    font-size: 11px;
+  }
+  .fort-id small {
+    display: none;
+  }
+  #island-pins button {
+    padding: 5px 9px;
+    gap: 6px;
+    font-size: 12px;
+  }
+  #island-pins small {
+    font-size: 10px;
+  }
+  #island-pins svg {
+    width: 20px;
+    height: 20px;
+  }
+  #survey-goal {
+    font-size: 10px;
+    margin: 1px 0 3px;
+  }
+  #match .zone-marker {
+    font-size: 10px;
+    padding: 6px 5px;
+  }
+  #cinema {
+    right: 95px;
+    font-size: 9px;
+  }
+}
+@media (max-width: 680px) {
+  #match .player-keep {
+    grid-template-columns: 18px 1fr;
+    gap: 2px 5px;
+    padding: 5px 3px 7px;
+    text-align: center;
+  }
+  #match .player-keep svg {
+    grid-row: 1/3;
+  }
+  #match .player-keep strong {
+    font-size: 10px;
+  }
+  #match .hud {
+    gap: 5px;
+  }
+}
+@media (max-width: 360px) {
+  #match .player-keep {
+    grid-template-columns: 1fr;
+  }
+  #match .player-keep svg {
+    display: none;
+  }
+  #match .scene-top {
+    gap: 2px;
+  }
+  #match #cameras button {
+    padding: 6px 3px;
+  }
+}
+@media (max-height: 540px) and (orientation: landscape) {
+  #island-pins button {
+    font-size: 10px;
+    padding: 4px 7px;
+  }
+  #island-pins small {
+    display: none;
+  }
+  #island-pins svg {
+    width: 15px;
+    height: 15px;
+  }
+  #match .zone-marker {
+    display: none;
+  }
+  #city-panel {
+    width: 210px;
+  }
+}
+#scout-gate {
+  width: 100%;
+  font-size: 11px;
+  border: 1px solid #e9a08f67;
+  background: #663c391f;
+  color: #ffd4bf;
+}
+@media (max-width: 680px), (max-height: 540px) {
+  #scout-gate {
+    padding: 5px;
+  }
+  #match[data-side="away"] :is(#survey-goal, #city-force-status) {
+    display: none;
+  }
+}
+#match.phase-finished #cinema {
+  display: none;
+}
+body.cinema .phase-finished #toast {
+  display: none;
+}
+@media (max-width: 680px) and (orientation: portrait),
+  (max-height: 540px) and (orientation: landscape) {
+  #planning .hero-duty .segmented button {
+    font-size: 0;
+  }
+  #planning .hero-duty .segmented button::after {
+    content: "Hero attacks";
+    font-size: 9px;
+  }
+  #planning .hero-duty .segmented button[data-role="defend"]::after {
+    content: "Hero guards";
+  }
+}
+#match:not([data-view="overview"]) #island-pins,
+#match:not([data-view="island"]) #zone-markers {
+  display: none;
+}
+.vessel-badge {
+  display: flex;
+  align-items: center;
+  flex-direction: row-reverse;
+  gap: 5px;
+}
+.vessel-badge svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: #80e0ee;
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.vessel-badge.enemy svg {
+  stroke: #ffad91;
+}
+.vessel-badge.small {
+  min-width: 0;
+  padding: 4px 5px 6px;
+}
+.vessel-badge.small span {
+  display: none;
+}
+
+#welcome .welcome-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  max-width: 440px;
+  gap: 8px;
+}
+#welcome .welcome-actions button.enter {
+  width: 100%;
+  margin: 0;
+  min-width: 0;
+  white-space: nowrap;
+  padding: 10px 12px;
+  justify-content: center;
+  gap: 14px;
+  font-size: 14px;
+}
+#welcome .welcome-actions [data-action="beach"] {
+  color: #ffe3ab;
+  border-color: #cca776a6;
+  background: #253239ed;
+}
+#ground-tools {
+  display: none;
+}
+body:not([data-tutorial]) #match[data-view="land"] #ground-tools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  min-height: 40px;
+  margin: 0 0 9px;
+}
+#ground-tools nav {
+  display: flex;
+  gap: 4px;
+}
+#ground-tools button {
+  font-size: 13px;
+  min-height: 40px;
+  background: #1d3943;
+  color: #eee6d2;
+  border: 1px solid #86b6c437;
+  padding: 0 13px;
+  border-radius: 5px;
+}
+#ground-tools button:hover {
+  background: #32515c;
+}
+.ground-readout {
+  min-width: 175px;
+  text-align: left;
+}
+.ground-readout strong,
+.ground-readout small {
+  display: block;
+}
+.ground-readout strong {
+  font-size: 16px;
+  color: #faf2d9;
+}
+.ground-readout small {
+  font-size: 12px;
+  color: #a7c8ce;
+}
+#ground-path:not([hidden]) {
+  display: flex;
+  gap: 4px;
+  align-self: stretch;
+  align-items: center;
+  flex: 1;
+  justify-content: center;
+}
+#ground-path span {
+  font-weight: 650;
+  font-size: 12px;
+  color: #92a7b2;
+  flex: 1;
+  white-space: nowrap;
+  text-align: center;
+  padding: 4px 3px;
+  border-bottom: 2px solid #53748370;
+}
+#ground-path .past {
+  color: #87ddca;
+  border-color: #6dcdbd;
+}
+#ground-path .current {
+  color: #ffdf9e;
+  border-color: #f9c462;
+  background: linear-gradient(transparent, #ffc86a17);
+}
+body:not([data-tutorial])
+  #match[data-view="land"]:not(.full-orders)
+  #execution {
+  display: block;
+  width: min(810px, 96vw);
+  max-height: none;
+  padding: 11px 14px;
+  background: linear-gradient(116deg, #0c2532f9, #071620f2);
+  border: 1px solid #a58254;
+  border-radius: 9px;
+}
+body:not([data-tutorial])
+  #match[data-view="land"]:not(.full-orders)
+  #execution
+  > :not(#ground-tools, .field-commands),
+body:not([data-tutorial])
+  #match[data-view="land"]:not(.full-orders)
+  :is(
+    #tactical-map,
+    .field-commands kbd,
+    .field-commands
+      button:not(
+        [data-command="advance"],
+        [data-command="attack"],
+        [data-command="hold"],
+        [data-command="move"],
+        [data-command="recall"]
+      )
+  ) {
+  display: none !important;
+}
+body:not([data-tutorial])
+  #match[data-view="land"]:not(.full-orders)
+  .field-commands {
+  display: flex;
+  width: 100%;
+  padding: 0;
+  gap: 5px;
+  margin: 0;
+  overflow: visible;
+  border: 0;
+}
+body:not([data-tutorial])
+  #match[data-view="land"]:not(.full-orders)
+  .field-commands
+  button {
+  display: block;
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  font-size: 13px;
+  height: 40px;
+  padding: 0 3px;
+}
+body:not([data-tutorial])
+  #match[data-view="land"]:not(.full-orders)
+  [data-command="advance"] {
+  order: -1;
+  color: #102129;
+  background: #f4cb84;
+  font-weight: 800;
+}
+body:not([data-tutorial])
+  #match.no-company[data-view="land"]:not(.full-orders)
+  .field-commands {
+  opacity: 0.45;
+  pointer-events: none;
+}
+#match[data-view="land"] .company-badge {
+  opacity: 0.92;
+}
+#match[data-view="land"] .company-badge.vessel-badge {
+  display: none;
+}
+body.targeting:has([data-command="move"].armed)
+  #match[data-view="land"]
+  .company-badge {
+  pointer-events: none;
+}
+@media (max-width: 700px) and (orientation: portrait) {
+  #welcome .welcome-actions button.enter {
+    font-size: 13px;
+    padding: 8px 5px;
+  }
+  body:not([data-tutorial]) #match[data-view="land"] #ground-tools {
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-bottom: 6px;
+  }
+  #ground-path:not([hidden]) {
+    order: 3;
+    min-width: 100%;
+  }
+  .ground-readout {
+    min-width: 0;
+    flex: 1;
+  }
+  .ground-readout strong {
+    font-size: 13px;
+  }
+  .ground-readout small {
+    font-size: 10.5px;
+  }
+  #ground-tools button {
+    font-size: 12px;
+    padding: 0 8px;
+  }
+  body:not([data-tutorial])
+    #match[data-view="land"]:not(.full-orders)
+    #execution {
+    padding: 8px;
+    width: 96vw;
+  }
+  body:not([data-tutorial])
+    #match[data-view="land"]:not(.full-orders)
+    .field-commands
+    button {
+    font-size: clamp(10px, 3vw, 13px);
+    height: 43px;
+  }
+}
+@media (max-height: 550px) and (orientation: landscape) {
+  #welcome .welcome-actions {
+    max-width: 375px;
+    gap: 4px;
+  }
+  #welcome .welcome-actions button.enter {
+    font-size: 13px;
+    min-height: 34px;
+    padding: 4px;
+  }
+  body:not([data-tutorial])
+    #match[data-view="land"]:not(.full-orders)
+    #execution {
+    padding: 5px 9px;
+    width: min(680px, 94vw);
+  }
+  body:not([data-tutorial]) #match[data-view="land"] #ground-tools {
+    min-height: 33px;
+    gap: 7px;
+    margin-bottom: 4px;
+  }
+  #ground-path span,
+  .ground-readout small {
+    font-size: 10px;
+  }
+  .ground-readout strong {
+    font-size: 13px;
+  }
+  .ground-readout {
+    min-width: 127px;
+  }
+  #ground-tools button {
+    min-height: 33px;
+    font-size: 12px;
+    padding: 0 9px;
+  }
+  body:not([data-tutorial])
+    #match[data-view="land"]:not(.full-orders)
+    .field-commands
+    button {
+    height: 33px;
+    font-size: 12px;
+  }
+}
+body:not([data-tutorial])
+  #match[data-view="land"]:not(.full-orders)
+  #execution {
+  left: 50%;
+  right: auto;
+  transform: translateX(-50%);
+  margin-inline: 0;
+}
+body:not([data-tutorial])
+  #match[data-view="land"]:not(.full-orders)
+  :is(#command-supply, #camera-help) {
+  display: none;
+}
+body.cinema #match[data-view="land"] #toast {
+  display: none;
+}
+
+#pilot {
+  display: none;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  --brass: #efce88;
+  --edge: rgba(227, 210, 172, 0.5);
+  --padding: max(env(safe-area-inset-bottom), 3vh, 14px);
+}
+#match[data-view="lead"].phase-battle #pilot {
+  display: block;
+}
+#match[data-view="lead"]
+  :is(
+    #city-panel,
+    #execution,
+    #tactical-map,
+    #camera-help,
+    #cinema,
+    #reset-view,
+    #phase-banner
+  ) {
+  display: none !important;
+}
+body:not([data-tutorial]) #match.phase-battle #cameras [data-camera="hero"] {
+  color: #112232;
+  background: linear-gradient(#ffe9aa, #e9ac59);
+  font-weight: 800;
+}
+#match[data-view="lead"]
+  #cameras
+  button:not([data-camera="overview"], [data-camera="hero"]) {
+  display: none;
+}
+#match[data-view="lead"] #cameras {
+  display: flex;
+  width: auto;
+}
+#match[data-view="lead"] #cameras button {
+  min-width: 84px;
+  min-height: 36px;
+}
+#pilot button,
+#pilot-stick {
+  pointer-events: auto;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+  -webkit-touch-callout: none;
+}
+#pilot button {
+  border: 1px solid var(--edge);
+  color: #fff2d7;
+  background: linear-gradient(#173443eb, #081d29ee);
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 700;
+}
+#pilot-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  position: absolute;
+  left: 3vw;
+  bottom: var(--padding);
+  padding: 8px 13px 8px 8px;
+  background: linear-gradient(110deg, #071822eb, #081d2aee);
+  border: 1px solid var(--edge);
+  border-radius: 42px 7px 7px 42px;
+}
+#pilot-center {
+  height: 32px;
+  width: 34px;
+  font-size: 19px !important;
+}
+#pilot-face {
+  width: 55px;
+  height: 55px;
+  background: var(--portraits) center / 300% 300%;
+  border-radius: 50%;
+  border: 1px solid var(--brass);
+}
+#pilot-name {
+  display: block;
+  color: var(--brass);
+  font-size: 16px;
+}
+#pilot-state,
+#guard-meter {
+  display: block;
+  color: #ebeff2;
+  font-size: 12px;
+  line-height: 17px;
+}
+#guard-meter,
+.detail-bar {
+  height: 4px;
+  background: #798fa453;
+  margin-top: 4px;
+}
+#guard-meter i,
+.detail-bar i {
+  display: block;
+  height: 100%;
+  background: #66d8dc;
+  transition: width 0.18s;
+}
+#pilot.stun #guard-meter i,
+.enemy .detail-bar i {
+  background: #ee866e;
+}
+#pilot-reticle {
+  display: none;
+}
+#pilot-actions {
+  position: absolute;
+  right: 3vw;
+  bottom: var(--padding);
+  display: grid;
+  grid-template-columns: auto auto;
+  gap: 7px;
+}
+#pilot-actions button:not(#pilot-swing) {
+  width: 137px;
+  min-height: 45px;
+}
+#pilot-lead[aria-pressed="true"] {
+  border-color: #67ccca;
+  color: #84e7dc;
+}
+#pilot-power:disabled {
+  opacity: 0.8;
+  color: #9fb8c1;
+}
+#pilot #pilot-swing {
+  position: relative;
+  align-self: center;
+  grid-row: 1/3;
+  grid-column: 2;
+  width: 99px;
+  height: 99px;
+  border: 1px solid var(--brass);
+  border-radius: 50%;
+  background: radial-gradient(at top, #415163f2, #102134f0 85%);
+  box-shadow:
+    inset 0 0 0 4px #102134,
+    inset 0 0 0 5px #c4a57091;
+  color: #ffe1a0;
+}
+#pilot-swing svg {
+  display: block;
+  width: 46%;
+  margin: 0 auto;
+}
+#pilot-swing span {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.11em;
+}
+#pilot #pilot-swing.hot {
+  background: linear-gradient(150deg, #ffe6a2, #b17435);
+  color: #161e24;
+  box-shadow:
+    inset 0 0 0 4px #212831,
+    0 0 23px #ffb52289;
+}
+#pilot #pilot-swing:active {
+  transform: scale(0.94);
+}
+#pilot-tips,
+#pilot-threat {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 6px;
+  background: #08141cd9;
+  color: #eee1bf;
+  font-size: 13px;
+  padding: 8px 13px;
+}
+#pilot-threat {
+  bottom: calc(var(--padding) + 41px);
+  border: 1px solid #c6875c;
+  color: #ffebdd;
+}
+#pilot-threat:empty {
+  display: none;
+}
+#pilot-hit {
+  position: absolute;
+  opacity: 0;
+  top: 39%;
+  left: 50%;
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #ffda87;
+  text-shadow: 0 2px 9px #20120a;
+}
+#pilot-tips {
+  bottom: var(--padding);
+}
+#pilot-stick {
+  display: none;
+  position: absolute;
+  left: max(4vw, env(safe-area-inset-left));
+  bottom: var(--padding);
+  width: 108px;
+  height: 108px;
+  border: 1px solid #e3cf9a99;
+  border-radius: 50%;
+  background: radial-gradient(#091a276e, #0f293aa6);
+}
+#pilot-stick span {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #9bdadaaa;
+  box-shadow: inset 0 0 0 3px #27596680;
+  border: 1px solid #fff6db;
+  pointer-events: none;
+}
+@media (pointer: fine) and (min-width: 900px) {
+  body:not([data-tutorial])
+    #match.phase-battle
+    #cameras
+    [data-camera="hero"]::after {
+    content: "C";
+    margin-left: 8px;
+    border: 1px solid #997750;
+    border-radius: 3px;
+    padding: 0 4px;
+    font-weight: 600;
+  }
+  #pilot-lead::after,
+  #pilot-power::after {
+    color: #efce88;
+    content: " R";
+    font-weight: 500;
+  }
+  #pilot-power::after {
+    content: " Q";
+  }
+}
+@media (any-pointer: coarse), (max-width: 960px) {
+  #pilot-tips {
+    display: none;
+  }
+  #pilot-stick {
+    display: grid;
+    place-items: center;
+  }
+  #pilot-info {
+    bottom: auto;
+    top: 130px;
+    left: 12px;
+    gap: 7px;
+    padding: 4px 7px 4px 4px;
+  }
+  #pilot-name {
+    font-size: 13px;
+  }
+  #pilot-state {
+    font-size: 11px;
+  }
+  #pilot-face {
+    width: 42px;
+    height: 42px;
+  }
+  #pilot-threat {
+    bottom: calc(var(--padding) + 122px);
+    font-size: 11px;
+    white-space: nowrap;
+    padding: 5px 8px;
+  }
+  #pilot-actions {
+    right: max(3vw, env(safe-area-inset-right));
+    gap: 4px;
+  }
+  #pilot-actions button:not(#pilot-swing) {
+    font-size: 12px;
+    width: clamp(83px, 24vw, 120px);
+    padding: 2px 4px;
+  }
+  #pilot #pilot-swing {
+    width: clamp(75px, 21vw, 92px);
+    height: clamp(75px, 21vw, 92px);
+  }
+}
+@media (max-height: 540px) and (orientation: landscape) {
+  #pilot-info {
+    top: 91px;
+  }
+  #pilot-threat {
+    bottom: 14px;
+  }
+  #pilot-stick {
+    height: 98px;
+    width: 98px;
+  }
+}
+body[data-screen="gallery"],
+#pilot {
+  overscroll-behavior: none;
+}
+#gallery {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+#gallery header,
+#gallery footer,
+#unit-detail {
+  background: linear-gradient(150deg, #132b3bf3, #071520f6);
+  color: #e7eff5;
+  border: 1px solid #ad885793;
+  box-shadow: 0 9px 32px #08131b48;
+  border-radius: 9px;
+  pointer-events: auto;
+}
+#gallery header,
+#gallery footer {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 8px;
+  max-width: 97vw;
+}
+#gallery header {
+  top: max(env(safe-area-inset-top), 10px);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  white-space: nowrap;
+}
+#gallery button {
+  color: inherit;
+  min-height: 38px;
+  font-size: 14px;
+  padding: 4px 13px;
+  background: #2340568c;
+  border-radius: 5px;
+  white-space: nowrap;
+}
+#gallery button[aria-pressed="true"] {
+  background: #f4d799;
+  color: #101f2d;
+  font-weight: 750;
+}
+#gallery footer {
+  bottom: max(env(safe-area-inset-bottom), 11px);
+  text-align: center;
+  max-width: min(95vw, 1080px);
+  width: max-content;
+  padding: 15px;
+}
+#gallery-name {
+  font:
+    500 23px Georgia,
+    serif;
+  color: #ffe6b1;
+}
+#gallery-info {
+  color: #c4d8dc;
+  margin: 4px 0 12px;
+  font-size: 13px;
+}
+#gallery-list {
+  display: flex;
+  gap: 5px;
+  overflow: auto;
+}
+#gallery footer::before {
+  position: absolute;
+  content: "Drag to orbit  ·  Pinch or scroll to zoom";
+  bottom: 100%;
+  left: 50%;
+  transform: translate(-50%, -6px);
+  background: #071520c4;
+  padding: 5px 9px;
+  border-radius: 5px;
+  color: #eee3c8;
+  font-size: 12px;
+  white-space: nowrap;
+}
+#welcome [data-action="gallery"] {
+  border-color: #c6a977;
+  color: #ffe9ad;
+  min-height: 37px;
+}
+#unit-detail {
+  position: absolute;
+  z-index: 12;
+  right: 18px;
+  top: 126px;
+  width: min(304px, 88vw);
+  padding: 14px;
+}
+#unit-detail [data-action="unit-close"] {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 40px;
+  height: 40px;
+  font-size: 22px;
+  background: none;
+  color: #e7eff5;
+}
+#unit-detail header {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+#unit-detail header i {
+  height: 43px;
+  width: 43px;
+  background-image: var(--cards);
+  background-size: 300% 300%;
+  border: 1px solid #b19563;
+  border-radius: 6px;
+}
+#unit-detail header strong {
+  display: block;
+  font:
+    600 18px Georgia,
+    serif;
+  color: #ffe2a1;
+}
+#unit-detail small {
+  display: block;
+  color: #aeccd1;
+  font-size: 11px;
+}
+#unit-detail p {
+  font-size: 13px;
+  color: #dce5eb;
+  margin: 10px 0;
+}
+#unit-detail footer {
+  display: flex;
+  margin-top: 10px;
+  gap: 5px;
+}
+#unit-detail footer button {
+  min-height: 36px;
+  font-size: 13px;
+  padding: 5px;
+  flex: 1;
+}
+#detail-life {
+  font-size: 12px;
+  color: #88e1da;
+}
+.enemy #detail-life {
+  color: #ffb59e;
+}
+.detail-stats {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 10px;
+  font-size: 14px;
+}
+#match:has(#unit-detail:not([hidden])) #tactical-map {
+  visibility: hidden;
+}
+@media (max-width: 720px), (max-height: 545px) {
+  #gallery header {
+    gap: 6px;
+    padding: 5px;
+  }
+  #gallery button {
+    font-size: 12px;
+    padding: 5px 8px;
+  }
+  #gallery footer {
+    padding: 9px;
+  }
+  #gallery-name {
+    font-size: 17px;
+  }
+  #gallery-info {
+    font-size: 11px;
+    margin: 3px 0 6px;
+  }
+  #welcome .welcome-foot span {
+    display: none;
+  }
+  #unit-detail {
+    right: 8px;
+    top: 120px;
+    padding: 9px 11px;
+    width: 261px;
+  }
+  #unit-detail p {
+    font-size: 12px;
+    margin: 6px 0;
+  }
+  #unit-detail header i {
+    height: 33px;
+    width: 33px;
+  }
+  #unit-detail header strong {
+    font-size: 16px;
+  }
+  #unit-detail footer {
+    margin-top: 6px;
+  }
+  .detail-stats {
+    margin-top: 5px;
+  }
+}
+@media (max-height: 540px) {
+  #unit-detail {
+    top: 53px;
+  }
+  #gallery footer::before {
+    display: none;
+  }
+}
+#match[data-view="lead"] #rival-hand {
+  display: none;
+}
+#pilot-objective {
+  position: absolute;
+  right: max(env(safe-area-inset-right), 2vw);
+  top: 76px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #08151fe0;
+  color: #ffe2a6;
+  font-size: 14px;
+  font-weight: 700;
+  border-radius: 6px;
+  padding: 8px 13px;
+  border: 1px solid var(--edge);
+}
+#pilot-objective i {
+  display: block;
+  font-style: normal;
+}
+#pilot-actions button#pilot-parry {
+  position: absolute;
+  right: 10px;
+  bottom: calc(100% + 8px);
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  color: #c1feff;
+  border: 1px solid #9fe9e4;
+}
+#pilot-actions button#pilot-parry.warn,
+#pilot-threat.warn {
+  background: #b4442a;
+  color: white;
+  box-shadow: 0 0 24px #ffa66fc2;
+}
+#pilot-parry svg {
+  display: block;
+  width: 29px;
+  margin: 0 auto;
+}
+#pilot-parry:disabled {
+  opacity: 0.75;
+}
+#match[data-view="lead"] #toast {
+  top: 130px;
+  bottom: auto;
+  pointer-events: none;
+}
+@media (max-width: 720px), (max-height: 540px) {
+  #pilot-objective {
+    top: 81px;
+    font-size: 12px;
+    padding: 6px 8px;
+  }
+  #pilot-actions button#pilot-parry {
+    width: 64px;
+    height: 64px;
+  }
+  #pilot-parry svg {
+    width: 24px;
+  }
+  #pilot-threat {
+    max-width: 55vw;
+    text-align: center;
+    white-space: normal;
+  }
+  #match[data-view="lead"] #toast {
+    top: auto;
+    bottom: 22%;
+    max-width: 54vw;
+    left: 43%;
+    font-size: 12px;
+  }
+}
+@media (max-height: 540px) and (orientation: landscape) {
+  #pilot-objective {
+    top: 52px;
+  }
+  #pilot-threat {
+    max-width: 24vw;
+    left: 44%;
+  }
+  #match[data-view="lead"] #toast {
+    bottom: 15%;
+    max-width: 33vw;
+  }
+}
+#pilot button#pilot-face {
+  background-image: var(--portraits);
+  background-size: 300% 300%;
+  border-radius: 50%;
+}
+#pilot #pilot-rally {
+  position: absolute;
+  right: calc(3vw + 106px);
+  bottom: calc(var(--padding) + 106px);
+  width: 137px;
+  height: 45px;
+  color: #c8f6f4;
+}
+@media (pointer: fine) and (min-width: 900px) {
+  #pilot-rally::after {
+    content: " E";
+    color: #efce88;
+  }
+}
+@media (any-pointer: coarse), (max-width: 960px) {
+  #pilot #pilot-rally {
+    left: calc(max(4vw, env(safe-area-inset-left)) + 13px);
+    right: auto;
+    bottom: calc(var(--padding) + 119px);
+    width: 82px;
+    height: 40px;
+  }
+  #pilot-threat {
+    max-width: 43vw;
+  }
+}
+@media (max-height: 540px) and (orientation: landscape) {
+  #pilot-info {
+    top: 113px;
+  }
+  #pilot #pilot-rally {
+    bottom: calc(var(--padding) + 104px);
+  }
+}
+@media (max-height: 354px) and (orientation: landscape) {
+  #pilot-info {
+    left: auto;
+    right: 2vw;
+    top: 86px;
+  }
+  #pilot-info #pilot-name {
+    display: none;
+  }
+}
+
+#tutorial-panel {
+  position: fixed;
+  z-index: 45;
+  left: 24px;
+  top: 142px;
+  width: 300px;
+  padding: 17px 18px;
+  color: #eaf3ed;
+  background: linear-gradient(
+    145deg,
+    rgba(15, 35, 42, 0.97),
+    rgba(15, 26, 33, 0.95)
+  );
+  border: 1px solid #8fa99866;
+  border-radius: 12px;
+  box-shadow: 0 12px 40px #0005;
+  pointer-events: auto;
+}
+#tutorial-panel[hidden] {
+  display: none;
+}
+.lesson-actions:not(:has(button:not([hidden]))) {
+  display: none;
+}
+.lesson-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.lesson-top span {
+  color: #dfc78a;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+}
+.lesson-top button {
+  background: none;
+  border: 0;
+  padding: 8px 0 8px 8px;
+  font-size: 11px;
+  color: #c4d6d7;
+  min-height: 32px;
+}
+.lesson-progress {
+  height: 2px;
+  background: #ffffff18;
+  margin: 7px 0 14px;
+}
+.lesson-progress i {
+  display: block;
+  height: 100%;
+  background: #d9be75;
+  transition: width 0.25s;
+}
+#tutorial-panel h2 {
+  margin: 0 0 8px;
+  font-size: 20px;
+  letter-spacing: -0.025em;
+}
+#tutorial-panel p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.55;
+  color: #c4d6d7;
+}
+.lesson-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 13px;
+  flex-wrap: wrap;
+}
+.lesson-actions:has(button:not([hidden])) {
+  min-height: 36px;
+}
+.lesson-actions button {
+  min-height: 40px;
+  padding: 9px 14px;
+  font-size: 12px;
+}
+.lesson-actions button[hidden] {
+  display: none;
+}
+body[data-tutorial] #city-panel {
+  visibility: hidden;
+  pointer-events: none;
+}
+body[data-tutorial] #phase-banner {
+  display: none;
+}
+body[data-tutorial].targeting #company-markers,
+body[data-tutorial].targeting #zone-markers {
+  visibility: hidden;
+}
+.tutorial-focus {
+  outline: 2px solid #f2d285 !important;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 5px #e8c98318 !important;
+}
+@media (max-width: 680px) and (orientation: portrait) {
+  #tutorial-panel {
+    left: 12px;
+    right: 12px;
+    top: 127px;
+    width: auto;
+    padding: 10px 13px;
+    border-radius: 9px;
+  }
+  #tutorial-panel h2 {
+    font-size: 17px;
+    margin-bottom: 5px;
+  }
+  #tutorial-panel p {
+    font-size: 11px;
+    line-height: 1.4;
+  }
+  .lesson-progress {
+    margin: 3px 0 8px;
+  }
+  .lesson-actions {
+    margin-top: 8px;
+  }
+  .lesson-top span {
+    font-size: 8px;
+  }
+  body[data-tutorial] #tactical-map,
+  body[data-tutorial] #battle-timeline,
+  body[data-tutorial] #execution .battle-top,
+  body[data-tutorial] #execution .command-row {
+    display: none;
+  }
+}
+@media (max-height: 550px) and (orientation: landscape) {
+  #tutorial-panel {
+    left: 12px;
+    top: 99px;
+    width: 228px;
+    padding: 9px 12px;
+  }
+  #tutorial-panel h2 {
+    font-size: 16px;
+    margin-bottom: 4px;
+  }
+  #tutorial-panel p {
+    font-size: 10px;
+    line-height: 1.4;
+  }
+  .lesson-progress {
+    margin: 2px 0 6px;
+  }
+  .lesson-top span {
+    font-size: 7px;
+  }
+  .lesson-top button {
+    font-size: 10px;
+    min-height: 28px;
+  }
+  .lesson-actions {
+    margin-top: 6px;
+  }
+}
+
+/* Isles of War */
+.isles-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+#loading {
+  justify-items: center;
+  background:
+    repeating-radial-gradient(
+      circle,
+      transparent 0 117px,
+      #9bdadd0a 118px,
+      transparent 119px 120px
+    ),
+    radial-gradient(ellipse at center, #13384b, #07151f 80%);
+  color: #eed6a5;
+  padding: 22px;
+  line-height: 1.65;
+  text-align: center;
+}
+.isles-crest,
+.isles-title {
+  display: block;
+  margin: 0 auto;
+}
+.isles-crest {
+  width: clamp(46px, 9dvh, 104px);
+  aspect-ratio: 1;
+  margin-bottom: clamp(8px, 2dvh, 23px);
+}
+.isles-title {
+  width: 100%;
+  aspect-ratio: 380 / 249;
+}
+#loading .isles-title {
+  width: min(270px, 55vw, 48dvh);
+}
+#loading .charting {
+  font-size: 13px;
+  margin-top: min(6dvh, 46px);
+  color: #c7dfea;
+  letter-spacing: 0.08em;
+}
+#loading .charting::after {
+  content: "";
+  display: block;
+  width: 90%;
+  height: 2px;
+  margin: 14px auto 0;
+  background: linear-gradient(90deg, #f4cc7b32, #f4cc7b, #f4cc7b32) center /
+    200% auto;
+}
+@media (prefers-reduced-motion: no-preference) {
+  #loading .charting::after {
+    animation: charting 1.25s ease-in-out infinite alternate;
+  }
+  @keyframes charting {
+    from {
+      background-position: 0;
+    }
+    to {
+      background-position: 100%;
+    }
+  }
+}
+#welcome {
+  --edge: clamp(16px, 3vw, 60px);
+  --end: clamp(14px, 3dvh, 42px);
+}
+#welcome .welcome-shade {
+  background:
+    linear-gradient(
+      90deg,
+      #061522ef,
+      #071a28cd 29%,
+      #08141c0d 59%,
+      transparent
+    ),
+    linear-gradient(0deg, #061622e3, transparent 23% 83%, #07192647);
+}
+#welcome header,
+#welcome .welcome-foot {
+  left: max(var(--edge), env(safe-area-inset-left));
+  right: max(var(--edge), env(safe-area-inset-right));
+  gap: 7px;
+  align-items: center;
+}
+#welcome header {
+  top: max(var(--end), env(safe-area-inset-top));
+}
+#welcome .welcome-foot {
+  bottom: max(var(--end), env(safe-area-inset-bottom));
+}
+#welcome .edition {
+  display: none;
+  color: #ffe8bd;
+  text-transform: uppercase;
+  font-size: 11px;
+}
+:where([data-edition="solo"]) #welcome .edition {
+  display: block;
+}
+#welcome .edition::before {
+  content: "◆";
+  margin-right: 8px;
+}
+#welcome .welcome-foot i {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, #ffdf9c0a, #ffdf9c65, #ffdf9c0a);
+}
+#welcome .welcome-foot i::after {
+  content: "";
+  display: block;
+  width: 6px;
+  height: 6px;
+  margin: auto;
+  transform: translateY(-50%) rotate(45deg);
+  background: #ffdf9c;
+  outline: 1px solid #ffdf9c75;
+  outline-offset: 3px;
+}
+#welcome button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  font-weight: 600;
+  border-radius: 4px;
+  min-height: 42px;
+}
+#welcome button.quiet,
+.briefing-header .quiet,
+#gallery header > .quiet {
+  background: linear-gradient(#152e3ee8, #0a1e2eea);
+  border: 1px solid #b8d0d44a;
+  color: #e7eced;
+}
+#welcome button svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.45;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  width: 17px;
+  height: 17px;
+}
+#welcome button.quiet svg {
+  color: #ffda95;
+}
+#welcome button[data-action="gallery"] {
+  border-color: #e4bb7877;
+  color: #ffe6b6;
+}
+#welcome button:hover {
+  border-color: #f7d599;
+}
+#welcome .welcome-copy {
+  display: grid;
+  justify-items: center;
+  inset: 50% auto auto 24%;
+  transform: translate(-50%, -50%);
+  width: clamp(340px, 32vw, 536px);
+  max-width: 92vw;
+}
+#welcome h1 {
+  width: min(95%, 46dvh);
+  margin: 0;
+  filter: drop-shadow(0 3px 14px #020810b3);
+}
+#welcome .intro {
+  margin: clamp(14px, 2.4dvh, 28px) auto clamp(24px, 3.6dvh, 42px);
+  line-height: 1.4;
+  color: #dce9ea;
+  letter-spacing: 0.025em;
+}
+#welcome .welcome-actions {
+  width: 100%;
+  gap: 9px;
+}
+#welcome .welcome-actions button.enter {
+  gap: 10px;
+  padding: 8px 6px;
+}
+#welcome .welcome-actions button svg {
+  width: 19px;
+  height: 19px;
+}
+#welcome .welcome-actions button.primary {
+  grid-column: 1 / -1;
+  gap: 15px;
+  font-weight: 850;
+  font-size: 16px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  min-height: 59px;
+}
+#welcome .primary,
+#setup #begin,
+.rival-brief .primary,
+.reveal-copy .primary {
+  background: linear-gradient(
+    114deg,
+    #d69241,
+    #f4c574 21%,
+    #ffe4ac 55%,
+    #f2bf6a 80%,
+    #dda155
+  );
+  box-shadow:
+    inset 0 0 0 1px #ffd89b,
+    inset 0 0 0 4px #cf944642,
+    0 6px 20px #02111938;
+  color: #152333;
+}
+#welcome .primary::before,
+#welcome .primary::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  margin: auto;
+  transform: rotate(45deg);
+  border: 1px solid #64421a84;
+  background: #7a480b66;
+  box-shadow: inset 0 0 0 2px #f4c574;
+}
+#welcome .welcome-actions .primary svg {
+  width: 24px;
+  height: 24px;
+}
+#welcome button[data-action="lobby"] {
+  grid-column: 1 / -1;
+}
+@media (orientation: portrait) {
+  #welcome .welcome-shade {
+    background: linear-gradient(
+      #07192669,
+      #071a230a 21%,
+      #071a2bbf 48%,
+      #051525ea
+    );
+  }
+  #welcome .welcome-copy {
+    inset: auto auto max(12dvh, calc(72px + env(safe-area-inset-bottom))) 50%;
+    transform: translateX(-50%);
+    width: min(90vw, 480px);
+  }
+  #welcome h1 {
+    width: min(87%, 36dvh);
+  }
+  #welcome .isles-crest {
+    width: clamp(42px, 7dvh, 76px);
+    margin-bottom: 1.3dvh;
+  }
+  #welcome .intro {
+    margin: 2dvh auto 2.7dvh;
+  }
+}
+@media (max-width: 560px) {
+  #welcome header .edition {
+    display: none;
+  }
+  #welcome header {
+    justify-content: center;
+  }
+  #welcome .brand .quiet:first-of-type {
+    margin-left: 0;
+  }
+  #welcome .brand button {
+    font-size: 12px;
+    padding: 7px 10px;
+  }
+  #welcome .welcome-actions button.enter {
+    min-height: 46px;
+    gap: 7px;
+  }
+  #welcome .welcome-actions button.primary {
+    min-height: 52px;
+    gap: 12px;
+  }
+  #welcome .welcome-actions button.quiet svg {
+    width: 17px;
+  }
+}
+@media (max-height: 760px) and (orientation: landscape) {
+  #welcome h1 {
+    width: min(95%, 40dvh);
+  }
+  #welcome .intro {
+    margin: 1.8dvh auto 2.6dvh;
+  }
+  #welcome .welcome-actions button.enter {
+    min-height: 42px;
+  }
+  #welcome .welcome-actions button.primary {
+    min-height: 50px;
+  }
+  #welcome .welcome-actions {
+    gap: 6px;
+  }
+}
+@media (max-height: 660px) and (orientation: landscape) {
+  #welcome {
+    --end: 10px;
+  }
+  #welcome header .edition,
+  #welcome .welcome-foot i {
+    display: none;
+  }
+  #welcome header,
+  #welcome .welcome-foot {
+    left: auto;
+  }
+  #welcome .welcome-copy {
+    left: max(26vw, calc(23vw + env(safe-area-inset-left)));
+    width: max(278px, 38vw);
+  }
+  #welcome h1 {
+    width: min(92%, 57dvh);
+  }
+  #welcome .isles-crest {
+    width: 12dvh;
+  }
+  #welcome .intro {
+    display: none;
+  }
+  #welcome .welcome-actions {
+    margin-top: 4dvh;
+  }
+  #welcome .welcome-actions button.enter {
+    padding: 5px;
+    gap: 6px;
+  }
+  #welcome .welcome-actions button.primary {
+    min-height: 44px;
+    font-size: 14px;
+  }
+}
+@media (max-height: 660px) and (max-width: 720px) and (orientation: landscape) {
+  #welcome header button svg,
+  #welcome .welcome-foot svg {
+    display: none;
+  }
+  #welcome .brand button[data-action="audio"] svg {
+    display: block;
+  }
+  #welcome .welcome-copy {
+    left: max(27vw, calc(144px + env(safe-area-inset-left)));
+  }
+}
+@media (max-height: 359px) and (orientation: landscape) {
+  #welcome .isles-crest {
+    display: none;
+  }
+  #welcome h1 {
+    width: 52dvh;
+  }
+}
+@media (max-height: 590px) and (orientation: portrait) {
+  #welcome h1 {
+    width: min(80%, 33dvh);
+  }
+  #welcome .intro,
+  #welcome .isles-crest {
+    display: none;
+  }
+  #welcome .welcome-actions {
+    margin-top: 4dvh;
+  }
+}
+
+    </style>
+  <script type="text/plain" id="licenses">
+Three.js
+The MIT License
+
+Copyright © 2010-2023 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+DM Sans
+Copyright 2014 The DM Sans Project Authors (https://github.com/googlefonts/dm-fonts)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+</script>
+<link rel="canonical" href="https://jedix420.github.io/Isles-of-War/">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+<meta property="og:url" content="https://jedix420.github.io/Isles-of-War/">
+<meta property="og:image" content="https://jedix420.github.io/Isles-of-War/preview.jpg">
+<meta property="og:image:alt" content="Isles of War above a fortified island harbor">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+  <body>
+    <main id="game">
+      <canvas
+        id="world"
+        aria-label="The two coastal cities and their fleets"
+      ></canvas>
+      <svg aria-hidden="true" width="0" height="0" style="position: absolute">
+        <defs>
+          <linearGradient
+            id="isles-brass"
+            x2="0"
+            y2="1"
+            gradientUnits="objectBoundingBox"
+          >
+            <stop stop-color="#fff0bb" />
+            <stop offset=".45" stop-color="#f9d390" />
+            <stop offset=".73" stop-color="#d9a057" />
+            <stop offset="1" stop-color="#ffdc94" />
+          </linearGradient>
+          <linearGradient
+            id="isles-pearl"
+            x2="0"
+            y2="1"
+            gradientUnits="objectBoundingBox"
+          >
+            <stop stop-color="#fffcf1" />
+            <stop offset=".64" stop-color="#f3ebd7" />
+            <stop offset="1" stop-color="#d2c3a2" />
+          </linearGradient>
+          <path
+            id="isles-s"
+            d="M51 3l1 20h-2Q46 5 30 5C15 5 12 21 23 29l19 13c10 7 14 13 14 22 0 17-15 26-31 26q-15 0-23-4L0 64h3q5 21 23 21c17 0 21-17 7-27L16 46Q3 37 3 24C3 9 15 0 31 0q10 0 20 3Z"
+          />
+        </defs>
+        <symbol id="isles-crest" viewBox="0 0 80 80">
+          <path
+            fill="none"
+            stroke="#dfb474"
+            stroke-width="1.35"
+            d="M11 56a32 32 0 0 1 18-43m22 0a32 32 0 0 1 18 43M2 42h11m54 0h11"
+          />
+          <g fill="url(#isles-brass)">
+            <path
+              d="M40 0l2.2 9.8L52 12l-9.8 2.2L40 24l-2.2-9.8L28 12l9.8-2.2Z M40 24l1.4 39h-2.8Z"
+            />
+            <path
+              d="M37 20Q22 37 15 55q10-5 21 0-6-10 1-35Z M43 20q15 17 22 35-10-5-21 0 6-10-1-35Z"
+            />
+            <path
+              d="M7 54q33 13 66 0L60 65q-10-2-20 3-10-5-20-3Z M21 68q9-1 19 4 10-5 19-4-12 4-19 12-7-8-19-12Z"
+            />
+          </g>
+        </symbol>
+        <symbol id="isles-title" viewBox="0 0 380 249">
+          <g fill="url(#isles-pearl)">
+            <path
+              d="M14 2h38v2q-12 0-12 9v64q0 9 12 9v2H14v-2q12 0 12-9V13q0-9-12-9Z"
+            />
+            <use href="#isles-s" x="77" />
+            <path
+              d="M157 2h38v2q-13 0-13 9v63q0 7 8 7h7q16 0 20-16h2l-4 21h-58v-2q11 0 11-9V13q0-9-11-9Z"
+            />
+            <path
+              d="M237 2h56v19h-2q-2-14-14-14h-15v34h13q10 0 11-10h2v25h-2q-1-10-11-10h-13v30q0 7 8 7h6q16 0 20-16h2l-4 21h-57v-2q11 0 11-9V13q0-9-11-9Z"
+            />
+            <use href="#isles-s" x="319" />
+          </g>
+          <g fill="url(#isles-brass)">
+            <path
+              d="M21 114l128-1 4-3 5 4-5 4-4-3Z M359 114l-128-1-4-3-5 4 5 4 4-3Z"
+            />
+            <path
+              fill-rule="evenodd"
+              d="M178 103a11 11 0 1 1 0 22 11 11 0 1 1 0-22Zm-1 1.4c-9 0-7 19.2 2 19.2s7-19.2-2-19.2Z M197 104h15v5h-.7q-1-4-4-4h-4v8.4h3q3 0 3-3h.7v7h-.7q0-2.7-3-2.7h-3v6q0 3 3 3v.6H197v-.6q3 0 3-3v-13q0-3-3-3Z"
+            />
+            <path
+              d="M0 139h42v2q-14 0-10 11l21 63 20-54-4-10q-4-10-14-10v-2h42v2q-14 0-10 11l22 63 20-60q5-14-11-14v-2h34v2q-11 0-16 14l-31 87h-3l-26-73-27 73h-3L14 153q-4-12-14-12Z"
+            />
+            <path
+              fill-rule="evenodd"
+              d="M131 238q12 0 18-14l39-87h3l37 85q7 16 18 16v2h-46v-2q15 0 10-12l-9-21h-37l-9 21q-5 12 10 12v2h-34Zm36-39h32l-16-38Z"
+            />
+            <path
+              fill-rule="evenodd"
+              d="M257 139h42q35 0 35 25 0 18-20 28l25 29q21 24 41 24v2q-33 7-56-18l-27-33h-10v31q0 11 14 11v2h-44v-2q14 0 14-11v-75q0-11-14-11Zm30 6v45h8q21 0 21-23 0-22-22-22Z"
+            />
+          </g>
+        </symbol>
+      </svg>
+      <div id="loading" role="status">
+        <svg class="isles-crest" aria-hidden="true">
+          <use href="#isles-crest" />
+        </svg>
+        <svg class="isles-title" aria-hidden="true">
+          <use href="#isles-title" />
+        </svg>
+        <span class="isles-sr">Isles of War</span>
+        <span class="charting">Charting the islands…</span>
+      </div>
+      <div id="company-markers" aria-label="Battlefield unit strength"></div>
+      <section id="welcome" hidden>
+        <div class="welcome-shade"></div>
+        <header class="brand">
+          <span class="edition">Single player</span>
+          <button class="quiet" data-action="guide">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 6Q9 3 3 4v15q6-1 9 2 3-3 9-2V4q-6-1-9 2v15" />
+            </svg>
+            How to play
+          </button>
+          <button class="quiet" data-action="graphics">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 6h4m4 0h10M3 12h12m4 0h2M3 18h6m4 0h8" />
+              <circle cx="9" cy="6" r="2" />
+              <circle cx="17" cy="12" r="2" />
+              <circle cx="11" cy="18" r="2" />
+            </svg>
+            Graphics
+          </button>
+          <button
+            class="quiet"
+            data-action="audio"
+            aria-label="Audio settings"
+            title="Audio settings"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 9h4l5-4v14l-5-4H4Zm12 0q3 3 0 6m3-9q6 6 0 12" />
+            </svg>
+          </button>
+        </header>
+        <div class="welcome-copy">
+          <h1>
+            <span class="isles-sr">Isles of War</span>
+            <svg class="isles-crest" aria-hidden="true">
+              <use href="#isles-crest" />
+            </svg>
+            <svg class="isles-title" aria-hidden="true">
+              <use href="#isles-title" />
+            </svg>
+          </h1>
+          <p class="intro">Defend your island. Take their fort.</p>
+          <div class="welcome-actions">
+            <button
+              class="primary enter"
+              data-action="choose"
+              title="Choose a faction and fight a computer-controlled rival"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M6 16 18.5 3 22 2l-1 3.5L8 18m-4-4 6 6m-4-2-3 3M10 8 5.5 3 2 2l1 3.5L8 10m8 4 2 2m-4 0 2 2m4-4-6 6m4-2 3 3"
+                />
+              </svg>
+              Battle now
+            </button>
+            <button
+              class="quiet enter"
+              data-action="beach"
+              title="Join a live practice landing at Port Sovereign"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M12 2v14M9 6l-5 7h5Zm6-2q5 5 5 9h-5ZM2 15l10 1 10-1-4 5H6Z"
+                />
+              </svg>
+              Beach assault
+            </button>
+            <button
+              class="quiet enter"
+              data-action="tutorial"
+              title="Learn the controls in a guided battle"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" />
+                <path d="m16 8-2.5 5.5L8 16l2.5-5.5Z" />
+              </svg>
+              Play tutorial
+            </button>
+            
+          </div>
+        </div>
+        <div class="welcome-foot">
+          <button class="quiet" data-action="gallery">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m12 2 9 5v10l-9 5-9-5V7Zm9 5-9 5-9-5m9 5v10" />
+            </svg>
+            3D gallery
+          </button>
+          <i aria-hidden="true"></i>
+          <button class="quiet" data-action="credits">
+            Art &amp; music credits
+          </button>
+        </div>
+      </section>
+      <section id="setup" hidden>
+        <header class="briefing-header">
+          <button class="quiet" data-action="home">← Main menu</button
+          ><span class="eyebrow">01 · CHOOSE YOUR ALLEGIANCE</span
+          ><span>ALL FACTIONS & COMMANDERS INCLUDED</span>
+        </header>
+        <nav id="factions" class="faction-choices"></nav>
+        <div class="setup-panel">
+          <p class="eyebrow" id="faction-motto"></p>
+          <h1 id="faction-title"></h1>
+          <p id="faction-description"></p>
+          <div class="faction-doctrine">
+            <span class="eyebrow">BATTLEFIELD DOCTRINE</span
+            ><strong id="doctrine-name"></strong>
+            <p id="doctrine-description"></p>
+          </div>
+          <p class="eyebrow select-hero">CHOOSE YOUR COMMANDER</p>
+          <div id="heroes" class="hero-choices"></div>
+          <p id="hero-description"></p>
+          <button class="primary" id="begin" data-action="begin">
+            Choose your rival ↗
+          </button>
+        </div>
+        <div class="showcase-caption">
+          <p class="eyebrow">YOUR FORCES · LIVE INSPECTION</p>
+          <h2 id="showcase-name">The commander's guard</h2>
+          <p id="showcase-description"></p>
+        </div>
+        <div id="showcase-roster" aria-label="Inspect your forces"></div>
+      </section>
+      <section id="opponent" hidden>
+        <header class="briefing-header">
+          <button class="quiet" data-action="back-faction">
+            ← Your allegiance</button
+          ><span class="eyebrow">02 · CHOOSE YOUR RIVAL</span>
+        </header>
+        <div class="rival-brief">
+          <p class="eyebrow">THE OTHER SIDE OF THE STRAIT</p>
+          <h1>Who rules<br /><em>the rival island?</em></h1>
+          <p>
+            Study their doctrine. Choose your difficulty. Every war takes place
+            on a newly charted pair of islands.
+          </p>
+          <div id="rival-factions"></div>
+          <label class="difficulty-label"
+            >RIVAL COMMANDER<select id="difficulty">
+              <option value="cadet">Cadet · Learn to command</option>
+              <option value="standard" selected>
+                Captain · A balanced duel
+              </option>
+              <option value="veteran">Admiral · An aggressive rival</option>
+            </select></label
+          ><button class="primary enter" data-action="declare">
+            Declare war ↗
+          </button>
+        </div>
+        <div class="rival-summary">
+          <span class="eyebrow">RIVAL INTELLIGENCE</span>
+          <h2 id="rival-title"></h2>
+          <p id="rival-doctrine"></p>
+          <span id="rival-ability"></span>
+        </div>
+      </section>
+      <section id="reveal" hidden>
+        <div class="reveal-top">
+          <span class="eyebrow">THE WAR BEGINS</span
+          ><span id="expedition-seed"></span>
+        </div>
+        <div class="reveal-copy">
+          <p class="eyebrow" id="reveal-faction"></p>
+          <h1 id="reveal-city"></h1>
+          <p>
+            Defend your gates. Breach theirs.<br />Bring down the enemy fort.
+          </p>
+          <button class="primary" data-action="skip-reveal">
+            Take command ↗
+          </button>
+        </div>
+        <div class="reveal-progress"><i></i></div>
+      </section>
+      <section id="gallery" hidden>
+        <header>
+          <button class="quiet" data-action="home">← Main menu</button>
+          <div id="gallery-sides"></div>
+          <button
+            class="quiet"
+            data-action="gallery-reset"
+            aria-label="Reset camera"
+          >
+            ⌖
+          </button>
+        </header>
+        <footer>
+          <strong id="gallery-name"></strong>
+          <p id="gallery-info"></p>
+          <div id="gallery-list"></div>
+        </footer>
+      </section>
+      <section id="match" hidden>
+        <svg aria-hidden="true" width="0" height="0" style="position: absolute">
+          <symbol id="crest-home" viewBox="0 0 24 24">
+            <path
+              d="M12 2 21 5v6c0 5-4 8.6-9 11-5-2.4-9-6-9-11V5Z M8 8v3h8V8m-4 0v3m-3 0v4.5h6V11"
+            />
+          </symbol>
+          <symbol id="crest-away" viewBox="0 0 24 24">
+            <path
+              d="M6 16 18.5 3 22 2l-1 3.5L8 18m-4-4 6 6m-4-2-3 3M10 8 5.5 3 2 2l1 3.5L8 10m8 4 2 2m-4 0 2 2m4-4-6 6m4-2 3 3"
+            />
+          </symbol>
+        </svg>
+        <header class="hud">
+          <button class="circle" data-action="pause" aria-label="Match menu">
+            ☰
+          </button>
+          <button
+            class="player-keep"
+            data-survey="home"
+            title="Inspect & defend"
+          >
+            <svg aria-hidden="true"><use href="#crest-home" /></svg>
+            <span class="fort-id">Your fort<small id="you-name"></small></span>
+            <strong id="your-hp"></strong>
+            <span class="keep-meter"><i id="your-fill"></i></span>
+          </button>
+          <div class="round-clock">
+            <span id="round-label"></span><strong id="timer"></strong
+            ><small id="phase-label"></small>
+          </div>
+          <button
+            class="player-keep rival"
+            data-survey="away"
+            title="Scout & attack"
+          >
+            <svg aria-hidden="true"><use href="#crest-away" /></svg>
+            <span class="fort-id"
+              >Enemy fort<small id="enemy-name"></small
+            ></span>
+            <strong id="enemy-hp"></strong>
+            <span class="keep-meter"><i id="enemy-fill"></i></span>
+          </button>
+          <button
+            class="circle"
+            data-action="audio"
+            aria-label="Audio settings"
+          >
+            ♫
+          </button>
+        </header>
+        <div class="scene-top">
+          <nav id="cameras" aria-label="Viewpoints">
+            <button data-camera="overview" class="active">War map</button
+            ><button data-camera="harbor">Harbor</button
+            ><button data-camera="battle">Fleet</button
+            ><button data-camera="land">Land battle</button
+            ><button data-camera="city">Fort</button
+            ><button data-camera="hero">Commander</button>
+          </nav>
+          <button class="quiet" id="rival-hand" data-action="intel">
+            Enemy arsenal
+          </button>
+        </div>
+        <section id="pilot" aria-label="Third-person controls">
+          <section id="pilot-info">
+            <button
+              id="pilot-face"
+              data-action="officer"
+              class="hero-face"
+              title="Commander abilities and controls"
+              aria-label="Commander abilities and controls"
+            ></button>
+            <div>
+              <strong id="pilot-name"></strong>
+              <span id="pilot-state"></span>
+              <span id="guard-meter" aria-label="Guard"><i></i></span>
+            </div>
+            <button
+              id="pilot-center"
+              title="Recenter the camera"
+              aria-label="Recenter camera"
+            >
+              ⌖
+            </button>
+          </section>
+          <div id="pilot-objective"><i>➤</i><span></span></div>
+          <button
+            id="pilot-rally"
+            title="Call your company to this position (E)"
+          >
+            Rally
+          </button>
+          <div id="pilot-stick" aria-label="Drag to run"><span></span></div>
+          <div id="pilot-tips">
+            WASD run · Drag to look · Hold Space to strike · Shift parry
+          </div>
+          <div id="pilot-actions">
+            <button
+              id="pilot-parry"
+              title="Block when the shield glows (Shift)"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M12 2 21 5v6c0 5-4 8.6-9 11-5-2.4-9-6-9-11V5Z M12 5v13m-5-8h10"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                />
+              </svg>
+              <span>Parry</span>
+            </button>
+            <button id="pilot-power" title="Use commander ability (Q)"></button>
+            <button
+              id="pilot-lead"
+              title="Lead your company automatically (R)"
+            ></button>
+            <button
+              id="pilot-swing"
+              title="Hold for a sword combo (Space)"
+              aria-label="Strike"
+            >
+              <svg viewBox="0 0 48 48" aria-hidden="true">
+                <path
+                  d="M17 29 33 9l10-4-4 10-20 16ZM13 23l12 12-2 2-12-12Zm3 10-7 8-3-3 8-7Z"
+                  fill="currentColor"
+                />
+              </svg>
+              <span>Strike</span>
+            </button>
+          </div>
+          <div id="pilot-threat"></div>
+          <div id="pilot-hit" aria-live="polite"></div>
+        </section>
+        <aside id="unit-detail" aria-label="Unit details" hidden></aside>
+        <div id="island-pins">
+          <button data-survey="home">
+            <svg aria-hidden="true"><use href="#crest-home" /></svg
+            ><span>Your island<small>Inspect &amp; defend</small></span>
+          </button>
+          <button data-survey="away">
+            <svg aria-hidden="true"><use href="#crest-away" /></svg
+            ><span>Enemy island<small>Scout &amp; attack</small></span>
+          </button>
+        </div>
+        <div id="zone-markers"></div>
+        <button
+          class="quiet"
+          data-action="cinema"
+          id="cinema"
+          aria-pressed="false"
+        >
+          Hide controls
+        </button>
+        <div id="placement-layer" hidden>
+          <canvas id="placement-area" aria-hidden="true"></canvas>
+          <div id="placement-route" hidden aria-hidden="true">
+            <svg width="100%" height="100%">
+              <path id="wake-shadow" />
+              <path id="wake-line" />
+              <path id="wake-flow" />
+              <g id="wake-origin">
+                <circle r="22" />
+                <circle r="26" stroke-dasharray="1 9.21" />
+                <path d="M28 0 23 4 23 -4Z" />
+              </g>
+              <g id="wake-arrow"><path d="M8 0 -6 5 -3 0 -6 -5Z" /></g>
+              <g id="wake-beach">
+                <circle r="11" />
+                <path d="M-2 6V-6L5 -3 -2 0" />
+              </g>
+            </svg>
+          </div>
+          <div id="placement-ghost" hidden aria-hidden="true"></div>
+        </div>
+        <div id="connection" role="status" hidden></div>
+        <div id="toast" role="status"></div>
+        <div id="phase-banner" aria-live="polite"></div>
+        <div id="selection-box" hidden></div>
+        <div id="order-cursor" hidden></div>
+        <div id="camera-help">
+          Drag to select · Right-click to command · Scroll to zoom · Middle-drag
+          to pan
+        </div>
+        <button
+          id="reset-view"
+          class="quiet"
+          data-command="reset-camera"
+          title="Reset the tactical camera"
+        >
+          ⌖ Reset view
+        </button>
+        <aside id="city-panel">
+          <div class="city-title">
+            <span id="city-label">Your city</span
+            ><button data-action="inspect-enemy" class="quiet" id="city-toggle">
+              Rival ↗
+            </button>
+          </div>
+          <p id="survey-goal"></p>
+          <div id="zone-status"></div>
+          <button class="quiet" data-action="scout-gate" id="scout-gate" hidden>
+            Scout gate
+          </button>
+          <div id="city-force-status"></div>
+        </aside>
+        <section id="planning" class="council">
+          <header class="plan-header">
+            <div class="stores">
+              <strong id="budget">18</strong><span>Supply</span>
+            </div>
+            <span id="card-hint">Choose a card, then a point on the map.</span>
+            <p class="eyebrow" id="plan-instruction">YOUR ORDERS ARE HIDDEN</p>
+            <button class="primary" data-action="ready" id="commit">
+              Lock orders ↗
+            </button>
+          </header>
+          <div id="placement-bar" hidden>
+            <div aria-live="polite">
+              <strong id="placement-title"></strong>
+              <small id="placement-spec"></small>
+              <span id="placement-tip"></span>
+            </div>
+            <button class="quiet" id="placement-cancel">Cancel</button>
+            <button class="quiet" id="placement-landing">Set landing</button>
+            <button class="primary" id="placement-confirm">Confirm</button>
+          </div>
+          <div class="arsenal">
+            <div
+              id="hand"
+              aria-label="Available attack and defense cards"
+            ></div>
+            <div class="assignment">
+              <span id="hero-duty-name" class="row-label"></span>
+              <div id="destinations" aria-label="Commander's sector"></div>
+              <div class="hero-duty">
+                <div class="segmented">
+                  <button data-role="attack">Lead attack</button>
+                  <button data-role="defend">Defend city</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="order-strip">
+            <span>Waves</span>
+            <div id="slots" aria-label="Deployment sequence"></div>
+            <div class="plan-actions">
+              <button class="quiet" data-action="stage-order" id="stage-order">
+                Move ship
+              </button>
+              <button class="quiet" data-action="place-order" id="place-order">
+                Reposition
+              </button>
+              <button class="quiet" data-action="clear-slot" id="clear-slot">
+                Remove
+              </button>
+            </div>
+          </div>
+        </section>
+        <section id="execution" hidden>
+          <div id="ground-tools">
+            <div class="ground-readout">
+              <strong id="ground-unit"></strong
+              ><small id="ground-state"></small>
+            </div>
+            <div id="ground-path">
+              <span>Beach</span><span id="gate-condition">Gate</span
+              ><span>City</span><span>Keep</span>
+            </div>
+            <nav>
+              <button data-action="company-next" title="Follow next company">
+                Next ⚑</button
+              ><button data-action="lens" id="lens"></button
+              ><button
+                id="ground-more"
+                data-action="ground-more"
+                title="More orders and groups"
+              >
+                More
+              </button>
+            </nav>
+          </div>
+          <div class="battle-top">
+            <div>
+              <p class="eyebrow" id="battle-weather">
+                THE FLEETS ARE UNDER WAY
+              </p>
+              <h2 id="battle-heading">The battlefield is yours.</h2>
+            </div>
+            <div class="battle-tools">
+              <button class="quiet" data-action="focus-fleet">
+                Follow fleet ↗</button
+              ><button class="quiet" data-action="guide">Controls</button>
+            </div>
+          </div>
+          <div id="battle-timeline"></div>
+          <div id="field-selection">
+            <div>
+              <span class="eyebrow">FIELD COMMAND</span
+              ><strong id="selection-label">Select your forces</strong
+              ><small id="selection-help"
+                >Drag a box around units, or select a group.</small
+              >
+            </div>
+            <div class="force-filters">
+              <button data-command="all-ships">Fleet <kbd>F</kbd></button
+              ><button data-command="all-troops">Infantry <kbd>I</kbd></button
+              ><button data-command="all">All forces</button
+              ><button data-command="clear">Deselect</button>
+            </div>
+            <div class="formation-control">
+              <span>FORMATION</span
+              ><button
+                data-formation="line"
+                class="active"
+                title="Line formation"
+              >
+                ━</button
+              ><button data-formation="wedge" title="Wedge formation">⋀</button
+              ><button data-formation="column" title="Column formation">
+                ⋮
+              </button>
+            </div>
+          </div>
+          <div id="unit-roster" aria-label="Deployed units"></div>
+          <div class="field-commands">
+            <button data-command="move">Move <kbd>M</kbd></button
+            ><button
+              data-command="attackmove"
+              title="Move in formation, engage contacts, then continue to your destination"
+            >
+              Attack-move <kbd>A</kbd></button
+            ><button data-command="attack">Focus fire <kbd>T</kbd></button
+            ><button data-command="patrol" hidden>Patrol coast</button
+            ><button data-command="land">Land troops <kbd>L</kbd></button
+            ><button data-command="hold">Hold <kbd>H</kbd></button
+            ><button data-command="advance">Advance</button
+            ><button data-command="recall">Recall <kbd>R</kbd></button
+            ><span class="command-divider"></span
+            ><button data-command="artillery" id="field-artillery">
+              Shore artillery</button
+            ><button data-command="recon" id="field-recon">
+              Reconnaissance</button
+            ><button data-command="faction" id="field-faction"></button
+            ><span id="command-supply"></span>
+          </div>
+          <div class="command-row">
+            <div class="selected-unit">
+              <span class="eyebrow">FLEET COMMAND</span
+              ><select id="vessel" aria-label="Select your ship"></select>
+              <div class="helm">
+                <button data-helm="hold">Hold</button
+                ><button data-helm="advance">Advance</button
+                ><button data-helm="recall">Recall</button>
+              </div>
+            </div>
+            <div class="hero-power">
+              <div>
+                <span class="eyebrow" id="power-label"></span
+                ><strong id="power-help"></strong>
+              </div>
+              <div class="power-zones" id="power-zones"></div>
+              <button
+                id="special"
+                class="special"
+                data-action="special"
+              ></button>
+            </div>
+          </div>
+        </section>
+        <aside id="tactical-map">
+          <div>
+            <span class="eyebrow">THE STRAIT</span
+            ><span id="map-intel">Coastline charted</span>
+          </div>
+          <canvas
+            id="minimap"
+            width="480"
+            height="240"
+            aria-label="Tactical map. Select a location to move the camera."
+          ></canvas>
+        </aside>
+      </section>
+    </main>
+    <aside id="performance-readout" hidden aria-live="off"></aside>
+    <dialog id="dialog">
+      <button class="close" data-action="close" aria-label="Close dialog">
+        ×
+      </button>
+      <div id="modal"></div>
+    </dialog>
+    <script defer src="./isles-YISLNBHM.js" onerror="document.getElementById('loading').textContent='Isles of War could not load. Check your connection and reload.'"></script>
+  </body>
+</html>
