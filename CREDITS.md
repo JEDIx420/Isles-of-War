@@ -35,7 +35,7 @@ The standalone terrain maps use WebP at 1024 × 1024 for color and 512 × 512 fo
 | Tideborn coastal musketeer, versions 0.4–0.5 | “Pirate Captain” by Shurt and the musket from “Infantry” by Andy Woodhead. [Shurt’s original](https://sketchfab.com/3d-models/pirate-captain-bae2223031094f629ad86242e26a37e6) · [Woodhead’s original](https://sketchfab.com/3d-models/infantry-rigged-for-ue45-free-download-771050587ce248498178aee2c2f88f36) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | Retargeted the body, adapted the outfit color and musket for one skinned draw, and authored gameplay animation. |
 | Gun carriage | “Ship Cannon” by vinish.dev. [Artist’s original model collection](https://vinish.dev/free-3d-models/pirate-props#ship-cannon) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | Simplified the iron gun, oak carriage and fittings and combined the materials. |
 | Seagull | “Low-Poly Seagull (with Animation & Rigged)” by simonaskLDE. [Original artwork](https://sketchfab.com/3d-models/low-poly-seagull-with-animation-rigged-985024328902444c8270c0f09acc897e) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | Rescaled the gull to a 1.45 m wingspan and retained the artist’s wing animation. |
-| Dolphin | “Dolphin Animated” by Akshat (shooter24994). [Original artwork](https://sketchfab.com/3d-models/dolphin-animated-1049ca2426d74280831ef3bf9f2dbc57) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | Normalized length and orientation, adjusted the materials and retained the artist’s swimming animation. |
+| Dolphin (earlier versions only) | “Dolphin Animated” by Akshat (shooter24994). [Original artwork](https://sketchfab.com/3d-models/dolphin-animated-1049ca2426d74280831ef3bf9f2dbc57) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | Normalized length and orientation, adjusted the materials and retained the artist’s swimming animation. |
 
 The three faction portraits are rendered from the actual infantry models. Each faction model includes newly authored standing, walking, running, attack, brace, hit and fall animations. All character falls are non-graphic.
 
@@ -74,6 +74,12 @@ Marines use the base kit, wardens add shoulder plates, a gorget and cartridge eq
 The citadels, vaulted curtain walls, coastal villas, faction standards and destruction animations in v0.7 are original procedural artwork. Their masonry, timber and terrain use the textures credited above.
 
 For Isles of War v0.9, we shortened and refinished Andy Woodhead’s digital prop, added gilded bands and adjusted the hands on all three infantry models. These edits use the same source attributions and licenses above.
+
+## The Third Light
+
+The opening paintings of the strait and the breached gate and the portrait of Captain Inez Maris were created with OpenAI image generation for Isles of War. The game uses them as story illustrations. The world and the gallery render in real time.
+
+This update adds original procedural naval motion, wildlife, landmarks, commander regalia and infantry animation to the previously credited models. The Veiled reuse those character rigs with new outfits and effects. The original source licenses still apply.
 
 
 # Coastal daylight environment

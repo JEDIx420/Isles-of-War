@@ -7156,6 +7156,478 @@ body.touch-battle.placing
   }
 }
 
+#loading,
+#commission {
+  --back: var(--sea);
+  background:
+    linear-gradient(90deg, #03101db0, transparent 70%),
+    linear-gradient(0deg, #021421e8, transparent 74%),
+    var(--back) center/cover,
+    #071521;
+  padding: max(22px, 6dvh, env(safe-area-inset-top))
+    max(24px, 7vw, env(safe-area-inset-right))
+    max(22px, 6dvh, env(safe-area-inset-bottom))
+    max(24px, 7vw, env(safe-area-inset-left));
+}
+#loading.ashore {
+  --back: var(--gate);
+}
+#loading {
+  z-index: 101;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  text-align: left;
+  letter-spacing: 0;
+  overflow: auto;
+}
+#loading .isles-crest {
+  display: none;
+}
+#loading .isles-title {
+  margin: 0;
+  filter: drop-shadow(0 3px 10px #021322);
+}
+.load-tale {
+  width: min(100%, 510px);
+  color: #fff;
+}
+#chapter,
+#load-skip {
+  background: #061923bf;
+  color: #ffda94;
+  min-height: 40px;
+  padding: 5px 12px;
+  border: 1px solid #a39572;
+}
+#chapter,
+#gallery-lock,
+.advisor span {
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: #ffd584;
+  font-size: 10px;
+}
+#loading h2,
+#commission h1,
+.advisor > div,
+.logbook h3 {
+  font:
+    500 clamp(25px, 3.2vw, 49px)/1.05 Georgia,
+    serif;
+  letter-spacing: -0.03em;
+  color: #fff4dd;
+  margin: 14px 0;
+}
+#loading p,
+#commission p:not(.eyebrow) {
+  font-size: clamp(14px, 1.2vw, 18px);
+  color: #dee9f2;
+  line-height: 1.55;
+  margin: 0;
+}
+#load-progress {
+  width: 100%;
+  height: 5px;
+  display: block;
+  border: 0;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #ffffff37;
+  accent-color: #ffd287;
+  margin: 26px 0 8px;
+}
+#load-progress::-webkit-progress-bar {
+  background: #ffffff20;
+}
+#load-progress::-webkit-progress-value {
+  background: linear-gradient(90deg, #c07938, #ffe7ae);
+}
+.load-tale > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 44px;
+}
+#load-skip {
+  white-space: nowrap;
+  font-size: 12px;
+}
+#commission {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  overflow: auto;
+  justify-content: center;
+  z-index: 6;
+}
+.dispatch {
+  margin: auto;
+  display: grid;
+  grid-template-columns: 40% 1fr;
+  background: radial-gradient(ellipse at top left, #143749, #061522 73%);
+  border: 1px solid #bca166;
+  box-shadow: 0 8px 76px #001323cc;
+  max-width: 910px;
+}
+.advisor {
+  position: relative;
+  background:
+    linear-gradient(0deg, #071521, transparent 28%),
+    var(--maris) center 23% / cover;
+}
+.advisor > div {
+  position: absolute;
+  bottom: 5%;
+  left: 10%;
+  font-size: 25px;
+}
+.advisor span {
+  display: block;
+  margin-bottom: 6px;
+  font-family: system-ui;
+}
+.dispatch-text {
+  align-self: center;
+  padding: clamp(25px, 6dvh, 66px) clamp(20px, 4vw, 60px);
+}
+.dispatch-text label {
+  display: block;
+  color: #f3ce85;
+  font-size: 12px;
+  margin-top: 24px;
+}
+.dispatch input,
+.logbook input {
+  display: block;
+  width: 100%;
+  background: #132e40;
+  color: #fff;
+  border: 1px solid #7494a1;
+  border-radius: 5px;
+  font-size: 16px;
+  padding: 9px 12px;
+  min-width: 0;
+  margin: 4px 0;
+}
+.dispatch-text small,
+.logbook small {
+  color: #abc9d9;
+  font-size: 12px;
+}
+.dispatch-text > div,
+.log-head {
+  display: flex;
+  gap: 8px;
+  margin-top: 24px;
+}
+.dispatch-text button,
+.logbook button {
+  min-height: 44px;
+}
+.dispatch-text .primary {
+  flex: 1;
+}
+.log-head {
+  margin: 0;
+  align-items: center;
+}
+.log-head button {
+  white-space: nowrap;
+}
+.log-tally {
+  display: flex;
+  justify-content: space-around;
+  padding: 12px;
+  border-block: 1px solid #687260;
+  color: #ffdb98;
+}
+.logbook h3 {
+  font-size: 24px;
+  margin: 1em 0 0.5em;
+}
+.log-sea {
+  aspect-ratio: 3;
+  background: var(--sea) center/cover;
+}
+.logbook details {
+  background: #0f2937;
+  border: 1px solid #3a5360;
+  margin: 7px 0;
+  border-radius: 4px;
+  padding: 0 15px;
+}
+.logbook details[open] {
+  padding-bottom: 14px;
+}
+.logbook summary {
+  cursor: pointer;
+  line-height: 44px;
+  color: #ffd893;
+}
+#lesson-count,
+.with-maris .briefing-header > .eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+#lesson-count::before,
+.with-maris .eyebrow:first-of-type::before {
+  content: "";
+  display: inline-block;
+  border-radius: 50%;
+  width: 34px;
+  aspect-ratio: 1;
+  background: var(--maris) center 13%/150%;
+  border: 1px solid #f0cb8d;
+  flex: none;
+}
+#opponent .briefing-header {
+  justify-content: flex-start;
+}
+.rival-tabs {
+  display: flex;
+  gap: 4px;
+}
+.rival-tabs button {
+  min-height: 36px;
+  padding: 6px 12px;
+  font-size: 13px;
+}
+.rival-tabs button.active,
+#welcome [data-action="resume"],
+#gallery [data-action="collection"] {
+  color: #ffda90;
+  border-color: #d7ad5f;
+  background: #132432;
+}
+.faction-portrait:is(.portrait-wraith, .portrait-solar, .portrait-sylvan) {
+  background-image: var(--aspects);
+  background-size: 300% 300%;
+}
+.portrait-wraith {
+  background-position: 0 0;
+}
+.portrait-solar {
+  background-position: 100% 50%;
+}
+.portrait-sylvan {
+  background-position: 50% 100%;
+}
+#gallery-lock {
+  background: #152837ef;
+  width: fit-content;
+  max-width: 100%;
+  margin: auto auto 5px;
+  border: 1px solid #977544;
+  padding: 4px 7px;
+  letter-spacing: 0.06em;
+}
+@media (max-width: 680px) and (orientation: portrait) {
+  #commission {
+    padding-inline: 14px;
+    padding-block: max(10px, env(safe-area-inset-top))
+      max(10px, env(safe-area-inset-bottom));
+  }
+  .dispatch {
+    display: block;
+    max-width: 430px;
+  }
+  .advisor {
+    height: clamp(126px, 30dvh, 275px);
+    background-position: center 18%;
+  }
+  .advisor > div {
+    font-size: 20px;
+    left: 18px;
+    bottom: 0;
+    margin: 7px 0;
+  }
+  .dispatch-text {
+    padding: 15px 18px 20px;
+  }
+  .dispatch-text label,
+  .dispatch-text > div {
+    margin-top: 14px;
+  }
+  .dispatch-text button {
+    padding-inline: 7px;
+    font-size: 13px;
+  }
+  #loading {
+    background-position: 61% center;
+  }
+}
+@media (max-width: 660px) {
+  #welcome .welcome-foot {
+    gap: 3px;
+    justify-content: center;
+  }
+  #welcome .welcome-foot button {
+    padding: 5px;
+    font-size: 12px;
+  }
+  #welcome .welcome-foot svg {
+    display: none;
+  }
+  #opponent .briefing-header > .eyebrow {
+    display: none;
+  }
+  #opponent .briefing-header {
+    justify-content: space-between;
+    gap: 3px;
+  }
+  #opponent .briefing-header button {
+    font-size: 12px;
+    padding-inline: 8px;
+  }
+  #gallery header {
+    display: grid;
+    grid-template-columns: 1fr 1fr 42px;
+    width: min(94%, 420px);
+    gap: 4px;
+  }
+  #gallery-sides {
+    grid-row: 2;
+    grid-column: 1/-1;
+    display: flex;
+  }
+  #gallery-sides button {
+    flex: 1;
+  }
+  #lesson-count::before,
+  .with-maris .eyebrow:first-of-type::before {
+    width: 23px;
+  }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  #commission,
+  #loading {
+    padding: max(8px, env(safe-area-inset-top))
+      max(10px, env(safe-area-inset-right))
+      max(8px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left));
+  }
+  .dispatch {
+    grid-template-columns: 32% 1fr;
+    max-width: 760px;
+  }
+  .dispatch-text {
+    padding: 12px 18px;
+  }
+  .dispatch-text label,
+  .dispatch-text > div {
+    margin-top: 8px;
+  }
+  .advisor > div {
+    font-size: 19px;
+  }
+  .dispatch input {
+    padding: 6px;
+  }
+  .dispatch-text .eyebrow {
+    margin: 0;
+  }
+  #commission h1,
+  #loading h2 {
+    margin: 8px 0;
+    font-size: 25px;
+  }
+  #commission p:not(.eyebrow) {
+    font-size: 13px;
+    line-height: 1.35;
+  }
+  #loading .isles-title {
+    position: absolute;
+    top: 24px;
+    right: 6%;
+    width: 21vw;
+  }
+  #loading {
+    justify-content: flex-end;
+    padding-inline: max(5vw, env(safe-area-inset-left));
+  }
+  .load-tale {
+    width: 62vw;
+  }
+  #load-progress {
+    margin-top: 12px;
+  }
+  #welcome .welcome-foot {
+    display: grid;
+    gap: 5px;
+    grid-template-columns: 1fr 1fr;
+  }
+  #welcome .welcome-foot button {
+    padding: 6px 8px;
+  }
+  #lesson-count::before {
+    width: 20px;
+  }
+  #gallery header {
+    display: flex;
+    width: auto;
+  }
+}
+.rival-tabs button {
+  background: #0e2335ef;
+  color: #f4f9fe;
+  border: 1px solid #6a8091;
+}
+.rival-tabs button.active {
+  background: #ffda91;
+  color: #142335;
+}
+.logbook blockquote,
+.dispatch-win {
+  margin: 12px 0;
+  padding: 8px 14px;
+  border-left: 2px solid #cfb582;
+  background: #233845;
+  color: #f3dcaf;
+  font:
+    17px/1.4 Georgia,
+    serif;
+}
+#commission .dispatch .advisor {
+  background-position: center 15%;
+}
+#modal .maris {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.maris::before {
+  content: "";
+  width: 32px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--maris) center 13%/150%;
+  border: 1px solid #ffda94;
+}
+.drill-list {
+  padding-left: 20px;
+  line-height: 1.45;
+}
+.drill-list li {
+  margin-block: 6px;
+}
+.drill-list b,
+[data-lesson="drill"] {
+  color: #ffdb94 !important;
+}
+#advisor,
+#commission {
+  overscroll-behavior: contain;
+}
+@media (max-height: 640px) and (orientation: portrait) {
+  #commission .advisor {
+    height: 25dvh;
+  }
+}
+
     </style>
   <script type="text/plain" id="licenses">
 Three.js
@@ -7277,6 +7749,9 @@ FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
 
 </script>
+<link rel="preload" as="image" href="./assets/strait-NMF4GDDL.webp">
+<style>:root{--sea:url("./assets/strait-NMF4GDDL.webp")}</style>
+<script id="preload-assets" type="application/json">[{"url":"./assets/strait-NMF4GDDL.webp","bytes":251098},{"url":"./assets/gate-EDVKQ6OB.webp","bytes":355170},{"url":"./assets/maris-7TWF2CYA.webp","bytes":141918},{"url":"./assets/aspect-portraits-YE6RXTQX.webp","bytes":335454},{"url":"./assets/crew-VENSWFPK.glb","bytes":814788},{"url":"./assets/hero-freewake-tempest-JWSEPCXT.glb","bytes":1635484},{"url":"./assets/hero-freewake-bastion-SJTBMYWQ.glb","bytes":2528108},{"url":"./assets/hero-crown-tempest-3SP2DCCL.glb","bytes":1847144},{"url":"./assets/hero-freewake-starfall-AULRFHQA.glb","bytes":1758796},{"url":"./assets/hero-crown-starfall-ZV5YOZI5.glb","bytes":1780556},{"url":"./assets/hero-crown-bastion-2OKGJU7A.glb","bytes":2946028},{"url":"./assets/hero-tideborn-starfall-ESO44U7D.glb","bytes":1853868},{"url":"./assets/hero-tideborn-tempest-CUN26WPQ.glb","bytes":1589980},{"url":"./assets/hero-tideborn-bastion-5XXF7SAF.glb","bytes":2035556},{"url":"./assets/troop-freewake-EQHQAGAH.glb","bytes":1166832},{"url":"./assets/troop-crown-2MXXJHOD.glb","bytes":1072388},{"url":"./assets/troop-tideborn-OHTNK3LT.glb","bytes":1069360},{"url":"./assets/carriage-RE6CIHNG.glb","bytes":178060},{"url":"./assets/gull-3EBKDECF.glb","bytes":92352},{"url":"./assets/barrel-XB3XUEMK.glb","bytes":125876},{"url":"./assets/crate-ASG5H47V.glb","bytes":147928},{"url":"./assets/rock-7OKDVLAH.glb","bytes":199600},{"url":"./assets/tree-5O4F32CP.glb","bytes":1629684},{"url":"./assets/merchant-IFNBYTMG.glb","bytes":843804},{"url":"./assets/storehouse-NCBKXDOW.glb","bytes":658572},{"url":"./assets/tree-lod-67LASSU6.glb","bytes":412584},{"url":"./assets/ship-WR7KES47.glb","bytes":2001944},{"url":"./assets/masonry-color-UE46OSSR.webp","bytes":157164},{"url":"./assets/masonry-normal-2B63334I.webp","bytes":96570},{"url":"./assets/wood-color-CXDJWF3C.webp","bytes":142424},{"url":"./assets/wood-normal-DD4PMRFK.webp","bytes":25090},{"url":"./assets/rock-color-M46BWPTY.webp","bytes":231188},{"url":"./assets/rock-normal-V7ETXANV.webp","bytes":87100},{"url":"./assets/ground-color-T36Y5UEQ.webp","bytes":180302},{"url":"./assets/ground-normal-IFN6VQRF.webp","bytes":72162},{"url":"./assets/sand-color-DB5Y4ZXW.webp","bytes":42300},{"url":"./assets/sand-normal-NVPAECKN.webp","bytes":81582},{"url":"./assets/trail-color-W55KFLTK.webp","bytes":186118},{"url":"./assets/trail-normal-R27LWPGP.webp","bytes":94332},{"url":"./assets/heath-color-43VHWZL7.webp","bytes":147662},{"url":"./assets/heath-normal-XZQZI7IW.webp","bytes":119914},{"url":"./assets/secluded-beach-1k-D6IB6HQE.hdr","bytes":1582472},{"url":"./assets/harbor-UTILWJGU.mp3","bytes":1239453},{"url":"./assets/battle-EJDXDCIP.mp3","bytes":1131453},{"url":"./assets/planning-GBE2ZIBX.mp3","bytes":1140190},{"url":"./assets/engage-WCLL436R.mp3","bytes":1295408},{"url":"./assets/victory-7X6EZGJI.mp3","bytes":341840},{"url":"./assets/broadside-7TYCILWD.mp3","bytes":43245},{"url":"./assets/timbers-VAMVNE4O.mp3","bytes":40653},{"url":"./assets/masonry-5ESZEZTA.mp3","bytes":20349},{"url":"./assets/splash-HYJTS43L.mp3","bytes":20781},{"url":"./assets/wreck-2VC4O5UI.mp3","bytes":127053},{"url":"./assets/rigging-N5ORU247.mp3","bytes":54909},{"url":"./assets/musket-a-2K2XJPNK.mp3","bytes":9117},{"url":"./assets/musket-b-M47FK4Q5.mp3","bytes":9117},{"url":"./assets/musket-c-KDIAQKOJ.mp3","bytes":8685},{"url":"./assets/water-JPMQUOHL.mp3","bytes":225765},{"url":"./assets/sword-PH6L56OU.mp3","bytes":9117},{"url":"./assets/boot-H3TVDRMJ.mp3","bytes":10413},{"url":"./assets/charge-A6RC2QT4.mp3","bytes":62253},{"url":"./assets/gulls-4IFZDE47.mp3","bytes":51021},{"url":"./assets/cards-GWM63L7K.webp","bytes":398224},{"url":"./assets/hero-portraits-YIICYJPT.webp","bytes":337040},{"url":"./assets/faction-portraits-CPEKBV5P.webp","bytes":254338},{"url":"./assets/dm-sans-MVCYCSOA.ttf","bytes":240164}]</script>
 <link rel="canonical" href="https://jedix420.github.io/Isles-of-War/">
 <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
 <meta property="og:url" content="https://jedix420.github.io/Isles-of-War/">
@@ -7383,9 +7858,58 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           <use href="#isles-title" />
         </svg>
         <span class="isles-sr">Isles of War</span>
-        <span class="charting">Charting the islands…</span>
+        <div class="load-tale">
+          <button id="chapter" aria-label="Next lore illustration">
+            The Third Light · 01 ›
+          </button>
+          <h2 id="story-title">The night the bell rang</h2>
+          <p id="story-body">
+            Two forts kept the strait open by lighting their beacons together.
+            Last winter, a bell answered from Orra, an island lost beneath the
+            waves a hundred years ago.
+          </p>
+          <progress
+            max="100"
+            id="load-progress"
+            aria-label="Asset download progress"
+          ></progress>
+          <div>
+            <span id="load-state">Charting the islands…</span
+            ><button hidden id="load-skip">Start early ↗</button>
+          </div>
+        </div>
       </div>
       <div id="company-markers" aria-label="Battlefield unit strength"></div>
+      <section id="commission" hidden>
+        <div class="dispatch">
+          <div class="advisor">
+            <div><span>First officer</span>Captain Inez Maris</div>
+          </div>
+          <div class="dispatch-text">
+            <p class="eyebrow">Isles of War &nbsp; / &nbsp; The Third Light</p>
+            <h1>Welcome aboard.</h1>
+            <p>
+              “Two forts. Two beacon lenses. Last night a third light rose from
+              the drowned island of Orra. Take the rival keep before its fleet
+              reaches ours. I’ll show you how.”
+            </p>
+            <label
+              >Commander’s name<input
+                id="first-name"
+                maxlength="20"
+                autocomplete="off"
+            /></label>
+            <small id="profile-save"></small>
+            <div>
+              <button class="primary" data-action="enlist">
+                Train with Maris ↗</button
+              ><button class="quiet" data-action="skip-intro">
+                Skip intro
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
       <section id="welcome" hidden>
         <div class="welcome-shade"></div>
         <header class="brand">
@@ -7473,17 +7997,16 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             </svg>
             3D gallery
           </button>
-          <i aria-hidden="true"></i>
-          <button class="quiet" data-action="credits">
-            Art &amp; music credits
-          </button>
+          <button class="quiet" data-action="log">Captain’s log</button>
+          <button class="quiet" data-action="resume" hidden>Resume</button>
+          <button class="quiet" data-action="credits">Credits</button>
         </div>
       </section>
       <section id="setup" hidden>
         <header class="briefing-header">
           <button class="quiet" data-action="home">← Main menu</button
           ><span class="eyebrow">01 · CHOOSE YOUR ALLEGIANCE</span
-          ><span>ALL FACTIONS & COMMANDERS INCLUDED</span>
+          ><span>THREE FREE COASTAL FACTIONS</span>
         </header>
         <nav id="factions" class="faction-choices"></nav>
         <div class="setup-panel">
@@ -7517,6 +8040,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           <button class="quiet" data-action="back-faction">
             ← Your allegiance</button
           ><span class="eyebrow">02 · CHOOSE YOUR RIVAL</span>
+          <div class="rival-tabs">
+            <button data-action="coastal">Coastal</button
+            ><button data-action="veiled">Veiled</button>
+          </div>
         </header>
         <div class="rival-brief">
           <div class="brief-details" id="rival-details">
@@ -7569,6 +8096,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         <header>
           <button class="quiet" data-action="home">← Main menu</button>
           <div id="gallery-sides"></div>
+          <button class="quiet" data-action="collection">Veiled ›</button>
           <button
             class="quiet"
             data-action="gallery-reset"
@@ -7578,6 +8106,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           </button>
         </header>
         <footer>
+          <div id="gallery-lock" hidden></div>
           <strong id="gallery-name"></strong>
           <p id="gallery-info"></p>
           <div id="gallery-list"></div>
@@ -7974,6 +8503,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       </button>
       <div id="modal"></div>
     </dialog>
-    <script defer src="./isles-3Y6BXT3Y.js" onerror="document.getElementById('loading').textContent='Isles of War could not load. Check your connection and reload.'"></script>
+    <script defer src="./isles-NZQOB53I.js" onerror="document.getElementById('loading').textContent='Isles of War could not load. Check your connection and reload.'"></script>
   </body>
 </html>
