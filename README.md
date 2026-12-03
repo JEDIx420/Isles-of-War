@@ -1,8 +1,26 @@
 [![Isles of War](preview.jpg)](https://jedix420.github.io/Isles-of-War/)
 
-[**Play Isles of War · The Lightkeepers**](https://jedix420.github.io/Isles-of-War/)
+[**Play Isles of War**](https://jedix420.github.io/Isles-of-War/)
 
 Two forts keep the strait open by lighting their beacons together. A bell has sounded from the drowned island of Orra. Each fort holds one of the lenses that could bring it back.
+
+### Battle combos · v0.12
+
+During solo preparation, choose **Combos**. Pick an enemy gate and a home gate. Each plan spends 18 supply on six timed orders and a commander assignment. You can edit every wave before launch. Opening the picker pauses the clock. If you already have orders, they stay in place until you choose **Replace plan**.
+
+| Plan | When to use it |
+| --- | --- |
+| Escorted breach | Start here. A brig and siege barge cross together, a cutter follows, and one mortar shot hits the chosen gate at 15 seconds. A tower and guard cover home. |
+| Fleet sweep | Two brigs fight through enemy fleets. This plan brings up to 92 soldiers across the strait and leaves just one fresh company at home. |
+| Hold the coast | Defend with your commander, a harbor chain and two companies of wardens while a convoy counterattacks. |
+
+- Select a brig or protected barge to see the escort link. A brig within **32 m** of a loaded barge reduces incoming ship and tower volleys by about a third. The bonus doesn’t stack or protect against area attacks. If the barge makes it, all **16 sappers** land.
+- The **Siege mortar** is a single timed shot for 3 supply. The targeting circle shows its 11 m blast. A gate within range takes up to 11 wall damage. Enemies within it take 18. Your troops take the keep.
+- During battle, use **Coastal artillery** for 30 command. Fire at a visible gate, scout and fire for 48, or mark a visible position. The shells arrive after 1.4 seconds. Tideborn’s **Coastal muster** spends 40 command to add 20 wardens on your chosen home beach and restore nearby companies. On phones, open **Orders → Support**.
+- Optionally let **Maris** spend your charge and command on powers and artillery this round. This is off by default, pauses during direct hero control and can be switched off in the war menu.
+- Survivors keep their health and position between rounds. Even a damaged ship lands its full company. After unloading, ships cover the landing, intercept rivals and fire on shore defenses. **Recall** parks a ship. **Advance** resumes its orders. New soldiers need a fresh ship or a new muster.
+- **Troop report** shows where your soldiers are, what happened to them and how much damage the escorts blocked. It opens between rounds and is available in the war menu. Older battles count casualties from resume.
+- The pier guns now recoil as they fire. Civilians and animals flee nearby fighting. Gates and watchtowers crumble, and the keep falls in stages before the winning flag rises. Skip the ending if you want to jump straight to results. Civilian homes are scenery.
 
 ### The Lightkeepers
 

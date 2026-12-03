@@ -8260,6 +8260,321 @@ body.touch-battle.placing
   letter-spacing: 0.06em;
 }
 
+#match #combo-open {
+  border: 1px solid #88d2cb;
+  color: #c8fff2;
+  background: linear-gradient(#23515b, #132f3d);
+  font-size: 13px;
+  font-weight: 750;
+  padding: 5px 13px;
+  min-height: 38px;
+}
+#match #combo-open[hidden] {
+  display: none;
+}
+.touch-battle #match #combo-open {
+  padding: 4px 7px;
+  font-size: 12px;
+}
+@media (max-width: 380px) {
+  .touch-battle #match #combo-open,
+  .touch-battle #match #commit {
+    font-size: 11px;
+    padding: 3px;
+  }
+  .touch-battle #match #planning .plan-header {
+    gap: 3px;
+  }
+  .touch-battle #match #planning .stores {
+    width: 31px;
+  }
+  .touch-battle #match #deck-pages button {
+    font-size: 11px;
+  }
+}
+#dialog[data-panel="combos"] {
+  width: min(650px, 96vw);
+}
+.combo-types,
+.forces-now,
+.combo-pick,
+#preview-waves {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  margin-block: 10px;
+}
+.combo-types button,
+.forces-now div {
+  font-weight: 700;
+  min-height: 50px;
+  padding: 6px;
+  font-size: 14px;
+  text-align: center;
+  color: #ebf5f8;
+  text-wrap: balance;
+  line-height: 1.23;
+  border: 1px solid #39576a;
+  background: #142938;
+  border-radius: 6px;
+}
+.forces-now b {
+  font-size: 26px;
+  color: #ffe6af;
+}
+.forces-now small,
+.combo-types small {
+  display: block;
+  font-size: 12px;
+  font-weight: 500;
+  color: #c1dbe5;
+  margin-top: 3px;
+}
+.combo-types button[aria-pressed="true"] {
+  color: #ffe098;
+  background: linear-gradient(#514234, #212e36);
+  border-color: #fec86d;
+  box-shadow: inset 0 -2px #fec86d;
+}
+.roll {
+  display: grid;
+  gap: 4px;
+  color: #dfeef5;
+  font-size: 14px;
+}
+.roll em,
+#cast-help {
+  font-style: normal;
+  color: #9eeadf;
+  font-size: 14px;
+}
+.roll b,
+.combo-pick label {
+  margin-top: 6px;
+  font-weight: bold;
+  color: #f8ce85;
+}
+.combo-pick {
+  grid-template-columns: 1fr 1fr;
+}
+.combo-pick label {
+  min-width: 0;
+  font-size: 12px;
+}
+.combo-pick label:first-child {
+  color: #ffad95;
+}
+.combo-pick label:last-child {
+  color: #8befee;
+}
+#modal .combo-pick select {
+  display: block;
+  width: 100%;
+  padding: 6px;
+  margin-top: 4px;
+  min-height: 44px;
+  font-size: 14px;
+}
+#preview-waves {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+.plan-mini {
+  position: relative;
+  border-radius: 5px;
+  background: #081825;
+  border: 1px solid #446077;
+  overflow: hidden;
+  text-align: center;
+}
+.plan-mini i {
+  display: block;
+  aspect-ratio: 1.48;
+  background-image: var(--cards);
+  background-size: 300% 300%;
+}
+.plan-mini :is(.card-cutter, .card-brig, .card-barge) {
+  background-image: var(--hulls);
+  background-position-y: var(--fleet-line);
+}
+.plan-mini b,
+.plan-mini time {
+  font-size: 12px;
+  font-weight: 700;
+}
+.plan-mini time {
+  position: absolute;
+  left: 0;
+  top: 0;
+  padding: 1px 4px;
+  color: #ffe294;
+  background: #0c1e2fe8;
+  border-bottom-right-radius: 5px;
+}
+#intent,
+.combo-current {
+  font-size: 14px;
+  line-height: 1.42;
+  color: #c8dbe7;
+}
+#intent strong {
+  color: #fff5da;
+  display: block;
+  margin-bottom: 3px;
+}
+.combo-current {
+  margin-top: 8px;
+}
+.cover-note {
+  background: linear-gradient(90deg, #18404c, #102531);
+  border-left: 3px solid #78dfce;
+  padding: 9px 11px;
+  font-size: 14px;
+  color: #c5fff2;
+  line-height: 1.42;
+}
+#company-markers .company-badge.escorted {
+  box-shadow: 0 0 7px #7affd9;
+  border-color: #92ffd8;
+}
+#company-markers .company-badge.escorted:after {
+  content: "✓";
+  position: absolute;
+  top: -7px;
+  right: -6px;
+  color: #15282d;
+  background: #92ffd8;
+  clip-path: polygon(0 10%, 50% 0, 100% 10%, 96% 62%, 50% 100%, 4% 62%);
+  font-size: 10px;
+  line-height: 14px;
+  width: 14px;
+  height: 17px;
+}
+@media (max-width: 460px) {
+  .combo-types button,
+  .forces-now small {
+    font-size: 12px;
+  }
+  .combo-pick {
+    grid-template-columns: 1fr;
+  }
+  .combo-pick label {
+    display: grid;
+    grid-template-columns: 92px 1fr;
+    align-items: center;
+    margin: 0;
+    line-height: 1.24;
+  }
+  #modal .combo-pick select {
+    font-size: 16px;
+    min-width: 0;
+    margin: 0;
+  }
+  #preview-waves {
+    gap: 3px;
+  }
+  .plan-mini b,
+  .plan-mini time {
+    font-size: 10px;
+  }
+  .plan-mini i {
+    aspect-ratio: 1;
+  }
+}
+@media (max-height: 460px) and (orientation: landscape) {
+  #dialog[data-panel="combos"] {
+    width: min(795px, 96vw);
+  }
+  #dialog[data-panel="combos"] .modal-body {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px 10px;
+  }
+  #modal .combo-pick select {
+    font-size: 13px;
+  }
+  #modal .modal-body > :is(.combo-types, .combo-pick, #preview-waves) {
+    margin: 0;
+  }
+  #modal #intent,
+  #modal .cover-note,
+  .combo-types button {
+    font-size: 12px;
+  }
+  #modal .plan-mini b {
+    font-size: 10px;
+  }
+  #modal .cover-note,
+  #modal .combo-current {
+    grid-column: 1/-1;
+  }
+}
+#modal .combo-pick select {
+  background: #0a1b2a;
+  color: #fff;
+  border: 1px solid #4d6877;
+  color-scheme: dark;
+}
+body.placing #toast {
+  visibility: hidden;
+}
+body.cinema #match.phase-finished #cinema {
+  display: block;
+  bottom: calc(env(safe-area-inset-bottom) + 14px);
+  min-height: 44px;
+  font-size: 13px;
+}
+.help-switch {
+  display: flex;
+  gap: 11px;
+  align-items: center;
+  min-height: 44px;
+  cursor: pointer;
+  grid-column: 1/-1;
+  border-top: 1px solid #496575;
+  margin-top: 10px;
+  padding-top: 9px;
+  font-size: 13px;
+  color: #f7e0af;
+}
+.help-switch small {
+  font-size: 12px;
+  display: block;
+  font-weight: 400;
+  color: #b1c8d3;
+  line-height: 1.32;
+  margin-top: 3px;
+}
+#modal .help-switch input {
+  flex: none;
+  width: 21px;
+  height: 21px;
+  accent-color: #fec770;
+  cursor: pointer;
+}
+#match [data-orders="support"]:is(button),
+#match #field-faction:enabled {
+  color: #ffe292;
+}
+@media (max-height: 460px) and (min-width: 680px) {
+  #dialog[data-panel="combos"] #modal .help-switch {
+    grid-column: 2;
+    grid-row: 3;
+    margin: 0;
+    padding: 4px;
+  }
+  #dialog[data-panel="combos"] #modal .cover-note {
+    grid-column: 1;
+    grid-row: 3;
+  }
+  #dialog[data-panel="combos"] .combo-current {
+    font-size: 12px;
+    margin: 0;
+  }
+}
+body.placing #match #toast {
+  display: none;
+}
+
     </style>
   <script type="text/plain" id="licenses">
 Three.js
@@ -8925,7 +9240,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           <div id="pilot-hit" aria-live="polite"></div>
         </section>
         <aside id="unit-detail" aria-label="Unit details" hidden></aside>
-        <div id="island-pins">
+        <div id="island-pins" hidden>
           <button data-survey="home">
             <svg aria-hidden="true"><use href="#crest-home" /></svg
             ><span>Your island<small>Inspect &amp; defend</small></span>
@@ -9003,6 +9318,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             </div>
             <span id="card-hint">Choose a card, then a point on the map.</span>
             <p class="eyebrow" id="plan-instruction">YOUR ORDERS ARE HIDDEN</p>
+            <button id="combo-open" data-action="combos">Combos</button>
             <button class="primary" data-action="ready" id="commit">
               Lock orders ↗
             </button>
@@ -9181,6 +9497,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       </button>
       <div id="modal"></div>
     </dialog>
-    <script defer src="./isles-YNO7IRX6.js" onerror="document.getElementById('loading').textContent='Isles of War could not load. Check your connection and reload.'"></script>
+    <script defer src="./isles-LMIQHBP2.js" onerror="document.getElementById('loading').textContent='Isles of War could not load. Check your connection and reload.'"></script>
   </body>
 </html>
