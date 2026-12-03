@@ -8621,6 +8621,43 @@ body.placing #match #toast {
   display: none;
 }
 
+      .creator-support {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        min-height: 44px;
+        padding: 0 14px;
+        border: 1px solid #d7ad5f99;
+        border-radius: 6px;
+        background: #102432ee;
+        color: #ffda90;
+        font: 600 13px/1.3 "DM Sans", system-ui, sans-serif;
+        letter-spacing: normal;
+        text-decoration: none;
+        white-space: nowrap;
+        touch-action: manipulation;
+      }
+      .creator-support:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+      @media (hover: hover) and (pointer: fine) {
+        .creator-support:hover { background: #203b4a; border-color: var(--gold); }
+      }
+      .dispatch-text > .creator-support { margin-top: 14px; }
+      #loading > .creator-support {
+        position: absolute;
+        top: max(16px, env(safe-area-inset-top));
+        right: max(16px, env(safe-area-inset-right));
+        letter-spacing: normal;
+      }
+      .dialog-support { display: none; }
+      #dialog:is([data-panel="pause"], [data-panel="credits"]) .dialog-support {
+        display: block;
+        margin-top: 18px;
+      }
+      @media (max-width: 560px) {
+        #welcome .brand { flex-wrap: wrap; }
+        #welcome .brand .creator-support { order: 1; margin-right: auto; }
+      }
     </style>
   <script type="text/plain" id="licenses">
 Three.js
@@ -8844,6 +8881,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         </symbol>
       </svg>
       <div id="loading" role="status">
+        <a class="creator-support" href="https://buymeacoffee.com/jayanand" target="_blank" rel="noopener noreferrer">Buy me a coffee <span aria-hidden="true">↗</span></a>
         <svg class="isles-crest" aria-hidden="true">
           <use href="#isles-crest" />
         </svg>
@@ -8904,6 +8942,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
                 Skip intro
               </button>
             </div>
+            <a class="creator-support" href="https://buymeacoffee.com/jayanand" target="_blank" rel="noopener noreferrer">Buy me a coffee <span aria-hidden="true">↗</span></a>
           </div>
         </div>
       </section>
@@ -8911,6 +8950,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         <div class="welcome-shade"></div>
         <header class="brand">
           <span class="edition">Single player</span>
+          <a class="creator-support" href="https://buymeacoffee.com/jayanand" target="_blank" rel="noopener noreferrer">Buy me a coffee <span aria-hidden="true">↗</span></a>
           <button class="quiet ask-btn" data-action="ask">
             <i class="inez"></i> Ask Maris
           </button>
@@ -9553,6 +9593,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         ×
       </button>
       <div id="modal"></div>
+      <footer class="dialog-support">
+        <a class="creator-support" href="https://buymeacoffee.com/jayanand" target="_blank" rel="noopener noreferrer">Buy me a coffee <span aria-hidden="true">↗</span></a>
+      </footer>
     </dialog>
     <script defer src="./isles-HCOPQXQV.js" onerror="document.getElementById('loading').textContent='Isles of War could not load. Check your connection and reload.'"></script>
   </body>
