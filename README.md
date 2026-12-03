@@ -4,6 +4,12 @@
 
 Two forts keep the strait open by lighting their beacons together. A bell has sounded from the drowned island of Orra. Each fort holds one of the lenses that could bring it back.
 
+### Storming the city · v0.14.0
+
+- Landing parties fan out from separate boats. Infantry lift their equipment in tight spaces, step back into formation and steady their feet for attacks.
+- Join the first company ashore and switch on **Lead**. The commander braces for the gate to fall, then leads the push to the keep. You can take the controls at any point.
+- Both hero cameras avoid buildings. Nearby standards fade so you can see the fight. Supply costs, damage values and browser saves are unchanged.
+
 ### Outfit fitting · v0.13.1
 
 - Check **3D gallery → Veiled → Drowned → Wardens**. Orbit the front soldier and tap **In action** to see the clearance between the arm and breastplate. All six factions use refitted infantry grips, cuffs and armor.
