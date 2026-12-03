@@ -4,6 +4,12 @@
 
 Two forts keep the strait open by lighting their beacons together. A bell has sounded from the drowned island of Orra. Each fort holds one of the lenses that could bring it back.
 
+### Outfit fitting · v0.13.1
+
+- Check **3D gallery → Veiled → Drowned → Wardens**. Orbit the front soldier and tap **In action** to see the clearance between the arm and breastplate. All six factions use refitted infantry grips, cuffs and armor.
+- Wardens wear shorter mantles. Sappers carry compact leather packs with strapped chart rolls. Both retain their class silhouettes at medium detail.
+- Commanders’ shoulder guards and braids move with the shoulders. Capes, head ornaments, high strikes and deck hand gestures have been adjusted for clearance. The changes are visual. Battle balance and browser saves are unchanged.
+
 ### Crew and combat animations · v0.13
 
 - In **3D gallery**, choose a commander or a company and press **In action**. Try Jun Ember to watch his shield block and counter. Drag to orbit and pinch or scroll to zoom. Tap the same button to return to the resting pose.

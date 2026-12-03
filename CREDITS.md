@@ -69,7 +69,7 @@ The current three troop bodies use Grab3D's Pirate (Freewake), Leather Armor War
 
 The bodies were reduced to game geometry, retargeted to the shared 18-joint rig, normalized to 1.7 m, and repacked with the musket into one PBR atlas/material. Color, normal and metallic/roughness texture detail is preserved. Hands are adjusted around the stock, the musket is bound to the right hand, and both hands use firearm inverse kinematics. Standing, marching, running, firing, bracing, reloading, hit reactions and non-graphic falls are authored for the game. The reload retains the stock in the right hand while the left works the barrel.
 
-Marines use the base kit, wardens add shoulder plates, a gorget and cartridge equipment, and sappers carry a pack, tools and bedroll. Stable small color variations use instancing, without copied textures. The faction portrait atlas was re-rendered from these current troop bodies.
+Marines wear light shoulder guards. Wardens add a fitted breastplate and short mantle. Sappers wear a leather pack with a strapped chart roll. Sleeves, gloves, armor, insignia and shipboard dress are fitted to the rigs in game code. Stable small color variations use instancing, without copied textures. The faction portrait atlas was re-rendered from these current troop bodies.
 
 The citadels, vaulted curtain walls, coastal villas, faction standards and destruction animations in v0.7 are original procedural artwork. Their masonry, timber and terrain use the textures credited above.
 
