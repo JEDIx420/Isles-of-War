@@ -4,6 +4,13 @@
 
 Two forts keep the strait open by lighting their beacons together. A bell has sounded from the drowned island of Orra. Each fort holds one of the lenses that could bring it back.
 
+### Crew and combat animations · v0.13
+
+- In **3D gallery**, choose a commander or a company and press **In action**. Try Jun Ember to watch his shield block and counter. Drag to orbit and pinch or scroll to zoom. Tap the same button to return to the resting pose.
+- Pick a ship and press **Crew in action**. Watch sailors haul a line, signal, run along the deck and brace during a broadside. In a battle, select a ship and choose **Deck**. On phones, open **Views → Deck**. **Fleet** pulls back to the naval fight.
+- Six sailors remain aboard after a landing. Only part of the transported company is visible on deck. The full company still lands. Crews are visual, with no additional supply cost or combat bonus.
+- Infantry have fitted grips and staggered movements when advancing, kneeling and recovering. The gallery uses demonstration poses. Combat values and browser saves are unchanged.
+
 ### Battle combos · v0.12
 
 During solo preparation, choose **Combos**. Pick an enemy gate and a home gate. Each plan spends 18 supply on six timed orders and a commander assignment. You can edit every wave before launch. Opening the picker pauses the clock. If you already have orders, they stay in place until you choose **Replace plan**.

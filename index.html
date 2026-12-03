@@ -6965,6 +6965,7 @@ body.touch-battle.placing
     max-width: none;
   }
 }
+#match:not(.phase-battle) #cameras [data-camera="deck"] {display:none}
 
 /* Keep the heading, close button and final actions outside the scroll area. */
 #dialog {
@@ -7153,6 +7154,51 @@ body.touch-battle.placing
   }
   #gallery [data-action="home"] {
     white-space: normal;
+  }
+}
+.exhibit-heading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8em;
+}
+#gallery #gallery-action {
+  flex: none;
+  border-radius: 20px;
+  min-height: 34px;
+  border: 1px solid #e0bd80b0;
+  font-weight: 650;
+}
+#gallery-action::before {
+  content: "▶";
+  margin-right: 0.48em;
+  font-size: 0.8em;
+}
+#gallery-action[aria-pressed="true"]::before {
+  content: "■";
+}
+@media (pointer: coarse) and (min-height: 480px) {
+  #gallery #gallery-action {
+    min-height: 42px;
+  }
+}
+@container (max-width: 380px) {
+  .exhibit-heading {
+    gap: 0.4em;
+  }
+  #gallery #gallery-action {
+    padding-inline: 8px;
+  }
+}
+@media (max-height: 480px) {
+  #gallery footer {
+    padding: 5px 7px;
+  }
+  #gallery footer:has(#gallery-action[aria-pressed="true"]) #gallery-info {
+    display: none;
+  }
+  #gallery-list {
+    margin-top: 5px;
   }
 }
 
@@ -9084,7 +9130,17 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         </header>
         <footer>
           <div id="gallery-lock" hidden></div>
-          <strong id="gallery-name"></strong>
+          <div class="exhibit-heading">
+            <strong id="gallery-name"></strong>
+            <button
+              id="gallery-action"
+              data-action="gallery-action"
+              aria-pressed="false"
+              hidden
+            >
+              In action
+            </button>
+          </div>
           <p id="gallery-info"></p>
           <div id="gallery-list"></div>
         </footer>
@@ -9150,6 +9206,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             <button data-camera="overview" class="active">War map</button
             ><button data-camera="harbor">Harbor</button
             ><button data-camera="battle">Fleet</button
+            ><button data-camera="deck" title="Watch the crew">Deck</button
             ><button data-camera="land">Land battle</button
             ><button data-camera="city">Fort</button
             ><button data-camera="hero">Commander</button>
@@ -9497,6 +9554,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       </button>
       <div id="modal"></div>
     </dialog>
-    <script defer src="./isles-LMIQHBP2.js" onerror="document.getElementById('loading').textContent='Isles of War could not load. Check your connection and reload.'"></script>
+    <script defer src="./isles-4MGDW43P.js" onerror="document.getElementById('loading').textContent='Isles of War could not load. Check your connection and reload.'"></script>
   </body>
 </html>
