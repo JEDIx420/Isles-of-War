@@ -1,6 +1,6 @@
 # Isles of War credits
 
-The shore and support card illustrations are original OpenAI-generated artwork. The new ship cards are renders of the fleet models.
+The defense and support illustrations are original OpenAI-generated artwork. Ship and infantry portraits are renders of the game models.
 
 # Harbor models and materials
 
@@ -75,15 +75,15 @@ The citadels, vaulted curtain walls, coastal villas, faction standards and destr
 
 For Isles of War v0.9, we shortened and refinished Andy Woodhead’s digital prop, added gilded bands and adjusted the hands on all three infantry models. These edits use the same source attributions and licenses above.
 
-## The Third Light
+## The Endless War
 
-The opening paintings of the strait and the breached gate and the portrait of Captain Inez Maris were created with OpenAI image generation for Isles of War. The game uses them as story illustrations. The world and the gallery render in real time.
+The cover art, the paintings of the strait and the breached gate, and the portrait of Chase were created with OpenAI image generation for Isles of War. The game uses them as story illustrations. The world and the gallery render in real time.
 
-This update adds original procedural naval motion, wildlife, landmarks, commander regalia and infantry animation to the previously credited models. The Veiled reuse those character rigs with new outfits and effects. The original source licenses still apply.
+This update adds original procedural naval motion, wildlife, landmarks, commander regalia and infantry animation to the previously credited models. The Warriors of Dark reuse those character rigs with new outfits and effects. The original source licenses still apply.
 
-## The Lightkeepers
+## Ships and characters
 
-The eighteen sailing ships, naval card renders, faction-specific city architecture, new clothing, accessories and weapon meshes are original procedural work. New accessories attach to the credited character rigs above. Older hulls are listed for earlier releases. The tide fairy portrait of Captain Maris and the vision of Orra are original story illustrations created with OpenAI image generation.
+The eighteen sailing ships, naval card renders, faction-specific city architecture, new clothing, accessories and weapon meshes are original procedural work. New accessories attach to the credited character rigs above. Older hulls are listed for earlier releases.
 
 
 # Coastal daylight environment

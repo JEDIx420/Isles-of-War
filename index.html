@@ -11,13 +11,13 @@
     <meta name="application-name" content="Isles of War" />
     <meta
       name="description"
-      content="Command a fleet, defend your island and lead the charge through the rival fort in this 3D strategy game."
+      content="Fight for Light or Dark. Choose from six free factions, command your fleet and lead your troops through the enemy gates in this single-player strategy game."
     />
     <meta property="og:title" content="Isles of War" />
     <meta property="og:type" content="website" />
     <meta
       property="og:description"
-      content="Command a fleet, defend your island and lead the charge through the rival fort in this 3D strategy game."
+      content="Fight for Light or Dark. Choose from six free factions, command your fleet and lead your troops through the enemy gates in this single-player strategy game."
     />
     <link
       rel="icon"
@@ -7211,7 +7211,7 @@ body.touch-battle.placing
 
 #loading,
 #commission {
-  --back: var(--sea);
+  --back: var(--war);
   background:
     linear-gradient(90deg, #03101db0, transparent 70%),
     linear-gradient(0deg, #021421e8, transparent 74%),
@@ -7255,7 +7255,7 @@ body.touch-battle.placing
   border: 1px solid #a39572;
 }
 #chapter,
-#gallery-lock,
+#gallery-banner,
 .advisor span {
   font-weight: bold;
   text-transform: uppercase;
@@ -7330,7 +7330,7 @@ body.touch-battle.placing
   position: relative;
   background:
     linear-gradient(0deg, #071521, transparent 28%),
-    var(--maris) center 23% / cover;
+    var(--chase) center 23% / cover;
 }
 .advisor > div {
   position: absolute;
@@ -7404,7 +7404,7 @@ body.touch-battle.placing
 }
 .log-sea {
   aspect-ratio: 3;
-  background: var(--sea) center/cover;
+  background: var(--war) center/cover;
 }
 .logbook details {
   background: #0f2937;
@@ -7422,19 +7422,19 @@ body.touch-battle.placing
   color: #ffd893;
 }
 #lesson-count,
-.with-maris .briefing-header > .eyebrow {
+.with-chase .briefing-header > .eyebrow {
   display: flex;
   align-items: center;
   gap: 6px;
 }
 #lesson-count::before,
-.with-maris .eyebrow:first-of-type::before {
+.with-chase .eyebrow:first-of-type::before {
   content: "";
   display: inline-block;
   border-radius: 50%;
   width: 34px;
   aspect-ratio: 1;
-  background: var(--maris) center 13%/150%;
+  background: var(--chase) center 13%/150%;
   border: 1px solid #f0cb8d;
   flex: none;
 }
@@ -7470,7 +7470,7 @@ body.touch-battle.placing
 .portrait-sylvan {
   background-position: 50% 100%;
 }
-#gallery-lock {
+#gallery-banner {
   background: #152837ef;
   width: fit-content;
   max-width: 100%;
@@ -7552,7 +7552,7 @@ body.touch-battle.placing
     flex: 1;
   }
   #lesson-count::before,
-  .with-maris .eyebrow:first-of-type::before {
+  .with-chase .eyebrow:first-of-type::before {
     width: 23px;
   }
 }
@@ -7647,17 +7647,17 @@ body.touch-battle.placing
 #commission .dispatch .advisor {
   background-position: center 15%;
 }
-#modal .maris {
+#modal .chase {
   display: flex;
   align-items: center;
   gap: 10px;
 }
-.maris::before {
+.chase::before {
   content: "";
   width: 32px;
   aspect-ratio: 1;
   border-radius: 50%;
-  background: var(--maris) center 13%/150%;
+  background: var(--chase) center 13%/150%;
   border: 1px solid #ffda94;
 }
 .drill-list {
@@ -7682,21 +7682,21 @@ body.touch-battle.placing
 }
 
 #welcome {
-  background: #071929 var(--orra) center/cover;
+  background: #071929 var(--war) center/cover;
 }
 #commission {
-  --back: var(--orra);
+  --back: var(--war);
 }
-#game .inez,
-#modal .inez,
-#game button.inez {
+#game .chase-portrait,
+#modal .chase-portrait,
+#game button.chase-portrait {
   display: inline-block;
   flex: none;
   width: 34px;
   height: 34px;
   border-radius: 50%;
   border: 1px solid #e5bb79;
-  background: #0b2632 var(--maris) center 12%/140% no-repeat;
+  background: #0b2632 var(--chase) center 12%/140% no-repeat;
 }
 #game button.ask-mini {
   width: 38px;
@@ -7706,7 +7706,7 @@ body.touch-battle.placing
   pointer-events: auto;
 }
 .ask-mini::after,
-.pause-maris b {
+.pause-chase b {
   position: absolute;
   right: -2px;
   bottom: -2px;
@@ -7722,18 +7722,18 @@ body.touch-battle.placing
 .ask-mini::after {
   content: "?";
 }
-.pause-maris {
+.pause-chase {
   position: relative;
   pointer-events: auto;
 }
-#game .pause-maris .inez {
+#game .pause-chase .chase-portrait {
   position: absolute;
   inset: 0;
   width: auto;
   height: auto;
   border-radius: inherit;
 }
-#match .pause-maris b {
+#match .pause-chase b {
   right: -1px;
   bottom: -1px;
   line-height: 13px;
@@ -7771,11 +7771,11 @@ body.touch-battle.placing
   inset: 0;
   pointer-events: none;
   background:
-    radial-gradient(ellipse at 8% 38%, #3ecffe5c, transparent 34%),
-    radial-gradient(ellipse at 92% 36%, #befff041, transparent 36%);
+    radial-gradient(ellipse at 8% 38%, #ffbf4c44, transparent 34%),
+    radial-gradient(ellipse at 92% 36%, #ffeda033, transparent 36%);
   mix-blend-mode: screen;
 }
-@keyframes aura {
+@keyframes halo {
   0% {
     opacity: 0.08;
   }
@@ -7785,10 +7785,10 @@ body.touch-battle.placing
 }
 @media (prefers-reduced-motion: no-preference) {
   #commission .advisor::after {
-    animation: aura 3s ease-in-out infinite alternate;
+    animation: halo 5s ease-in-out infinite alternate;
   }
 }
-#setup.with-maris .briefing-header > .eyebrow::before {
+#setup.with-chase .briefing-header > .eyebrow::before {
   display: none;
 }
 #setup .ask-mini,
@@ -7885,7 +7885,7 @@ body.touch-battle.placing
   gap: 8px;
 }
 #dialog .ask-form input,
-#maris-topics {
+#chase-topics {
   min-width: 0;
   flex: 1;
   background: #051822;
@@ -7903,7 +7903,7 @@ body.touch-battle.placing
   min-height: 156px;
   align-self: stretch;
   max-height: 206px;
-  background: var(--maris) center 17% / cover;
+  background: var(--chase) center 17% / cover;
   border-top: 1px solid #b39b6b;
 }
 .answer-row {
@@ -7924,20 +7924,20 @@ body.touch-battle.placing
   color: #ecf5fa;
   font-size: 15px;
 }
-#maris-chips {
+#chase-chips {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
 }
-#maris-chips button,
-#maris-chips select {
+#chase-chips button,
+#chase-chips select {
   padding: 6px;
   font-size: 12px;
   min-height: 38px;
   min-width: 110px;
   flex: 1;
 }
-#maris-chips button.active {
+#chase-chips button.active {
   color: #ffce78;
   border-color: #ddb368;
 }
@@ -8270,8 +8270,8 @@ body.touch-battle.placing
   #dialog[data-panel="counsel"] #modal > .eyebrow {
     display: none;
   }
-  #maris-chips button,
-  #maris-chips select {
+  #chase-chips button,
+  #chase-chips select {
     min-width: 74px;
   }
   #dialog[data-panel="pause"] #modal > .modal-actions {
@@ -8288,19 +8288,6 @@ body.touch-battle.placing
     grid-column: 1/-1;
   }
 }
-#match[data-fleet="freewake"] {
-  --fleet-line: 0%;
-}
-#match[data-fleet="crown"] {
-  --fleet-line: 50%;
-}
-#match[data-fleet="tideborn"] {
-  --fleet-line: 100%;
-}
-#planning :is(.card-art, .slot-art):is(.card-cutter, .card-brig, .card-barge) {
-  background-image: var(--hulls);
-  background-position-y: var(--fleet-line);
-}
 #hand .order-card[data-kind="ship"]:after {
   background: linear-gradient(0deg, #041424 0%, #04142499 26%, transparent 40%);
 }
@@ -8311,6 +8298,58 @@ body.touch-battle.placing
   left: 3px;
   top: 4px;
   letter-spacing: 0.06em;
+}
+
+/* Frame both fleets above the title on a phone. A full-height crop
+   would cut one ship out at narrow aspect ratios. */
+@media (orientation: portrait) {
+  #welcome {
+    background: #061222 var(--war) 72% 0 / max(100%, 95dvh) auto no-repeat;
+  }
+  #welcome .welcome-shade {
+    background: linear-gradient(
+      #080f28a8, transparent 18%, transparent 30%, #071327eb 50%, #061222 58%
+    );
+  }
+}
+#load-progress::-webkit-progress-value {
+  background: linear-gradient(100deg, #ad88fd, #f2cc9d 76%, #ffedc0);
+}
+
+#dialog[data-panel="result"] {
+  --color: #ffdf9b;
+  --tint: #392e18d4;
+  --fleet: 14%;
+}
+#dialog[data-panel="result"][data-winner="dark"] {
+  --color: #ead1ff;
+  --tint: #301444d4;
+  --fleet: 98%;
+}
+#dialog[data-panel="result"][data-winner="draw"] {
+  --tint: #14243ee8;
+  --fleet: 52%;
+}
+#dialog[data-panel="result"] :is(.eyebrow, .result-number) {
+  color: var(--color);
+}
+#dialog[data-panel="result"] :is(.eyebrow, #dialog-title) {
+  padding-right: var(--inset);
+  text-shadow: 0 2px 5px #000;
+}
+@media (min-height: 570px) {
+  #dialog[data-panel="result"] #modal {
+    padding-top: 64px;
+    background:
+      linear-gradient(0deg, #0d1e2b, transparent 75%) left top / 100% 130px,
+      linear-gradient(90deg, var(--tint), transparent) left top / 100% 130px;
+    background-repeat: no-repeat;
+  }
+  #dialog[data-panel="result"] {
+    background:
+      linear-gradient(180deg, transparent 120px, #0d1e2b 130px),
+      var(--war) var(--fleet) -60px / 140% auto no-repeat, #0d1e2b;
+  }
 }
 
 #match #combo-open {
@@ -8445,8 +8484,58 @@ body.touch-battle.placing
   background-image: var(--cards);
   background-size: 300% 300%;
 }
+[data-fleet] {
+  --active-hulls: var(--hulls);
+  --fleet-line: 0%;
+  --company-line: 0%;
+}
+[data-fleet="wraith"],
+[data-fleet="solar"],
+[data-fleet="sylvan"] {
+  --active-hulls: var(--darkHulls);
+}
+[data-fleet="solar"],
+[data-fleet="crown"] {
+  --fleet-line: 50%;
+}
+[data-fleet="sylvan"],
+[data-fleet="tideborn"] {
+  --fleet-line: 100%;
+}
+[data-fleet="crown"] {
+  --company-line: 20%;
+}
+[data-fleet="tideborn"] {
+  --company-line: 40%;
+}
+[data-fleet="wraith"] {
+  --company-line: 60%;
+}
+[data-fleet="solar"] {
+  --company-line: 80%;
+}
+[data-fleet="sylvan"] {
+  --company-line: 100%;
+}
+#match #planning :is(.card-art, .slot-art).card-guard,
+.plan-mini .card-guard,
+#unit-detail header :is(.card-marines, .card-wardens, .card-sappers) {
+  background-image: var(--companies);
+  background-size: 300% 600%;
+  background-position: 50% var(--company-line);
+}
+#unit-detail header .card-marines {
+  background-position-x: 0%;
+}
+#unit-detail header .card-sappers {
+  background-position-x: 100%;
+}
+#match
+  #planning
+  :is(.card-art, .slot-art):is(.card-cutter, .card-brig, .card-barge),
+#unit-detail header :is(.card-cutter, .card-brig, .card-barge),
 .plan-mini :is(.card-cutter, .card-brig, .card-barge) {
-  background-image: var(--hulls);
+  background-image: var(--active-hulls);
   background-position-y: var(--fleet-line);
 }
 .plan-mini b,
@@ -8628,6 +8717,152 @@ body.placing #match #toast {
   display: none;
 }
 
+/* Dawn and eclipse are army identities. The map's blue (yours) and red
+   (enemy) always mean the same thing, even when you change sides. */
+[data-alignment="dark"] {
+  --portraits: var(--aspects);
+}
+:is(#setup, #opponent, #gallery, #reveal)[data-alignment="dark"] {
+  --gold: #debbff;
+}
+#allegiances {
+  display: flex;
+  border-radius: 6px;
+  box-shadow: 0 8px 18px #06132240;
+}
+#allegiances button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  height: 44px;
+  border: 1px solid #5a707b;
+  border-radius: 6px 0 0 6px;
+  padding: 4px 18px;
+  background: linear-gradient(170deg, #203444, #0a1623);
+  color: #fee3aa;
+  font-size: 14px;
+}
+#allegiances button + button {
+  border-radius: 0 6px 6px 0;
+  color: #e2cfff;
+  background: linear-gradient(165deg, #362745, #171828);
+}
+#allegiances button.active {
+  background: linear-gradient(110deg, #f3c572, #ffedb9);
+  border-color: #ffe4ba;
+  color: #272420;
+}
+#allegiances button + button.active {
+  background: linear-gradient(110deg, #dccaff, #bb93d8);
+  border-color: #e5d6ff;
+  color: #26182f;
+}
+#allegiances svg {
+  fill: currentColor;
+  width: 27px;
+  height: 27px;
+}
+/* The portrait tiles are square. A shallow card on a wide phone must
+   still show the jaw and helmet, without stretching the atlas. */
+#setup .hero-crop {
+  container-type: size;
+  display: flex;
+  justify-content: center;
+  background: #132331;
+}
+#setup .hero-face {
+  width: clamp(100cqh, 100%, 161cqh);
+  flex: none;
+  align-self: flex-start;
+  mask-image: linear-gradient(90deg, transparent, #000 16% 84%, transparent);
+}
+#setup[data-alignment="dark"] .faction-choice.active,
+#setup[data-alignment="dark"] #showcase-roster .active,
+#setup[data-alignment="dark"] .hero-choice.active,
+#opponent[data-alignment="dark"] .rival-choice.active {
+  background: linear-gradient(134deg, #48315bf7, #161c30f7);
+}
+#setup[data-alignment="dark"] #begin,
+#reveal[data-alignment="dark"] .primary {
+  background: linear-gradient(114deg, #b787d3, #eee0ff 55%, #bf91e4);
+  box-shadow:
+    inset 0 0 0 1px #efdffa,
+    inset 0 0 0 4px #68408639;
+  color: #1e1327;
+}
+#rival-banner {
+  color: var(--gold);
+  font-size: 13px;
+  text-shadow: 0 1px 4px #000;
+}
+#gallery[data-alignment="dark"] #gallery-banner {
+  background: #291d38;
+  border-color: #9d82be;
+  color: #e2cfff;
+}
+@media (max-width: 960px) {
+  #setup .briefing-header > .eyebrow {
+    display: none;
+  }
+}
+@media (max-width: 630px), (orientation: landscape) and (max-height: 510px) {
+  #allegiances {
+    flex: 1;
+  }
+  #game #setup #allegiances button {
+    width: auto;
+    flex: 1;
+    height: 39px;
+    padding: 3px 6px;
+    gap: 5px;
+    font-size: 12px;
+  }
+  #allegiances button span {
+    display: none;
+  }
+  #allegiances svg {
+    width: 20px;
+    height: 20px;
+  }
+  #setup .briefing-header [data-action="home"] {
+    padding-inline: 6px;
+    font-size: 12px;
+  }
+  #rival-banner {
+    margin-left: auto;
+    font-size: 11px;
+  }
+}
+@media (orientation: landscape) and (max-height: 510px) {
+  #setup {
+    --controls: min(305px, 42%);
+  }
+  #setup .briefing-header {
+    width: var(--controls);
+  }
+  #game #setup .briefing-header button[data-action="home"] {
+    width: 82px;
+  }
+  #setup #factions {
+    margin-left: calc(var(--controls) + var(--gap));
+  }
+}
+@media (orientation: landscape) and (max-height: 510px) and (max-width: 711px) {
+  #allegiances svg,
+  #factions .faction-portrait {
+    display: none;
+  }
+  #game #setup .briefing-header button[data-action="home"] {
+    width: 65px;
+    line-height: 1.1;
+  }
+  #factions button {
+    text-align: center;
+    justify-content: center;
+  }
+}
+
       .creator-support {
         display: inline-flex;
         align-items: center;
@@ -8665,6 +8900,28 @@ body.placing #match #toast {
         #welcome .brand { flex-wrap: wrap; }
         #welcome .brand .creator-support { order: 1; margin-right: auto; }
       }
+/* On small screens the full label overlaps the title or covers the fleet. */
+@media (max-width: 640px) {
+  #welcome .brand .creator-support {
+    order: 0;
+    width: 40px;
+    padding: 0;
+    gap: 0;
+    font-size: 0;
+    margin: 0;
+  }
+  #welcome .brand .creator-support::before {
+    content: "";
+    width: 20px;
+    height: 21px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffd991' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 9h14v4q0 6-5 6H8q-5 0-5-6ZM17 10h2a3 3 0 0 1 0 6h-2M3 22h15M7 2C4 4 9 4 7 6M12 2c-3 2 2 2 0 4'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
+}
+@media (max-width: 365px) {
+  #welcome .brand { gap: 4px; }
+  #welcome .brand .quiet { padding-inline: 6px; }
+  #welcome .brand [data-action="graphics"] svg { display:none; }
+}
     </style>
   <script type="text/plain" id="licenses">
 Three.js
@@ -8786,14 +9043,14 @@ FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
 
 </script>
-<link rel="preload" as="image" href="./assets/strait-NMF4GDDL.webp">
-<style>:root{--sea:url("./assets/strait-NMF4GDDL.webp")}</style>
-<script id="preload-assets" type="application/json">[{"url":"./assets/hull-cards-KQXPAZO4.webp","bytes":201546},{"url":"./assets/strait-NMF4GDDL.webp","bytes":251098},{"url":"./assets/gate-EDVKQ6OB.webp","bytes":355170},{"url":"./assets/fae-OX3EDMDM.webp","bytes":292086},{"url":"./assets/orra-NOSMZB65.webp","bytes":319060},{"url":"./assets/aspect-portraits-YE6RXTQX.webp","bytes":335454},{"url":"./assets/crew-VENSWFPK.glb","bytes":814788},{"url":"./assets/hero-freewake-tempest-JWSEPCXT.glb","bytes":1635484},{"url":"./assets/hero-freewake-bastion-SJTBMYWQ.glb","bytes":2528108},{"url":"./assets/hero-crown-tempest-3SP2DCCL.glb","bytes":1847144},{"url":"./assets/hero-freewake-starfall-AULRFHQA.glb","bytes":1758796},{"url":"./assets/hero-crown-starfall-ZV5YOZI5.glb","bytes":1780556},{"url":"./assets/hero-crown-bastion-2OKGJU7A.glb","bytes":2946028},{"url":"./assets/hero-tideborn-starfall-ESO44U7D.glb","bytes":1853868},{"url":"./assets/hero-tideborn-tempest-CUN26WPQ.glb","bytes":1589980},{"url":"./assets/hero-tideborn-bastion-5XXF7SAF.glb","bytes":2035556},{"url":"./assets/troop-freewake-EQHQAGAH.glb","bytes":1166832},{"url":"./assets/troop-crown-2MXXJHOD.glb","bytes":1072388},{"url":"./assets/troop-tideborn-OHTNK3LT.glb","bytes":1069360},{"url":"./assets/carriage-RE6CIHNG.glb","bytes":178060},{"url":"./assets/gull-3EBKDECF.glb","bytes":92352},{"url":"./assets/barrel-XB3XUEMK.glb","bytes":125876},{"url":"./assets/crate-ASG5H47V.glb","bytes":147928},{"url":"./assets/rock-7OKDVLAH.glb","bytes":199600},{"url":"./assets/tree-5O4F32CP.glb","bytes":1629684},{"url":"./assets/storehouse-NCBKXDOW.glb","bytes":658572},{"url":"./assets/tree-lod-67LASSU6.glb","bytes":412584},{"url":"./assets/masonry-color-UE46OSSR.webp","bytes":157164},{"url":"./assets/masonry-normal-2B63334I.webp","bytes":96570},{"url":"./assets/wood-color-CXDJWF3C.webp","bytes":142424},{"url":"./assets/wood-normal-DD4PMRFK.webp","bytes":25090},{"url":"./assets/rock-color-M46BWPTY.webp","bytes":231188},{"url":"./assets/rock-normal-V7ETXANV.webp","bytes":87100},{"url":"./assets/ground-color-T36Y5UEQ.webp","bytes":180302},{"url":"./assets/ground-normal-IFN6VQRF.webp","bytes":72162},{"url":"./assets/sand-color-DB5Y4ZXW.webp","bytes":42300},{"url":"./assets/sand-normal-NVPAECKN.webp","bytes":81582},{"url":"./assets/trail-color-W55KFLTK.webp","bytes":186118},{"url":"./assets/trail-normal-R27LWPGP.webp","bytes":94332},{"url":"./assets/heath-color-43VHWZL7.webp","bytes":147662},{"url":"./assets/heath-normal-XZQZI7IW.webp","bytes":119914},{"url":"./assets/secluded-beach-1k-D6IB6HQE.hdr","bytes":1582472},{"url":"./assets/harbor-UTILWJGU.mp3","bytes":1239453},{"url":"./assets/battle-EJDXDCIP.mp3","bytes":1131453},{"url":"./assets/planning-GBE2ZIBX.mp3","bytes":1140190},{"url":"./assets/engage-WCLL436R.mp3","bytes":1295408},{"url":"./assets/victory-7X6EZGJI.mp3","bytes":341840},{"url":"./assets/broadside-7TYCILWD.mp3","bytes":43245},{"url":"./assets/timbers-VAMVNE4O.mp3","bytes":40653},{"url":"./assets/masonry-5ESZEZTA.mp3","bytes":20349},{"url":"./assets/splash-HYJTS43L.mp3","bytes":20781},{"url":"./assets/wreck-2VC4O5UI.mp3","bytes":127053},{"url":"./assets/rigging-N5ORU247.mp3","bytes":54909},{"url":"./assets/musket-a-2K2XJPNK.mp3","bytes":9117},{"url":"./assets/musket-b-M47FK4Q5.mp3","bytes":9117},{"url":"./assets/musket-c-KDIAQKOJ.mp3","bytes":8685},{"url":"./assets/water-JPMQUOHL.mp3","bytes":225765},{"url":"./assets/sword-PH6L56OU.mp3","bytes":9117},{"url":"./assets/boot-H3TVDRMJ.mp3","bytes":10413},{"url":"./assets/charge-A6RC2QT4.mp3","bytes":62253},{"url":"./assets/gulls-4IFZDE47.mp3","bytes":51021},{"url":"./assets/cards-GWM63L7K.webp","bytes":398224},{"url":"./assets/hero-portraits-YIICYJPT.webp","bytes":337040},{"url":"./assets/faction-portraits-5DEMK2PF.webp","bytes":126440},{"url":"./assets/dm-sans-MVCYCSOA.ttf","bytes":240164}]</script>
+<link rel="preload" as="image" href="./assets/war-XMPSGU3C.webp">
+<style>:root{--war:url("./assets/war-XMPSGU3C.webp")}</style>
+<script id="preload-assets" type="application/json">[{"url":"./assets/dark-hulls-676TZFA2.webp","bytes":220582},{"url":"./assets/hull-cards-KQXPAZO4.webp","bytes":201546},{"url":"./assets/companies-WYCYFQMU.webp","bytes":128156},{"url":"./assets/strait-NMF4GDDL.webp","bytes":251098},{"url":"./assets/gate-EDVKQ6OB.webp","bytes":355170},{"url":"./assets/chase-36HUOAAD.webp","bytes":326796},{"url":"./assets/war-XMPSGU3C.webp","bytes":332810},{"url":"./assets/aspect-portraits-YE6RXTQX.webp","bytes":335454},{"url":"./assets/crew-VENSWFPK.glb","bytes":814788},{"url":"./assets/hero-freewake-tempest-JWSEPCXT.glb","bytes":1635484},{"url":"./assets/hero-freewake-bastion-SJTBMYWQ.glb","bytes":2528108},{"url":"./assets/hero-crown-tempest-3SP2DCCL.glb","bytes":1847144},{"url":"./assets/hero-freewake-starfall-AULRFHQA.glb","bytes":1758796},{"url":"./assets/hero-crown-starfall-ZV5YOZI5.glb","bytes":1780556},{"url":"./assets/hero-crown-bastion-2OKGJU7A.glb","bytes":2946028},{"url":"./assets/hero-tideborn-starfall-ESO44U7D.glb","bytes":1853868},{"url":"./assets/hero-tideborn-tempest-CUN26WPQ.glb","bytes":1589980},{"url":"./assets/hero-tideborn-bastion-5XXF7SAF.glb","bytes":2035556},{"url":"./assets/troop-freewake-EQHQAGAH.glb","bytes":1166832},{"url":"./assets/troop-crown-2MXXJHOD.glb","bytes":1072388},{"url":"./assets/troop-tideborn-OHTNK3LT.glb","bytes":1069360},{"url":"./assets/carriage-RE6CIHNG.glb","bytes":178060},{"url":"./assets/gull-3EBKDECF.glb","bytes":92352},{"url":"./assets/barrel-XB3XUEMK.glb","bytes":125876},{"url":"./assets/crate-ASG5H47V.glb","bytes":147928},{"url":"./assets/rock-7OKDVLAH.glb","bytes":199600},{"url":"./assets/tree-5O4F32CP.glb","bytes":1629684},{"url":"./assets/storehouse-NCBKXDOW.glb","bytes":658572},{"url":"./assets/tree-lod-67LASSU6.glb","bytes":412584},{"url":"./assets/masonry-color-UE46OSSR.webp","bytes":157164},{"url":"./assets/masonry-normal-2B63334I.webp","bytes":96570},{"url":"./assets/wood-color-CXDJWF3C.webp","bytes":142424},{"url":"./assets/wood-normal-DD4PMRFK.webp","bytes":25090},{"url":"./assets/rock-color-M46BWPTY.webp","bytes":231188},{"url":"./assets/rock-normal-V7ETXANV.webp","bytes":87100},{"url":"./assets/ground-color-T36Y5UEQ.webp","bytes":180302},{"url":"./assets/ground-normal-IFN6VQRF.webp","bytes":72162},{"url":"./assets/sand-color-DB5Y4ZXW.webp","bytes":42300},{"url":"./assets/sand-normal-NVPAECKN.webp","bytes":81582},{"url":"./assets/trail-color-W55KFLTK.webp","bytes":186118},{"url":"./assets/trail-normal-R27LWPGP.webp","bytes":94332},{"url":"./assets/heath-color-43VHWZL7.webp","bytes":147662},{"url":"./assets/heath-normal-XZQZI7IW.webp","bytes":119914},{"url":"./assets/secluded-beach-1k-D6IB6HQE.hdr","bytes":1582472},{"url":"./assets/harbor-UTILWJGU.mp3","bytes":1239453},{"url":"./assets/battle-EJDXDCIP.mp3","bytes":1131453},{"url":"./assets/planning-GBE2ZIBX.mp3","bytes":1140190},{"url":"./assets/engage-WCLL436R.mp3","bytes":1295408},{"url":"./assets/victory-7X6EZGJI.mp3","bytes":341840},{"url":"./assets/broadside-7TYCILWD.mp3","bytes":43245},{"url":"./assets/timbers-VAMVNE4O.mp3","bytes":40653},{"url":"./assets/masonry-5ESZEZTA.mp3","bytes":20349},{"url":"./assets/splash-HYJTS43L.mp3","bytes":20781},{"url":"./assets/wreck-2VC4O5UI.mp3","bytes":127053},{"url":"./assets/rigging-N5ORU247.mp3","bytes":54909},{"url":"./assets/musket-a-2K2XJPNK.mp3","bytes":9117},{"url":"./assets/musket-b-M47FK4Q5.mp3","bytes":9117},{"url":"./assets/musket-c-KDIAQKOJ.mp3","bytes":8685},{"url":"./assets/water-JPMQUOHL.mp3","bytes":225765},{"url":"./assets/sword-PH6L56OU.mp3","bytes":9117},{"url":"./assets/boot-H3TVDRMJ.mp3","bytes":10413},{"url":"./assets/charge-A6RC2QT4.mp3","bytes":62253},{"url":"./assets/gulls-4IFZDE47.mp3","bytes":51021},{"url":"./assets/cards-GWM63L7K.webp","bytes":398224},{"url":"./assets/hero-portraits-YIICYJPT.webp","bytes":337040},{"url":"./assets/faction-portraits-5DEMK2PF.webp","bytes":126440},{"url":"./assets/dm-sans-MVCYCSOA.ttf","bytes":240164}]</script>
 <link rel="canonical" href="https://jedix420.github.io/Isles-of-War/">
 <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
 <meta property="og:url" content="https://jedix420.github.io/Isles-of-War/">
 <meta property="og:image" content="https://jedix420.github.io/Isles-of-War/preview.jpg">
-<meta property="og:image:alt" content="The two beacons of Isles of War light the lost city of Orra">
+<meta property="og:image:alt" content="Isles of War. The fleets of Light and Dark clash between island forts.">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -8802,7 +9059,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     <main id="game">
       <canvas
         id="world"
-        aria-label="The two coastal cities and their fleets"
+        aria-label="The two island forts and their fleets"
       ></canvas>
       <svg aria-hidden="true" width="0" height="0" style="position: absolute">
         <defs>
@@ -8888,7 +9145,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         </symbol>
       </svg>
       <div id="loading" role="status">
-        <a class="creator-support" href="https://buymeacoffee.com/jayanand" target="_blank" rel="noopener noreferrer">Buy me a coffee <span aria-hidden="true">↗</span></a>
+        <a class="creator-support" title="Buy me a coffee" aria-label="Buy me a coffee" href="https://buymeacoffee.com/jayanand" target="_blank" rel="noopener noreferrer">Buy me a coffee <span aria-hidden="true">↗</span></a>
         <svg class="isles-crest" aria-hidden="true">
           <use href="#isles-crest" />
         </svg>
@@ -8898,13 +9155,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         <span class="isles-sr">Isles of War</span>
         <div class="load-tale">
           <button id="chapter" aria-label="Next lore illustration">
-            The Third Light · 01 ›
+            The Endless War · 01 ›
           </button>
-          <h2 id="story-title">The night the bell rang</h2>
+          <h2 id="story-title">Light or Dark?</h2>
           <p id="story-body">
-            Two forts kept the strait open by lighting their beacons together.
-            Last winter, a bell answered from Orra, an island lost beneath the
-            waves a hundred years ago.
+            The Warriors of Light fight to keep the islands free. The Warriors
+            of Dark would bind every shore to their will. Whose flag will you fly?
           </p>
           <progress
             max="100"
@@ -8921,16 +9177,16 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       <section id="commission" hidden>
         <div class="dispatch">
           <div class="advisor">
-            <div><span>Tide fairy · First officer</span>Captain Inez Maris</div>
+            <div><span>Your guide</span>Chase</div>
           </div>
           <div class="dispatch-text">
-            <p class="eyebrow">Isles of War &nbsp; / &nbsp; The Third Light</p>
-            <h1>Wake up, Captain.</h1>
+            <p class="eyebrow">Isles of War &nbsp; / &nbsp; The Endless War</p>
+            <h1>Welcome, Captain.</h1>
             <p>
-              “Hear that bell? Orra is calling from beneath the sea. Our beacon
-              and the one across the strait can open a crossing. Both cities
-              want to control it. Their fleet sails at dawn. Ours is waiting for
-              your orders.”
+              “I’m Chase. I’ve walked these shores through a thousand battles.
+              The Warriors of Light fight to keep the islands free.
+              The Warriors of Dark claim them by force. Choose either side.
+              I’ll be here when you need me.”
             </p>
             <button class="story-link" data-action="chronicle">
               Why are we at war? &nbsp; ›
@@ -8944,12 +9200,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             <small id="profile-save"></small>
             <div>
               <button class="primary" data-action="enlist">
-                Train with Maris ↗</button
+                Train with Chase ↗</button
               ><button class="quiet" data-action="skip-intro">
                 Skip intro
               </button>
             </div>
-            <a class="creator-support" href="https://buymeacoffee.com/jayanand" target="_blank" rel="noopener noreferrer">Buy me a coffee <span aria-hidden="true">↗</span></a>
+            <a class="creator-support" title="Buy me a coffee" aria-label="Buy me a coffee" href="https://buymeacoffee.com/jayanand" target="_blank" rel="noopener noreferrer">Buy me a coffee <span aria-hidden="true">↗</span></a>
           </div>
         </div>
       </section>
@@ -8957,9 +9213,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         <div class="welcome-shade"></div>
         <header class="brand">
           <span class="edition">Single player</span>
-          <a class="creator-support" href="https://buymeacoffee.com/jayanand" target="_blank" rel="noopener noreferrer">Buy me a coffee <span aria-hidden="true">↗</span></a>
+          <a class="creator-support" title="Buy me a coffee" aria-label="Buy me a coffee" href="https://buymeacoffee.com/jayanand" target="_blank" rel="noopener noreferrer">Buy me a coffee <span aria-hidden="true">↗</span></a>
           <button class="quiet ask-btn" data-action="ask">
-            <i class="inez"></i> Ask Maris
+            <i class="chase-portrait"></i> Ask Chase
           </button>
           <button class="quiet" data-action="graphics">
             <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -8992,7 +9248,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             </svg>
           </h1>
           <button class="story-link prologue" data-action="chronicle">
-            The story of the two lights &nbsp; ›
+            Light &amp; Dark &nbsp;·&nbsp; The Endless War &nbsp; ›
           </button>
           <div class="welcome-actions">
             <button
@@ -9010,7 +9266,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             <button
               class="quiet enter"
               data-action="beach"
-              title="Join a live practice landing at Port Sovereign"
+              title="Join a practice landing at the enemy gates"
             >
               <svg viewBox="0 0 24 24" aria-hidden="true">
                 <path
@@ -9049,15 +9305,28 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         <header class="briefing-header">
           <button class="quiet" data-action="home">← Main menu</button
           ><span class="eyebrow">01 · CHOOSE YOUR ALLEGIANCE</span
-          ><span>THREE FREE COASTAL FACTIONS</span>
+          >
+          <nav id="allegiances" aria-label="Choose your side">
+            <button data-allegiance="light" aria-label="Warriors of Light" aria-pressed="true">
+              <svg viewBox="0 0 32 32" aria-hidden="true">
+                <circle cx="16" cy="16" r="7" fill="none" stroke="currentColor"/>
+                <path d="M16 0 18 14 29 16 18 18 16 32 14 18 3 16 14 14ZM5 5 12 10 10 12ZM27 5 22 12 20 10ZM5 27 10 20 12 22ZM27 27 20 22 22 20Z"/>
+              </svg><b><span>Warriors of </span>Light</b>
+            </button>
+            <button data-allegiance="dark" aria-label="Warriors of Dark" aria-pressed="false">
+              <svg viewBox="0 0 32 32" aria-hidden="true">
+                <path d="M19 2A14 14 0 1 0 29 22 12 12 0 0 1 19 2ZM22 3 24 10 30 12 24 14 22 21 20 14 14 12 20 10Z"/>
+              </svg><b><span>Warriors of </span>Dark</b>
+            </button>
+          </nav>
           <button
-            class="ask-mini inez"
+            class="ask-mini chase-portrait"
             data-action="ask"
-            title="Ask Captain Maris (?)"
-            aria-label="Ask Captain Maris"
+            title="Ask Chase (?)"
+            aria-label="Ask Chase"
           ></button>
         </header>
-        <nav id="factions" class="faction-choices"></nav>
+        <nav id="factions" class="faction-choices" aria-label="Choose a faction"></nav>
         <div class="setup-panel">
           <div class="brief-details" id="commander-details">
             <p class="eyebrow" id="faction-motto"></p>
@@ -9089,15 +9358,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           <button class="quiet" data-action="back-faction">
             ← Your allegiance</button
           ><span class="eyebrow">02 · CHOOSE YOUR RIVAL</span>
-          <div class="rival-tabs">
-            <button data-action="coastal">Coastal</button
-            ><button data-action="veiled">Veiled</button>
-          </div>
+          <strong id="rival-banner"></strong>
           <button
-            class="ask-mini inez"
+            class="ask-mini chase-portrait"
             data-action="ask"
-            title="Ask Captain Maris (?)"
-            aria-label="Ask Captain Maris"
+            title="Ask Chase (?)"
+            aria-label="Ask Chase"
           ></button>
         </header>
         <div class="rival-brief">
@@ -9140,13 +9406,13 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           <h1 id="reveal-city"></h1>
           <div class="first-orders">
             <button
-              class="ask-mini inez"
+              class="ask-mini chase-portrait"
               data-action="ask"
-              title="Ask Captain Maris (?)"
-              aria-label="Ask Captain Maris"
+              title="Ask Chase (?)"
+              aria-label="Ask Chase"
             ></button>
             <div>
-              <span>Maris · Tap my portrait for help</span>
+              <span>Chase · Tap my portrait for help</span>
               <p id="war-dispatch"></p>
             </div>
           </div>
@@ -9160,7 +9426,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         <header>
           <button class="quiet" data-action="home">← Main menu</button>
           <div id="gallery-sides"></div>
-          <button class="quiet" data-action="collection">Veiled ›</button>
+          <button class="quiet" data-action="collection">Dark ›</button>
           <button
             class="quiet"
             data-action="gallery-reset"
@@ -9169,14 +9435,14 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             ⌖
           </button>
           <button
-            class="ask-mini inez"
+            class="ask-mini chase-portrait"
             data-action="ask"
-            title="Ask Captain Maris (?)"
-            aria-label="Ask Captain Maris"
+            title="Ask Chase (?)"
+            aria-label="Ask Chase"
           ></button>
         </header>
         <footer>
-          <div id="gallery-lock" hidden></div>
+          <div id="gallery-banner"></div>
           <div class="exhibit-heading">
             <strong id="gallery-name"></strong>
             <button
@@ -9207,12 +9473,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         </svg>
         <header class="hud">
           <button
-            class="circle pause-maris"
+            class="circle pause-chase"
             data-action="pause"
-            title="Ask Captain Maris &amp; pause"
-            aria-label="Match menu and Captain Maris"
+            title="Ask Chase &amp; pause"
+            aria-label="Match menu and Chase"
           >
-            <i class="inez"></i><b>☰</b>
+            <i class="chase-portrait"></i><b>☰</b>
           </button>
           <button
             class="player-keep"
@@ -9601,9 +9867,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       </button>
       <div id="modal"></div>
       <footer class="dialog-support">
-        <a class="creator-support" href="https://buymeacoffee.com/jayanand" target="_blank" rel="noopener noreferrer">Buy me a coffee <span aria-hidden="true">↗</span></a>
+        <a class="creator-support" title="Buy me a coffee" aria-label="Buy me a coffee" href="https://buymeacoffee.com/jayanand" target="_blank" rel="noopener noreferrer">Buy me a coffee <span aria-hidden="true">↗</span></a>
       </footer>
     </dialog>
-    <script defer src="./isles-2F2QWCP4.js" onerror="document.getElementById('loading').textContent='Isles of War could not load. Check your connection and reload.'"></script>
+    <script defer src="./isles-YISJGMTX.js" onerror="document.getElementById('loading').textContent='Isles of War could not load. Check your connection and reload.'"></script>
   </body>
 </html>
