@@ -3873,7 +3873,9 @@ body:not([data-tutorial]) #match.phase-battle #cameras [data-camera="hero"] {
   opacity: 0;
   top: 39%;
   left: 50%;
-  font-size: 1.25rem;
+  white-space: nowrap;
+  pointer-events: none;
+  font-size: clamp(14px, 2.35vh, 19px);
   font-weight: 800;
   color: #ffda87;
   text-shadow: 0 2px 9px #20120a;
@@ -7194,8 +7196,13 @@ body.touch-battle.placing
   #gallery footer {
     padding: 5px 7px;
   }
-  #gallery footer:has(#gallery-action[aria-pressed="true"]) #gallery-info {
+  #gallery footer:has(#gallery-action[aria-pressed="true"]) #gallery-info:not(.combat-style) {
     display: none;
+  }
+  #gallery-info.combat-style {
+    font-size: 12px;
+    line-height: 1.22;
+    margin: 3px 0;
   }
   #gallery-list {
     margin-top: 5px;
@@ -9597,6 +9604,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         <a class="creator-support" href="https://buymeacoffee.com/jayanand" target="_blank" rel="noopener noreferrer">Buy me a coffee <span aria-hidden="true">↗</span></a>
       </footer>
     </dialog>
-    <script defer src="./isles-HCOPQXQV.js" onerror="document.getElementById('loading').textContent='Isles of War could not load. Check your connection and reload.'"></script>
+    <script defer src="./isles-2F2QWCP4.js" onerror="document.getElementById('loading').textContent='Isles of War could not load. Check your connection and reload.'"></script>
   </body>
 </html>

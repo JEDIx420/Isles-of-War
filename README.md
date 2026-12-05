@@ -4,6 +4,12 @@
 
 Two forts keep the strait open by lighting their beacons together. A bell has sounded from the drowned island of Orra. Each fort holds one of the lenses that could bring it back.
 
+### Island terrain and fighting styles · v0.15.0
+
+- Start a **new battle** to get rolling headlands and gentler beach-to-keep routes. Cliffs rise away from the main approaches. Existing saves keep their original terrain and buildings.
+- In **3D gallery**, select a hero and tap **In action**. Compare Jun Ember’s overhead opening with Lady Elara’s lunge and shield bash. All nine playable heroes and nine Veiled rivals have distinct three-hit sequences. Tap your portrait in hero mode for the sequence and counter.
+- Gates splinter and give way in stages. The keep’s roof tips as supports fail. Falling masonry bounces and settles on the new slopes. The dust clears as troops advance. Debris has no effect on combat, and hero damage, timing and reach are unchanged.
+
 ### Storming the city · v0.14.1
 
 - Landing parties fan out from separate boats. Infantry lift their equipment in tight spaces, step back into formation and steady their feet for attacks.
